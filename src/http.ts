@@ -29,8 +29,15 @@ const MIN_INTERVAL_MS: Record<string, number> = {
   "www.aozora.gr.jp": 1000,
 };
 
-/** NDL title searches routinely take 10-25s. */
-const TIMEOUT_MS: Record<string, number> = { "ndlsearch.ndl.go.jp": 40000 };
+/**
+ * NDL latency swings from 0.1s to 40s+ for the same query, and a timed-out
+ * query is usually answered fast on the next try (the server finishes and
+ * caches it), so a timeout gets one retry.
+ */
+const TIMEOUT_MS: Record<string, number> = { "ndlsearch.ndl.go.jp": 30000 };
+const RETRY_ON_TIMEOUT = new Set(["ndlsearch.ndl.go.jp"]);
+
+const isTimeout = (e: unknown) => e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError");
 
 const queues = new Map<string, Promise<unknown>>();
 const lastAt = new Map<string, number>();
@@ -61,12 +68,24 @@ const politeQueued: Fetcher = (url, init) => {
   const host = new URL(url).host;
   const timeoutMs = init?.timeoutMs ?? TIMEOUT_MS[host] ?? 15000;
   const run = async () => {
-    let res = await politeOnce(url, timeoutMs);
+    const once = async () => {
+      try {
+        const r = await politeOnce(url, timeoutMs);
+        // Read the body under the same timeout, so a stalled body also counts as a timeout.
+        const body = await r.arrayBuffer();
+        return new Response(body, { status: r.status, headers: r.headers });
+      } catch (e) {
+        if (!RETRY_ON_TIMEOUT.has(host) || !isTimeout(e)) throw e;
+        const r = await politeOnce(url, timeoutMs);
+        return new Response(await r.arrayBuffer(), { status: r.status, headers: r.headers });
+      }
+    };
+    let res = await once();
     for (const backoff of [3000, 6000]) {
       if (res.status !== 429) break;
       const ra = Number(res.headers.get("retry-after"));
       await sleep(Math.min(Number.isFinite(ra) && ra > 0 ? ra * 1000 : backoff, 10000));
-      res = await politeOnce(url, timeoutMs);
+      res = await once();
     }
     if (res.status === 429) throw new RateLimited(host);
     if (!res.ok && res.status !== 404) throw new HttpError(res.status, url);

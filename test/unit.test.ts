@@ -34,6 +34,9 @@ describe("normalize", () => {
     expect(sameTitle("Influence: The Psychology of Persuasion", "INFLUENCE")).toBe(true);
     expect(sameTitle("影響力の正体", "影響力の武器")).toBe(false);
     expect(coreTitle("The Count of Monte Cristo")).toBe("countofmontecristo");
+    expect(sameTitle("国際財務報告基準(IFRSs)", "国際財務報告基準")).toBe(true);
+    expect(sameTitle("WGIP（ウォー・ギルト・インフォメーション・プログラム）と「歴史戦」", "WGIP")).toBe(true);
+    expect(coreTitle("(株)の作り方")).toBe("株の作り方");
   });
   it("matches authors by family name in either order and in Japanese without a separator", () => {
     expect(authorsOverlap(["Cialdini"], ["Cialdini, Robert B"])).toBe(true);

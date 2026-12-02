@@ -9,8 +9,9 @@ export function norm(s: string): string {
 /** Main title without subtitle, edition or series noise. */
 export function coreTitle(s: string): string {
   const t = s.normalize("NFKC");
-  const cut = t.split(/\s[:\-–—]\s|[:：]|\s\(|（|\s\/\s|―|─/u)[0]!;
-  return norm(cut.replace(/^(the|a|an)\s+/i, ""));
+  // NFKC has already turned full-width （ into (, so cut at any opening parenthesis.
+  const cut = t.split(/\s[:\-–—]\s|[:：]|\s?\(|\s\/\s|―|─/u)[0]!;
+  return norm((cut.trim() ? cut : t).replace(/^(the|a|an)\s+/i, ""));
 }
 
 /** Family-name-ish key for an author string in either "Last, First" or "First Last" form. */

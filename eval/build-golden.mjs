@@ -33,12 +33,12 @@ async function ndlSample(target) {
       continue;
     }
     const picks = eds.filter((e) => e.isbn13?.startsWith("9784") && e.lang === "ja" && e.authors.length && !seen.has(e.isbn13));
-    for (const e of picks.slice(0, 2)) {
+    for (const e of picks.slice(0, 3)) {
       seen.add(e.isbn13);
       out.push({ id: `ndl-${e.isbn13}`, group: "ndl_jp", query: mainTitle(e.title), author: family(e.authors[0]), expect: { isbn13: e.isbn13, title: e.title, ndc }, });
       if (out.length >= target) break;
     }
-    console.error(`ndl sample ${out.length}/${target}`);
+    console.error(`ndl sample ${out.length}/${target} (page ${ndc} ${p.get("from")} idx ${p.get("idx")}: ${eds.length} records, ${picks.length} usable)`);
   }
   return out;
 }
