@@ -52,7 +52,8 @@ export type ReadOption =
       title: string;
       url?: string;
       source: "owned";
-      match: "isbn" | "asin" | "exact_title_author";
+      /** `series_volume`: you own a volume or issue of it, and the query named none. */
+      match: "isbn" | "asin" | "exact_title_author" | "series_volume";
       fetchedAt: string;
     }
   | {

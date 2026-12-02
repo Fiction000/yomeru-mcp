@@ -1,6 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { authorsOverlap, sameTitle } from "../normalize.js";
+import { authorsOverlap, sameTitle, volumeKey } from "../normalize.js";
 import type { ReadOption } from "../types.js";
 
 export interface OwnedBook {
@@ -44,16 +44,26 @@ export async function loadOwned(dir: string): Promise<OwnedBook[]> {
   return out;
 }
 
-/** Owned only on an exact main-title match plus a shared author family name. */
-export function matchOwned(owned: OwnedBook[], titles: string[], authors: string[], fetchedAt: string): ReadOption[] {
+/**
+ * Owned only on an exact main-title match plus a shared author family name.
+ * When the query names a volume or issue, an owned copy of a different one is not a match.
+ */
+export function matchOwned(owned: OwnedBook[], titles: string[], authors: string[], fetchedAt: string, query?: string): ReadOption[] {
+  const want = query ? volumeKey(query) : undefined;
   return owned
     .filter((b) => titles.some((t) => sameTitle(b.title, t)) && authors.length > 0 && authorsOverlap(authors, b.authors))
-    .map((b) => ({
-      kind: "owned" as const,
-      title: b.title,
-      url: b.asin ? `kindle://book?action=open&asin=${b.asin}` : undefined,
-      source: "owned" as const,
-      match: "exact_title_author" as const,
-      fetchedAt,
-    }));
+    .flatMap((b) => {
+      const have = volumeKey(b.title);
+      if (want && have && want !== have) return [];
+      return [
+        {
+          kind: "owned" as const,
+          title: b.title,
+          url: b.asin ? `kindle://book?action=open&asin=${b.asin}` : undefined,
+          source: "owned" as const,
+          match: !want && have ? ("series_volume" as const) : ("exact_title_author" as const),
+          fetchedAt,
+        },
+      ];
+    });
 }

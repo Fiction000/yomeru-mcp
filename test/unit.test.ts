@@ -1,13 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseIsbnQuery, toIsbn10, toIsbn13 } from "../src/isbn.js";
-import { authorsOverlap, coreTitle, sameTitle } from "../src/normalize.js";
+import { authorsOverlap, coreTitle, sameTitle, volumeKey } from "../src/normalize.js";
 import { recommend } from "../src/resolve.js";
 import { indexByTitle, matchAozora, parseAozoraCsv } from "../src/sources/aozora.js";
 import { readCheck, toLibraryState } from "../src/sources/calil.js";
 import { freeIn, indexCatalog, matchGutenberg, parseCatalog, parsePeople } from "../src/sources/gutenberg.js";
 import { originalTitleFrom, parseNdlOpenSearch } from "../src/sources/ndl.js";
-import { matchOwned, parseKindleNote } from "../src/sources/owned.js";
+import { matchOwned, parseKindleNote, type OwnedBook } from "../src/sources/owned.js";
 import type { ReadOption, SourceReport } from "../src/types.js";
 
 const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8");
@@ -37,6 +37,8 @@ describe("normalize", () => {
     expect(sameTitle("国際財務報告基準(IFRSs)", "国際財務報告基準")).toBe(true);
     expect(sameTitle("WGIP（ウォー・ギルト・インフォメーション・プログラム）と「歴史戦」", "WGIP")).toBe(true);
     expect(coreTitle("(株)の作り方")).toBe("株の作り方");
+    expect(sameTitle("Frankenstein; Or, The Modern Prometheus", "Frankenstein")).toBe(true);
+    expect(sameTitle("Twelfth Night, or, What You Will", "Twelfth Night")).toBe(true);
   });
   it("matches authors by family name in either order and in Japanese without a separator", () => {
     expect(authorsOverlap(["Cialdini"], ["Cialdini, Robert B"])).toBe(true);
@@ -140,6 +142,17 @@ describe("owned", () => {
     expect(matchOwned(owned, ["SEO 2026"], ["Clarke"], T)).toHaveLength(1);
     expect(matchOwned(owned, ["SEO 2026"], ["Someone"], T)).toHaveLength(0);
     expect(matchOwned(owned, ["SEO 2026"], [], T)).toHaveLength(0);
+  });
+  it("does not count another issue or volume as owned", () => {
+    const jan: OwnedBook = { title: "Software Design (ソフトウェアデザイン) 2023年1月号 [雑誌]", authors: ["技術評論社"], file: "j.md" };
+    const vol1: OwnedBook = { title: "坂の上の雲（一）", authors: ["司馬遼太郎"], file: "s.md" };
+    expect(matchOwned([jan], ["Software Design"], ["技術評論社"], T, "Software Design 2023年4月号")).toEqual([]);
+    expect(matchOwned([jan], ["Software Design"], ["技術評論社"], T, "Software Design 2023年1月号")).toHaveLength(1);
+    expect(matchOwned([vol1], ["坂の上の雲"], ["司馬遼太郎"], T, "坂の上の雲 (三)")).toEqual([]);
+    expect(matchOwned([vol1], ["坂の上の雲"], ["司馬遼太郎"], T, "坂の上の雲")[0]).toMatchObject({ match: "series_volume" });
+    expect(volumeKey("坂の上の雲（一）")).toBe(volumeKey("坂の上の雲 (1)"));
+    expect(volumeKey("ONE PIECE 第3巻")).toBe("v3");
+    expect(volumeKey("影響力の武器")).toBeUndefined();
   });
 });
 

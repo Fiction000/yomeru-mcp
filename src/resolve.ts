@@ -101,7 +101,7 @@ export function recommend(options: ReadOption[], sources: SourceReport[], calilC
   const today = owned ?? free ?? libToday;
   const wait = today?.kind === "library" ? undefined : libWait;
   let reason: string;
-  if (owned) reason = "You already own it.";
+  if (owned?.kind === "owned") reason = owned.match === "series_volume" ? `You own "${owned.title}" (one volume or issue of it).` : `You already own it ("${owned.title}").`;
   else if (free) reason = `A free, legal copy exists (${free.basis}).`;
   else if (libToday) reason = `On the shelf at ${libToday.branch} (${libToday.rawState}).`;
   else if (libWait) reason = `Held at ${libWait.branch} but ${libWait.rawState}; reserve it.`;
@@ -236,7 +236,7 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
   }
 
   if (cfg.ownedDir) {
-    const r = await attempt("owned", async () => matchOwned(await loadOwned(cfg.ownedDir!), [...jaTitles, ...enTitles], workAuthors, now()));
+    const r = await attempt("owned", async () => matchOwned(await loadOwned(cfg.ownedDir!), [...jaTitles, ...enTitles], workAuthors, now(), q.query));
     if (r.ok) {
       ledger.hit("owned", r.value.length > 0);
       options.unshift(...r.value);
