@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { configFromEnv, findReadingOptions } from "./resolve.js";
+import { configFromEnv, findReadingOptions, prefetchCatalogues } from "./resolve.js";
 import { calilLibraries } from "./sources/calil.js";
 
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
@@ -76,6 +76,8 @@ async function main() {
     return;
   }
   await createServer().connect(new StdioServerTransport());
+  // Warm the catalogue caches so the first lookup rarely waits on a 6-20 MB download.
+  prefetchCatalogues();
 }
 
 main().catch((e) => {
