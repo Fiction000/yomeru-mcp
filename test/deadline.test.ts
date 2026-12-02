@@ -2,9 +2,24 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { findReadingOptions } from "../src/resolve.js";
+import { DEFAULT_DEADLINE_MS, MAX_DEADLINE_MS, configFromEnv, findReadingOptions, parseDeadline } from "../src/resolve.js";
 
-afterEach(() => vi.unstubAllGlobals());
+const savedCache = process.env.YOMERU_CACHE_DIR;
+afterEach(() => {
+  vi.unstubAllGlobals();
+  if (savedCache === undefined) delete process.env.YOMERU_CACHE_DIR;
+  else process.env.YOMERU_CACHE_DIR = savedCache;
+});
+
+describe("parseDeadline", () => {
+  it("rejects non-finite or non-positive values and caps huge ones", () => {
+    for (const v of ["Infinity", "NaN", "-5", "0", "", undefined, "abc"]) expect(parseDeadline(v)).toBeUndefined();
+    expect(parseDeadline("99999999999")).toBe(MAX_DEADLINE_MS);
+    expect(parseDeadline("5000")).toBe(5000);
+    expect(configFromEnv({ YOMERU_DEADLINE_MS: "Infinity" }).deadlineMs).toBeUndefined();
+    expect(DEFAULT_DEADLINE_MS).toBeLessThan(60000);
+  });
+});
 
 describe("request deadline", () => {
   it("answers on time and reports a stalled source as unknown, not absent", async () => {

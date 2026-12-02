@@ -19,6 +19,13 @@ export interface Config {
 }
 
 export const DEFAULT_DEADLINE_MS = 45000;
+/** Node timers overflow past 2^31-1 ms; ten minutes is already far beyond any MCP client's wait. */
+export const MAX_DEADLINE_MS = 600000;
+
+export function parseDeadline(raw: string | undefined): number | undefined {
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0 ? Math.min(n, MAX_DEADLINE_MS) : undefined;
+}
 
 export function configFromEnv(env: NodeJS.ProcessEnv = process.env): Config {
   return {
@@ -26,7 +33,7 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): Config {
     librarySystemIds: (env.YOMERU_LIBRARIES ?? "").split(",").map((s) => s.trim()).filter(Boolean),
     ownedDir: env.YOMERU_KINDLE_DIR || undefined,
     jurisdiction: env.YOMERU_JURISDICTION === "US" ? "US" : "JP",
-    deadlineMs: Number(env.YOMERU_DEADLINE_MS) > 0 ? Number(env.YOMERU_DEADLINE_MS) : undefined,
+    deadlineMs: parseDeadline(env.YOMERU_DEADLINE_MS),
   };
 }
 
@@ -149,7 +156,7 @@ export function prefetchCatalogues(): void {
 }
 
 export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPlan> {
-  const budgetMs = cfg.deadlineMs ?? DEFAULT_DEADLINE_MS;
+  const budgetMs = parseDeadline(String(cfg.deadlineMs)) ?? DEFAULT_DEADLINE_MS;
   const deadline = Date.now() + budgetMs;
   const attempt = <T>(source: SourceId, fn: () => Promise<T>) => attemptRaw(source, fn, deadline, budgetMs);
   prefetchCatalogues();
