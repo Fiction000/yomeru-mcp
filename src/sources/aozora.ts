@@ -1,13 +1,61 @@
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parse } from "csv-parse/sync";
-import { unzipSync } from "fflate";
+import { Unzip, UnzipInflate, UnzipPassThrough } from "fflate";
 import { cacheDir, politeFetch, type Fetcher } from "../http.js";
 import { authorsOverlap, coreTitle, sameTitle } from "../normalize.js";
 import type { ReadOption } from "../types.js";
 
 const LIST_URL = "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip";
 const MAX_AGE_MS = 7 * 24 * 3600 * 1000;
+/** The real CSV is about 17 MB; stop inflating far past that instead of trusting the zip header. */
+export const MAX_CSV_BYTES = 200 * 1024 * 1024;
+
+/**
+ * Inflates the first .csv entry, counting bytes as they come out, so a zip whose
+ * header understates its size (a decompression bomb) is stopped at `limit`.
+ */
+export function extractCsv(zip: Uint8Array, limit = MAX_CSV_BYTES): Uint8Array {
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  let found = false;
+  let done = false;
+  let err: Error | undefined;
+  const un = new Unzip((file) => {
+    if (found || !file.name.endsWith(".csv")) return;
+    found = true;
+    file.ondata = (e, data, final) => {
+      if (err) return;
+      if (e) {
+        err = e;
+        return;
+      }
+      total += data.length;
+      if (total > limit) {
+        err = new Error(`Aozora CSV expands past ${limit} bytes`);
+        file.terminate();
+        return;
+      }
+      chunks.push(data);
+      if (final) done = true;
+    };
+    file.start();
+  });
+  un.register(UnzipInflate);
+  un.register(UnzipPassThrough);
+  const STEP = 64 * 1024;
+  for (let i = 0; i < zip.length && !err; i += STEP) un.push(zip.subarray(i, i + STEP), i + STEP >= zip.length);
+  if (err) throw err;
+  if (!found) throw new Error("Aozora list archive has no CSV");
+  if (!done) throw new Error("Aozora list archive ended before the CSV did");
+  const out = new Uint8Array(total);
+  let o = 0;
+  for (const c of chunks) {
+    out.set(c, o);
+    o += c.length;
+  }
+  return out;
+}
 export const AOZORA_ATTRIBUTION = "作品データ: 青空文庫（https://www.aozora.gr.jp/）";
 
 export interface AozoraWork {
@@ -71,11 +119,7 @@ async function fetchList(f: Fetcher): Promise<string> {
     await mkdir(dir, { recursive: true });
     await writeFile(file, zip);
   }
-  // Extract only the CSV, and only if its declared size is sane (the real one is about 17 MB).
-  const files = unzipSync(zip, { filter: (e) => e.name.endsWith(".csv") && e.originalSize < 200 * 1024 * 1024 });
-  const name = Object.keys(files).find((n) => n.endsWith(".csv"));
-  if (!name) throw new Error("Aozora list archive has no CSV");
-  return new TextDecoder("utf-8").decode(files[name]);
+  return new TextDecoder("utf-8").decode(extractCsv(zip));
 }
 
 export function indexByTitle(works: AozoraWork[]): Map<string, AozoraWork[]> {

@@ -54,13 +54,19 @@ export class TooLarge extends Error {
 }
 
 async function readCapped(r: Response, limit: number, host: string): Promise<ArrayBuffer> {
-  if (Number(r.headers.get("content-length") ?? 0) > limit) throw new TooLarge(host, limit);
+  if (Number(r.headers.get("content-length") ?? 0) > limit) {
+    await r.body?.cancel().catch(() => {});
+    throw new TooLarge(host, limit);
+  }
   if (!r.body) return new ArrayBuffer(0);
   const chunks: Uint8Array[] = [];
   let n = 0;
   for await (const c of r.body as unknown as AsyncIterable<Uint8Array>) {
     n += c.byteLength;
-    if (n > limit) throw new TooLarge(host, limit);
+    if (n > limit) {
+      await r.body?.cancel().catch(() => {});
+      throw new TooLarge(host, limit);
+    }
     chunks.push(c);
   }
   const out = new Uint8Array(n);
