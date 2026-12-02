@@ -236,7 +236,7 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
   }
 
   if (cfg.ownedDir) {
-    const r = await attempt("owned", async () => matchOwned(await loadOwned(cfg.ownedDir!), [...jaTitles, ...enTitles], workAuthors, now(), q.query));
+    const r = await attempt("owned", async () => matchOwned(await loadOwned(cfg.ownedDir!), [...jaTitles, ...enTitles], workAuthors, now(), isbn ? (all[0]?.title ?? q.query) : q.query));
     if (r.ok) {
       ledger.hit("owned", r.value.length > 0);
       options.unshift(...r.value);

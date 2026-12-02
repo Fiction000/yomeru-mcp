@@ -39,6 +39,8 @@ describe("normalize", () => {
     expect(coreTitle("(株)の作り方")).toBe("株の作り方");
     expect(sameTitle("Frankenstein; Or, The Modern Prometheus", "Frankenstein")).toBe(true);
     expect(sameTitle("Twelfth Night, or, What You Will", "Twelfth Night")).toBe(true);
+    expect(sameTitle("Steins;Gate", "Steins")).toBe(false);
+    expect(sameTitle("Now, or Never", "Now")).toBe(false);
   });
   it("matches authors by family name in either order and in Japanese without a separator", () => {
     expect(authorsOverlap(["Cialdini"], ["Cialdini, Robert B"])).toBe(true);
@@ -153,6 +155,13 @@ describe("owned", () => {
     expect(volumeKey("坂の上の雲（一）")).toBe(volumeKey("坂の上の雲 (1)"));
     expect(volumeKey("ONE PIECE 第3巻")).toBe("v3");
     expect(volumeKey("影響力の武器")).toBeUndefined();
+    expect(volumeKey("坂の上の雲（十一）")).toBe("v11");
+    expect(volumeKey("全集（二十三）")).toBe("v23");
+    expect(volumeKey("X（二十）")).toBe(volumeKey("X 第20巻"));
+    expect(volumeKey("X (01)")).toBe(volumeKey("X 第1巻"));
+    expect(volumeKey("X 第一巻")).toBe("v1");
+    expect(volumeKey("細雪 上巻")).toBe(volumeKey("細雪（上）"));
+    expect(volumeKey("X (101)")).not.toBe(volumeKey("X（十一）"));
   });
 });
 
