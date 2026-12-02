@@ -12,6 +12,9 @@ const CATALOG_URLS = [
   "https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv.gz",
 ];
 const MAX_AGE_MS = 7 * 24 * 3600 * 1000;
+/** The real catalogue expands to about 20 MB; anything far larger is not the catalogue. */
+const MAX_CSV_BYTES = 200 * 1024 * 1024;
+const gunzipCapped = (b: Buffer) => gunzipSync(b, { maxOutputLength: MAX_CSV_BYTES }).toString("utf8");
 export const GUTENBERG_ATTRIBUTION = "Public-domain texts: Project Gutenberg (https://www.gutenberg.org/)";
 
 export type Jurisdiction = "JP" | "US";
@@ -122,7 +125,7 @@ let loaded: Promise<Map<string, PgBook[]>> | undefined;
 async function fetchCatalog(f: Fetcher): Promise<string> {
   const file = join(cacheDir(), "pg_catalog.csv.gz");
   try {
-    if (Date.now() - (await stat(file)).mtimeMs < MAX_AGE_MS) return gunzipSync(await readFile(file)).toString("utf8");
+    if (Date.now() - (await stat(file)).mtimeMs < MAX_AGE_MS) return gunzipCapped(await readFile(file));
   } catch {
     /* no cache yet */
   }
@@ -131,7 +134,7 @@ async function fetchCatalog(f: Fetcher): Promise<string> {
     try {
       const res = await f(url, { timeoutMs: 90000 });
       const gz = Buffer.from(await res.arrayBuffer());
-      const csv = gunzipSync(gz).toString("utf8");
+      const csv = gunzipCapped(gz);
       if (!csv.startsWith("Text#")) throw new Error(`unexpected catalog from ${new URL(url).host}`);
       await mkdir(cacheDir(), { recursive: true });
       await writeFile(file, gz);

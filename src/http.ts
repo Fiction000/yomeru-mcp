@@ -42,7 +42,35 @@ const isTimeout = (e: unknown) => e instanceof Error && (e.name === "TimeoutErro
 const queues = new Map<string, Promise<unknown>>();
 const lastAt = new Map<string, number>();
 
-export type Fetcher = (url: string, init?: { timeoutMs?: number }) => Promise<Response>;
+export type Fetcher = (url: string, init?: { timeoutMs?: number; maxBytes?: number }) => Promise<Response>;
+
+/** Largest body accepted from any source. The biggest real one (Gutenberg catalogue) is about 6 MB. */
+export const DEFAULT_MAX_BYTES = 50 * 1024 * 1024;
+
+export class TooLarge extends Error {
+  constructor(public host: string, limit: number) {
+    super(`response from ${host} exceeded ${limit} bytes`);
+  }
+}
+
+async function readCapped(r: Response, limit: number, host: string): Promise<ArrayBuffer> {
+  if (Number(r.headers.get("content-length") ?? 0) > limit) throw new TooLarge(host, limit);
+  if (!r.body) return new ArrayBuffer(0);
+  const chunks: Uint8Array[] = [];
+  let n = 0;
+  for await (const c of r.body as unknown as AsyncIterable<Uint8Array>) {
+    n += c.byteLength;
+    if (n > limit) throw new TooLarge(host, limit);
+    chunks.push(c);
+  }
+  const out = new Uint8Array(n);
+  let o = 0;
+  for (const c of chunks) {
+    out.set(c, o);
+    o += c.byteLength;
+  }
+  return out.buffer;
+}
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -67,17 +95,18 @@ async function politeOnce(url: string, timeoutMs: number): Promise<Response> {
 const politeQueued: Fetcher = (url, init) => {
   const host = new URL(url).host;
   const timeoutMs = init?.timeoutMs ?? TIMEOUT_MS[host] ?? 15000;
+  const maxBytes = init?.maxBytes ?? DEFAULT_MAX_BYTES;
   const run = async () => {
     const once = async () => {
       try {
         const r = await politeOnce(url, timeoutMs);
         // Read the body under the same timeout, so a stalled body also counts as a timeout.
-        const body = await r.arrayBuffer();
+        const body = await readCapped(r, maxBytes, host);
         return new Response(body, { status: r.status, headers: r.headers });
       } catch (e) {
         if (!RETRY_ON_TIMEOUT.has(host) || !isTimeout(e)) throw e;
         const r = await politeOnce(url, timeoutMs);
-        return new Response(await r.arrayBuffer(), { status: r.status, headers: r.headers });
+        return new Response(await readCapped(r, maxBytes, host), { status: r.status, headers: r.headers });
       }
     };
     let res = await once();
