@@ -14,7 +14,11 @@ export interface Config {
   librarySystemIds: string[];
   ownedDir?: string;
   jurisdiction: Jurisdiction;
+  /** Time budget for one lookup. A source still loading when it runs out is reported as unknown. */
+  deadlineMs?: number;
 }
+
+export const DEFAULT_DEADLINE_MS = 45000;
 
 export function configFromEnv(env: NodeJS.ProcessEnv = process.env): Config {
   return {
@@ -22,6 +26,7 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): Config {
     librarySystemIds: (env.YOMERU_LIBRARIES ?? "").split(",").map((s) => s.trim()).filter(Boolean),
     ownedDir: env.YOMERU_KINDLE_DIR || undefined,
     jurisdiction: env.YOMERU_JURISDICTION === "US" ? "US" : "JP",
+    deadlineMs: Number(env.YOMERU_DEADLINE_MS) > 0 ? Number(env.YOMERU_DEADLINE_MS) : undefined,
   };
 }
 
@@ -34,9 +39,30 @@ type Outcome<T> = { ok: true; value: T } | { ok: false; report: SourceReport };
 
 const now = () => new Date().toISOString();
 
-async function attempt<T>(source: SourceId, fn: () => Promise<T>): Promise<Outcome<T>> {
+class DeadlineExceeded extends Error {}
+
+/**
+ * Races a lookup against the request deadline. The lookup itself keeps running, so a
+ * slow catalogue download still lands in the cache and the next request is fast.
+ */
+function withDeadline<T>(p: Promise<T>, deadline: number, budgetMs: number): Promise<T> {
+  const left = deadline - Date.now();
+  const msg = `no answer within ${Math.round(budgetMs / 1000)}s; still loading in the background, ask again shortly`;
+  if (left <= 0) {
+    p.catch(() => undefined);
+    return Promise.reject(new DeadlineExceeded(msg));
+  }
+  let timer: NodeJS.Timeout | undefined;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new DeadlineExceeded(msg)), left);
+  });
+  p.catch(() => undefined);
+  return Promise.race([p, late]).finally(() => clearTimeout(timer));
+}
+
+async function attemptRaw<T>(source: SourceId, fn: () => Promise<T>, deadline = Infinity, budgetMs = 0): Promise<Outcome<T>> {
   try {
-    return { ok: true, value: await fn() };
+    return { ok: true, value: await withDeadline(fn(), deadline, budgetMs) };
   } catch (e) {
     const status = e instanceof RateLimited ? "rate_limited" : "error";
     return { ok: false, report: { source, status, fetchedAt: new Date().toISOString(), detail: (e as Error).message } };
@@ -116,7 +142,17 @@ export function recommend(options: ReadOption[], sources: SourceReport[]): Recom
   return { today, wait, reason };
 }
 
+/** Starts both catalogue downloads; they are cached for a week. Errors surface at lookup time. */
+export function prefetchCatalogues(): void {
+  loadAozora().catch(() => undefined);
+  loadGutenberg().catch(() => undefined);
+}
+
 export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPlan> {
+  const budgetMs = cfg.deadlineMs ?? DEFAULT_DEADLINE_MS;
+  const deadline = Date.now() + budgetMs;
+  const attempt = <T>(source: SourceId, fn: () => Promise<T>) => attemptRaw(source, fn, deadline, budgetMs);
+  prefetchCatalogues();
   const ledger = new Ledger();
   const notes: string[] = [];
   const editions: MatchedEdition[] = [];

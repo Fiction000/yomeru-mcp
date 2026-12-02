@@ -49,6 +49,7 @@ All optional.
 | `YOMERU_KINDLE_DIR` | A folder of Markdown notes with `kindle-sync:` front matter (as written by the Obsidian Kindle Highlights plugin). Used to say "you already own this". Read only; titles never leave your machine. |
 | `YOMERU_JURISDICTION` | `JP` (default) or `US`. Decides when a Project Gutenberg book counts as free. |
 | `YOMERU_CACHE_DIR` | Cache location. Default `~/.cache/yomeru-mcp`. |
+| `YOMERU_DEADLINE_MS` | Time budget for one lookup, default `45000`. A source that has not answered by then is reported as `error` (unknown), never as not found, and keeps loading in the background so the next lookup is fast. |
 
 Example with everything on:
 
