@@ -54,7 +54,8 @@ export function matchOwned(owned: OwnedBook[], titles: string[], authors: string
     .filter((b) => titles.some((t) => sameTitle(b.title, t)) && authors.length > 0 && authorsOverlap(authors, b.authors))
     .flatMap((b) => {
       const have = volumeKey(b.title);
-      if (want && have && want !== have) return [];
+      // A query naming a volume needs an owned copy of that same volume.
+      if (want && want !== have) return [];
       return [
         {
           kind: "owned" as const,

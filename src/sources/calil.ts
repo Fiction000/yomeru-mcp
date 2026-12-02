@@ -29,10 +29,21 @@ export interface CalilResult {
   unresolved: string[];
 }
 
-export function readCheck(r: CheckResponse, langByIsbn: Map<string, { isbn13: string; lang: Lang }>, fetchedAt: string): CalilResult {
+export function readCheck(
+  r: CheckResponse,
+  langByIsbn: Map<string, { isbn13: string; lang: Lang }>,
+  fetchedAt: string,
+  requestedSystems: string[] = [],
+): CalilResult {
   const options: ReadOption[] = [];
   const unresolved: string[] = [];
-  for (const [isbn, systems] of Object.entries(r.books)) {
+  // A requested ISBN x system pair missing from the answer is unknown, not "not held".
+  for (const isbn of langByIsbn.keys()) {
+    for (const sys of requestedSystems) {
+      if (!r.books?.[isbn]?.[sys]) unresolved.push(`${sys}:${isbn}:missing`);
+    }
+  }
+  for (const [isbn, systems] of Object.entries(r.books ?? {})) {
     const meta = langByIsbn.get(isbn);
     if (!meta) continue;
     for (const [systemId, s] of Object.entries(systems)) {
@@ -76,14 +87,14 @@ export async function calilCheck(
 ): Promise<CalilResult> {
   const f = opts.fetcher ?? politeFetch;
   const deadline = Date.now() + (opts.budgetMs ?? 25000);
-  const byIsbn = new Map(editions.map((e) => [e.isbn13, e]));
-  const isbns = [...byIsbn.keys()].slice(0, 10);
+  const isbns = [...new Set(editions.map((e) => e.isbn13))].slice(0, 10);
+  const byIsbn = new Map(editions.filter((e) => isbns.includes(e.isbn13)).map((e) => [e.isbn13, e]));
   let url = `${BASE}/check?appkey=${encodeURIComponent(appkey)}&isbn=${isbns.join(",")}&systemid=${systemIds.map(encodeURIComponent).join(",")}&format=json&callback=no`;
   for (;;) {
     const res = await f(url);
     const r = (await res.json()) as CheckResponse;
     const fetchedAt = new Date().toISOString();
-    if (r.continue === 0 || Date.now() + 2000 > deadline) return readCheck(r, byIsbn, fetchedAt);
+    if (r.continue === 0 || Date.now() + 2000 > deadline) return readCheck(r, byIsbn, fetchedAt, systemIds);
     await sleep(2000);
     url = `${BASE}/check?appkey=${encodeURIComponent(appkey)}&session=${encodeURIComponent(r.session)}&format=json&callback=no`;
   }

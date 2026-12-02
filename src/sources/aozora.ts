@@ -71,7 +71,8 @@ async function fetchList(f: Fetcher): Promise<string> {
     await mkdir(dir, { recursive: true });
     await writeFile(file, zip);
   }
-  const files = unzipSync(zip);
+  // Extract only the CSV, and only if its declared size is sane (the real one is about 17 MB).
+  const files = unzipSync(zip, { filter: (e) => e.name.endsWith(".csv") && e.originalSize < 200 * 1024 * 1024 });
   const name = Object.keys(files).find((n) => n.endsWith(".csv"));
   if (!name) throw new Error("Aozora list archive has no CSV");
   return new TextDecoder("utf-8").decode(files[name]);

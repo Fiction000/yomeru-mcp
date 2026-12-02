@@ -86,7 +86,11 @@ function dedupe(editions: MatchedEdition[]): MatchedEdition[] {
   return [...out.values()].sort((a, b) => rank[b.confidence] - rank[a.confidence] || (b.year ?? 0) - (a.year ?? 0));
 }
 
-export function recommend(options: ReadOption[], sources: SourceReport[], calilConfigured: boolean): Recommendation {
+/**
+ * Builds the recommendation. Its prose uses only fixed wording and source names:
+ * titles, branch names and states come from catalogues and stay in the typed fields.
+ */
+export function recommend(options: ReadOption[], sources: SourceReport[]): Recommendation {
   const owned = options.find((o) => o.kind === "owned");
   const free = options.find((o) => o.kind === "public_domain");
   const lib = options.filter((o): o is Extract<ReadOption, { kind: "library" }> => o.kind === "library");
@@ -95,19 +99,20 @@ export function recommend(options: ReadOption[], sources: SourceReport[], calilC
   const libToday = bestLib(["available", "in_library_only"]);
   const libWait = bestLib(["held_unknown_state", "reserved", "on_loan"]);
 
-  const failed = sources.filter((s) => s.status === "error" || s.status === "rate_limited").map((s) => `${s.source} (${s.status})`);
-  const unknown = calilConfigured ? failed : [...failed, "libraries (no Calil key or library set)"];
+  const unknown = sources.filter((s) => s.status === "error" || s.status === "rate_limited" || s.status === "skipped").map((s) => `${s.source} (${s.status})`);
+  const failed = unknown.filter((u) => !u.endsWith("(skipped)"));
 
   const today = owned ?? free ?? libToday;
   const wait = today?.kind === "library" ? undefined : libWait;
   let reason: string;
-  if (owned?.kind === "owned") reason = owned.match === "series_volume" ? `You own "${owned.title}" (one volume or issue of it).` : `You already own it ("${owned.title}").`;
-  else if (free) reason = `A free, legal copy exists (${free.basis}).`;
-  else if (libToday) reason = `On the shelf at ${libToday.branch} (${libToday.rawState}).`;
-  else if (libWait) reason = `Held at ${libWait.branch} but ${libWait.rawState}; reserve it.`;
+  if (owned?.kind === "owned") reason = owned.match === "series_volume" ? "You own a volume or issue of it (see today.title)." : "You already own it.";
+  else if (free) reason = "A free, legal copy exists (see today.basis).";
+  else if (libToday) reason = "A library has it on the shelf (see today.branch).";
+  else if (libWait) reason = "A library holds it but it is out or reserved; reserve it (see wait).";
   else if (failed.length) reason = "Nothing found yet, but some sources did not answer, so this is not a definite no.";
-  else reason = calilConfigured ? "No owned, free or library copy found. Buying is the remaining route." : "No owned or free copy found. Check a library or buy it.";
-  if (unknown.length) reason += ` Not checked: ${unknown.join("; ")}.`;
+  else if (unknown.length) reason = "Nothing found among the sources checked. Buying is not the only route until the unchecked ones are covered.";
+  else reason = "No owned, free or library copy found. Buying is the remaining route.";
+  if (unknown.length) reason += ` Not checked or unanswered: ${unknown.join(", ")}.`;
   return { today, wait, reason };
 }
 
@@ -235,7 +240,9 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
     } else ledger.record(r.report);
   }
 
-  if (cfg.ownedDir) {
+  if (!cfg.ownedDir) {
+    ledger.record({ source: "owned", status: "skipped", fetchedAt: now(), detail: "set YOMERU_KINDLE_DIR to check books you own" });
+  } else {
     const r = await attempt("owned", async () => matchOwned(await loadOwned(cfg.ownedDir!), [...jaTitles, ...enTitles], workAuthors, now(), isbn ? (all[0]?.title ?? q.query) : q.query));
     if (r.ok) {
       ledger.hit("owned", r.value.length > 0);
@@ -270,7 +277,7 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
     work: all.length ? { title: workTitle, authors: workAuthors } : undefined,
     editions: all.slice(0, 15),
     options: unique,
-    recommendation: recommend(unique, ledger.all(), calilConfigured),
+    recommendation: recommend(unique, ledger.all()),
     sources: ledger.all(),
     notes,
     attribution: [...attribution],

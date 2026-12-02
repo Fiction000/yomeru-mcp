@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { politeFetch, RateLimited } from "../src/http.js";
+import { politeFetch, RateLimited, TooLarge } from "../src/http.js";
 
 const timeout = () => Object.assign(new Error("The operation was aborted due to timeout"), { name: "TimeoutError" });
 
@@ -24,4 +24,9 @@ describe("politeFetch", () => {
     vi.stubGlobal("fetch", vi.fn().mockImplementation(async () => new Response("busy", { status: 429, headers: { "retry-after": "0" } })));
     await expect(politeFetch(`https://ndlsearch.ndl.go.jp/api/opensearch?v=${Date.now()}`)).rejects.toBeInstanceOf(RateLimited);
   }, 30000);
+
+  it("refuses an oversized body instead of buffering it", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async () => new Response(new Uint8Array(2048), { status: 200 })));
+    await expect(politeFetch(`https://www.aozora.gr.jp/x?${Date.now()}`, { maxBytes: 1024 })).rejects.toBeInstanceOf(TooLarge);
+  }, 15000);
 });
