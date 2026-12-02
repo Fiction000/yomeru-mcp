@@ -1,0 +1,278 @@
+import { RateLimited } from "./http.js";
+import { parseIsbnQuery } from "./isbn.js";
+import { authorKeys, authorsOverlap, looksJapanese, sameTitle } from "./normalize.js";
+import { AOZORA_ATTRIBUTION, loadAozora, matchAozora } from "./sources/aozora.js";
+import { CALIL_ATTRIBUTION, calilCheck } from "./sources/calil.js";
+import { GUTENBERG_ATTRIBUTION, loadGutenberg, matchGutenberg, type Jurisdiction } from "./sources/gutenberg.js";
+import { NDL_ATTRIBUTION, ndlByIsbn, ndlByTitle, ndlTranslations } from "./sources/ndl.js";
+import { OPENLIBRARY_ATTRIBUTION, olByIsbn, olSearch } from "./sources/openlibrary.js";
+import { loadOwned, matchOwned } from "./sources/owned.js";
+import type { Edition, MatchedEdition, ReadOption, ReadPlan, Recommendation, SourceId, SourceReport } from "./types.js";
+
+export interface Config {
+  calilAppkey?: string;
+  librarySystemIds: string[];
+  ownedDir?: string;
+  jurisdiction: Jurisdiction;
+}
+
+export function configFromEnv(env: NodeJS.ProcessEnv = process.env): Config {
+  return {
+    calilAppkey: env.CALIL_APPKEY || undefined,
+    librarySystemIds: (env.YOMERU_LIBRARIES ?? "").split(",").map((s) => s.trim()).filter(Boolean),
+    ownedDir: env.YOMERU_KINDLE_DIR || undefined,
+    jurisdiction: env.YOMERU_JURISDICTION === "US" ? "US" : "JP",
+  };
+}
+
+export interface Query {
+  query: string;
+  author?: string;
+}
+
+type Outcome<T> = { ok: true; value: T } | { ok: false; report: SourceReport };
+
+const now = () => new Date().toISOString();
+
+async function attempt<T>(source: SourceId, fn: () => Promise<T>): Promise<Outcome<T>> {
+  try {
+    return { ok: true, value: await fn() };
+  } catch (e) {
+    const status = e instanceof RateLimited ? "rate_limited" : "error";
+    return { ok: false, report: { source, status, fetchedAt: new Date().toISOString(), detail: (e as Error).message } };
+  }
+}
+
+/**
+ * Collapses several lookups per source into one report. Any failed lookup wins,
+ * because a partial answer must not read as a complete "not found".
+ */
+class Ledger {
+  private bySource = new Map<SourceId, SourceReport[]>();
+  record(r: SourceReport) {
+    this.bySource.set(r.source, [...(this.bySource.get(r.source) ?? []), r]);
+  }
+  hit(source: SourceId, found: boolean, detail?: string) {
+    this.record({ source, status: found ? "found" : "not_found", fetchedAt: now(), detail });
+  }
+  private summary(source: SourceId): SourceReport | undefined {
+    const rs = this.bySource.get(source);
+    if (!rs?.length) return undefined;
+    const failed = rs.find((r) => r.status === "error" || r.status === "rate_limited");
+    const found = rs.some((r) => r.status === "found");
+    if (failed) return { ...failed, detail: found ? `partial; ${failed.detail ?? failed.status}` : failed.detail };
+    if (found) return rs.find((r) => r.status === "found")!;
+    return rs.find((r) => r.status === "not_found") ?? rs[0]!;
+  }
+  all() {
+    return [...this.bySource.keys()].map((s) => this.summary(s)!);
+  }
+}
+
+function matchSeed(e: Edition, title: string, author?: string): MatchedEdition | undefined {
+  if (!sameTitle(e.title, title)) return undefined;
+  if (author) return authorsOverlap([author], e.authors) ? { ...e, confidence: "title_author" } : undefined;
+  return { ...e, confidence: "candidate" };
+}
+
+function dedupe(editions: MatchedEdition[]): MatchedEdition[] {
+  const rank = { isbn: 3, title_author: 2, candidate: 1 } as const;
+  const out = new Map<string, MatchedEdition>();
+  for (const e of editions) {
+    const k = e.isbn13 ?? `${e.source}:${e.url ?? e.title}`;
+    const prev = out.get(k);
+    if (!prev || rank[e.confidence] > rank[prev.confidence]) out.set(k, e);
+  }
+  return [...out.values()].sort((a, b) => rank[b.confidence] - rank[a.confidence] || (b.year ?? 0) - (a.year ?? 0));
+}
+
+export function recommend(options: ReadOption[], sources: SourceReport[], calilConfigured: boolean): Recommendation {
+  const owned = options.find((o) => o.kind === "owned");
+  const free = options.find((o) => o.kind === "public_domain");
+  const lib = options.filter((o): o is Extract<ReadOption, { kind: "library" }> => o.kind === "library");
+  const order = ["available", "in_library_only", "held_unknown_state", "reserved", "on_loan"] as const;
+  const bestLib = (states: readonly string[]) => lib.filter((o) => states.includes(o.state)).sort((a, b) => order.indexOf(a.state as never) - order.indexOf(b.state as never))[0];
+  const libToday = bestLib(["available", "in_library_only"]);
+  const libWait = bestLib(["held_unknown_state", "reserved", "on_loan"]);
+
+  const failed = sources.filter((s) => s.status === "error" || s.status === "rate_limited").map((s) => `${s.source} (${s.status})`);
+  const unknown = calilConfigured ? failed : [...failed, "libraries (no Calil key or library set)"];
+
+  const today = owned ?? free ?? libToday;
+  const wait = today?.kind === "library" ? undefined : libWait;
+  let reason: string;
+  if (owned) reason = "You already own it.";
+  else if (free) reason = `A free, legal copy exists (${free.basis}).`;
+  else if (libToday) reason = `On the shelf at ${libToday.branch} (${libToday.rawState}).`;
+  else if (libWait) reason = `Held at ${libWait.branch} but ${libWait.rawState}; reserve it.`;
+  else if (failed.length) reason = "Nothing found yet, but some sources did not answer, so this is not a definite no.";
+  else reason = calilConfigured ? "No owned, free or library copy found. Buying is the remaining route." : "No owned or free copy found. Check a library or buy it.";
+  if (unknown.length) reason += ` Not checked: ${unknown.join("; ")}.`;
+  return { today, wait, reason };
+}
+
+export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPlan> {
+  const ledger = new Ledger();
+  const notes: string[] = [];
+  const editions: MatchedEdition[] = [];
+  const isbn = parseIsbnQuery(q.query);
+
+  let workTitle = q.query.trim();
+  let workAuthors: string[] = q.author ? [q.author] : [];
+
+  if (isbn) {
+    const jp = isbn.startsWith("9784");
+    const src: SourceId = jp ? "ndl" : "openlibrary";
+    const r = await attempt(src, async () => (jp ? (await ndlByIsbn(isbn)).editions.filter((e) => e.isbn13 === isbn) : [await olByIsbn(isbn)].filter((e): e is Edition => !!e)));
+    if (!r.ok) ledger.record(r.report);
+    else {
+      ledger.hit(src, r.value.length > 0);
+      for (const e of r.value) editions.push({ ...e, confidence: "isbn" });
+      if (r.value[0]) {
+        workTitle = r.value[0].title;
+        workAuthors = r.value[0].authors;
+      }
+    }
+    if (editions.length === 0) {
+      return {
+        query: q.query,
+        editions: [],
+        options: [],
+        recommendation: { reason: ledger.all().some((s) => s.status !== "not_found") ? "The catalogue could not be reached, so nothing is known about this ISBN yet." : "No catalogue record for this ISBN." },
+        sources: ledger.all(),
+        notes,
+        attribution: [jp ? NDL_ATTRIBUTION : OPENLIBRARY_ATTRIBUTION],
+      };
+    }
+  } else {
+    const ja = looksJapanese(workTitle);
+    const [ndl, ol] = await Promise.all([
+      attempt("ndl", () => ndlByTitle(workTitle, q.author)),
+      ja ? Promise.resolve(undefined) : attempt("openlibrary", () => olSearch(workTitle, q.author)),
+    ]);
+    if (ndl.ok) {
+      const seeds = ndl.value.editions.map((e) => matchSeed(e, workTitle, q.author)).filter((e): e is MatchedEdition => !!e);
+      ledger.hit("ndl", seeds.length > 0);
+      editions.push(...seeds);
+    } else ledger.record(ndl.report);
+    if (ol) {
+      if (ol.ok) {
+        const seeds = ol.value.map((e) => matchSeed(e, workTitle, q.author)).filter((e): e is MatchedEdition => !!e);
+        ledger.hit("openlibrary", seeds.length > 0);
+        editions.push(...seeds);
+      } else ledger.record(ol.report);
+    }
+    if (!q.author) {
+      const authorsSeen = new Set(editions.map((e) => e.authors.flatMap(authorKeys)[0]).filter(Boolean));
+      if (authorsSeen.size > 1) notes.push("Several different works share this title. Pass `author` to narrow it down.");
+      if (editions[0]) workAuthors = editions[0].authors;
+    }
+  }
+
+  const seedsEn = editions.filter((e) => e.lang === "en");
+  const seedsJa = editions.filter((e) => e.lang === "ja");
+  const familyKey = workAuthors.flatMap(authorKeys).find((k) => /^[a-z]/.test(k));
+
+  if (seedsJa.length === 0 && seedsEn.length > 0 && familyKey) {
+    const enTitle = seedsEn[0]!.title;
+    const mainTitle = enTitle.split(/\s*[:;(]\s*/)[0]!;
+    const r = await attempt("ndl", () => ndlTranslations(mainTitle, familyKey));
+    if (r.ok) {
+      const tr = r.value.editions.filter(
+        (e) => e.lang === "ja" && e.originalTitle && sameTitle(e.originalTitle, enTitle) && authorsOverlap(workAuthors, e.authors),
+      );
+      ledger.hit("ndl", tr.length > 0, tr.length ? "translations" : "no translation found");
+      editions.push(...tr.map((e) => ({ ...e, confidence: "title_author" as const })));
+    } else ledger.record(r.report);
+  }
+
+  const originals = [...new Set(seedsJa.map((e) => e.originalTitle).filter((t): t is string => !!t))];
+  if (seedsEn.length === 0 && originals[0] && familyKey) {
+    const r = await attempt("openlibrary", () => olSearch(originals[0]!, familyKey));
+    if (r.ok) {
+      const en = r.value.filter((e) => sameTitle(e.title, originals[0]!) && authorsOverlap(workAuthors, e.authors));
+      ledger.hit("openlibrary", en.length > 0, "original-language edition");
+      editions.push(...en.map((e) => ({ ...e, confidence: "title_author" as const })));
+    } else ledger.record(r.report);
+  }
+
+  const all = dedupe(editions);
+  const options: ReadOption[] = [];
+  const attribution = new Set<string>([NDL_ATTRIBUTION]);
+  if (all.some((e) => e.source === "openlibrary")) attribution.add(OPENLIBRARY_ATTRIBUTION);
+  const jaTitles = [...new Set(all.filter((e) => e.lang === "ja").map((e) => e.title))];
+  const enTitles = [...new Set(all.filter((e) => e.lang === "en").map((e) => e.title))];
+  if (looksJapanese(workTitle) && !jaTitles.length) jaTitles.push(workTitle);
+  if (!looksJapanese(workTitle) && !enTitles.length) enTitles.push(workTitle);
+
+  if (all.length === 0) {
+    notes.push("No edition matched. Check the spelling or add the author.");
+  }
+
+  if (jaTitles.length && workAuthors.length) {
+    const r = await attempt("aozora", async () => {
+      const idx = await loadAozora();
+      return jaTitles.flatMap((t) => matchAozora(idx, t, [...workAuthors, ...all.flatMap((e) => e.authors)], now()));
+    });
+    if (r.ok) {
+      ledger.hit("aozora", r.value.length > 0);
+      options.push(...r.value);
+      if (r.value.length) attribution.add(AOZORA_ATTRIBUTION);
+    } else ledger.record(r.report);
+  }
+
+  if (enTitles.length && workAuthors.length) {
+    const r = await attempt("gutenberg", async () => {
+      const idx = await loadGutenberg();
+      const found = enTitles.map((t) => matchGutenberg(idx, t, workAuthors, cfg.jurisdiction, now()));
+      return { options: found.flatMap((x) => x.options), usOnly: [...new Set(found.flatMap((x) => x.usOnly))] };
+    });
+    if (r.ok) {
+      ledger.hit("gutenberg", r.value.options.length > 0);
+      options.push(...r.value.options);
+      if (r.value.options.length) attribution.add(GUTENBERG_ATTRIBUTION);
+      if (r.value.usOnly.length) notes.push(`Free in the US on Project Gutenberg, but not confirmed free in Japan: ${r.value.usOnly.join(", ")}`);
+    } else ledger.record(r.report);
+  }
+
+  if (cfg.ownedDir) {
+    const r = await attempt("owned", async () => matchOwned(await loadOwned(cfg.ownedDir!), [...jaTitles, ...enTitles], workAuthors, now()));
+    if (r.ok) {
+      ledger.hit("owned", r.value.length > 0);
+      options.unshift(...r.value);
+    } else ledger.record(r.report);
+  }
+
+  const calilConfigured = !!cfg.calilAppkey && cfg.librarySystemIds.length > 0;
+  const withIsbn = all.filter((e): e is MatchedEdition & { isbn13: string } => !!e.isbn13 && e.confidence !== "candidate");
+  if (!calilConfigured) {
+    ledger.record({ source: "calil", status: "skipped", fetchedAt: now(), detail: "set CALIL_APPKEY and YOMERU_LIBRARIES to check libraries" });
+  } else if (withIsbn.length) {
+    const r = await attempt("calil", () => calilCheck(cfg.calilAppkey!, cfg.librarySystemIds, withIsbn));
+    if (r.ok) {
+      ledger.hit("calil", r.value.options.length > 0);
+      if (r.value.unresolved.length) ledger.record({ source: "calil", status: "error", fetchedAt: now(), detail: `unfinished: ${r.value.unresolved.join(", ")}` });
+      options.push(...r.value.options);
+      attribution.add(CALIL_ATTRIBUTION);
+    } else ledger.record(r.report);
+  } else {
+    ledger.record({ source: "calil", status: "skipped", fetchedAt: now(), detail: "no confirmed ISBN to look up" });
+  }
+
+  const seen = new Set<string>();
+  const unique = options.filter((o) => {
+    const k = o.kind === "library" ? `${o.systemId}|${o.branch}|${o.isbn13}` : `${o.kind}|${o.url ?? o.title}`;
+    return seen.has(k) ? false : (seen.add(k), true);
+  });
+
+  return {
+    query: q.query,
+    work: all.length ? { title: workTitle, authors: workAuthors } : undefined,
+    editions: all.slice(0, 15),
+    options: unique,
+    recommendation: recommend(unique, ledger.all(), calilConfigured),
+    sources: ledger.all(),
+    notes,
+    attribution: [...attribution],
+  };
+}

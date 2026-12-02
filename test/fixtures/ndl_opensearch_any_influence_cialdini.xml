@@ -1,0 +1,657 @@
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:openSearch="http://a9.com/-/spec/opensearchrss/1.0/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" version="2.0">
+  <channel>
+    <title>iss-ndl-opac Influence Cialdini - 国立国会図書館サーチ OpenSearch</title>
+    <link>https://ios-v2-prod-eks-alb.ndlsearch.ndl.go.jp/api/opensearch?cnt=20&amp;dpid=iss-ndl-opac&amp;any=Influence&amp;creator=Cialdini</link>
+    <description>Search results for cnt=20 dpid=iss-ndl-opac any=Influence creator=Cialdini</description>
+    <language>ja</language>
+    <openSearch:totalResults>11</openSearch:totalResults>
+    <openSearch:startIndex>1</openSearch:startIndex>
+    <openSearch:itemsPerPage>20</openSearch:itemsPerPage>
+    <item>
+      <title>影響力の正体 : 説得のカラクリを心理学があばく</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I025056496</link>
+      <description><![CDATA[<p>SBクリエイティブ,2013,978-4-7973-7402-5<p><ul><li>タイトル：影響力の正体 : 説得のカラクリを心理学があばく</li><li>タイトル（読み）：エイキョウリョク ノ ショウタイ : セットク ノ カラクリ オ シンリガク ガ アバク</li><li>責任表示：ロバート・B・チャルディーニ 著,岩田佳代子 訳</li><li>NDC(9)：361.454</li></ul>]]></description>
+      <author>Cialdini, Robert B,岩田, 佳代子,ロバート・B・チャルディーニ 著,岩田佳代子 訳</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I025056496</guid>
+      <pubDate>Fri, 24 Jan 2014 23:10:09 +0900</pubDate>
+      <dc:title>影響力の正体 : 説得のカラクリを心理学があばく</dc:title>
+      <dcndl:titleTranscription>エイキョウリョク ノ ショウタイ : セットク ノ カラクリ オ シンリガク ガ アバク</dcndl:titleTranscription>
+      <dc:creator>Cialdini, Robert B</dc:creator>
+      <dc:creator>岩田, 佳代子</dc:creator>
+      <dcndl:creatorTranscription>イワタ, カヨコ</dcndl:creatorTranscription>
+      <dc:publisher>SBクリエイティブ</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2013</dc:date>
+      <dcterms:issued>2013.12</dcterms:issued>
+      <dcndl:price>1800円</dcndl:price>
+      <dc:extent>396p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-7973-7402-5</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">025056496</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">22347465</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">33024476</dc:identifier>
+      <dc:subject>説得 (心理学)</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">EC235</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC9">361.454</dc:subject>
+      <dc:description>原タイトル: INFLUENCE 原著改訂版の翻訳</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1008000744354"/>
+      <rdfs:seeAlso rdf:resource="https://www.plib.pref.aomori.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1103549888"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.miyagi.jp/winj/opac/switch-detail-iccap.do?bibid=1101617060"/>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009920142822"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.city.saitama.jp/bookdetail?num=397373&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.chiba.lg.jp//licsxp-iopac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000100127970"/>
+      <rdfs:seeAlso rdf:resource="https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1152378061"/>
+      <rdfs:seeAlso rdf:resource="https://opac.pref-lib.niigata.niigata.jp/winj/opac/switch-detail-iccap.do?bibid=1107702841"/>
+      <rdfs:seeAlso rdf:resource="https://lib2.lib.pref.toyama.jp/opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000000364923"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.ishikawa.lg.jp/wo/opc_srh/srh_detail/1000000712463/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library-archives.pref.fukui.lg.jp/wo/opc_srh/srh_detail/1105214242/"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.gifu.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1102770356"/>
+      <rdfs:seeAlso rdf:resource="https://www.tosyokan.pref.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002000390150"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001103091555"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kyoto.jp/bib/?B10778357"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bib/?B12054336"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000012859589"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib-sakai.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1007000371008"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.wakayama-c.ed.jp/winj/opac/switch-detail-iccap.do?bibid=1102606694"/>
+      <rdfs:seeAlso rdf:resource="https://opac.libnet.pref.okayama.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009811741483"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.city.hiroshima.jp/winj/opac/switch-detail-iccap.do?bibid=1103572196"/>
+      <rdfs:seeAlso rdf:resource="https://www.ehimetosyokan.jp/winj/opac/switch-detail-iccap.do?bibid=1101108679"/>
+      <rdfs:seeAlso rdf:resource="https://www2.tosyo-saga.jp/kentosyo2/opac/switch-detail-iccap.do?bibid=1101697246"/>
+      <rdfs:seeAlso rdf:resource="https://opac.miraionlibrary.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000002218478"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.oita.jp/winj/opac/switch-detail-iccap.do?bibid=1102349991"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.miyazaki.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1101876720"/>
+      <rdfs:seeAlso rdf:resource="https://www2.library.pref.kagoshima.jp/kento/opac/switch-detail-iccap.do?bibid=1111314284"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I025056496"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970023484839471804"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/79737402JAAA01MBJE3X"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784797374025"/>
+      <dc:description> 2013</dc:description>
+    </item>
+    <item>
+      <title>影響力の武器 : なぜ、人は動かされるのか</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I000002133645</link>
+      <description><![CDATA[<p>誠信書房,1991,4-414-30269-2<p><ul><li>タイトル：影響力の武器 : なぜ、人は動かされるのか</li><li>タイトル（読み）：エイキョウリョク ノ ブキ</li><li>責任表示：ロバート・B.チャルディーニ 著,社会行動研究会 訳</li></ul>]]></description>
+      <author>Cialdini, Robert B,社会行動研究会,ロバート・B.チャルディーニ 著,社会行動研究会 訳</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I000002133645</guid>
+      <pubDate>Fri, 14 Jun 2002 20:22:00 +0900</pubDate>
+      <dc:title>影響力の武器 : なぜ、人は動かされるのか</dc:title>
+      <dcndl:titleTranscription>エイキョウリョク ノ ブキ</dcndl:titleTranscription>
+      <dc:creator>Cialdini, Robert B</dc:creator>
+      <dc:creator>社会行動研究会</dc:creator>
+      <dcndl:creatorTranscription>シャカイ コウドウ ケンキュウカイ</dcndl:creatorTranscription>
+      <dc:publisher>誠信書房</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">1991</dc:date>
+      <dcterms:issued>1991.9</dcterms:issued>
+      <dcndl:price>3400円 (税込)</dcndl:price>
+      <dc:extent>356p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">4-414-30269-2</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">4-414-30269-2</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">000002133645</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">91068280</dc:identifier>
+      <dc:subject>説得 (心理学)</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">EC71</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC8">361.3</dc:subject>
+      <dc:description>原タイトル: Influence. 2nd ed</dc:description>
+      <dc:description>文献: p337～356</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.hokkaido.jp/wo/opc_srh/"/>
+      <rdfs:seeAlso rdf:resource="https://www.plib.pref.aomori.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1100197558"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.miyagi.jp/winj/opac/switch-detail-iccap.do?bibid=1104175213"/>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1005010234625"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.pref.yamagata.jp/winj/opac/switch-detail-iccap.do?bibid=1100265366"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.ibaraki.jp/licsxp-kopac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001001123661"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.saitama.jp//winj/opac/switch-detail-iccap.do?bibid=1110181558"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.chiba.lg.jp//licsxp-iopac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000000507295"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.chiba.jp/licsxp-opac/WOpacTifSchCmpdDispAction.do"/>
+      <rdfs:seeAlso rdf:resource="https://www.klnet.pref.kanagawa.jp/winj/opac/switch-detail-iccap.do?bibid=1100445227"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1190388815"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.kawasaki.jp/bookdetail?num=1024419&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://opac.pref-lib.niigata.niigata.jp/winj/opac/switch-detail-iccap.do?bibid=1104001650"/>
+      <rdfs:seeAlso rdf:resource="https://www.library-archives.pref.fukui.lg.jp/wo/opc_srh/srh_detail/1103870629/"/>
+      <rdfs:seeAlso rdf:resource="https://www.tosyokan.pref.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1005010278934"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001100956896"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009410156079"/>
+      <rdfs:seeAlso rdf:resource="https://www.shiga-pref-library.jp/wo/opc_srh/srh_detail/0631383/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bib/?B10100992"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000000271133"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib-sakai.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000000121006"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.hyogo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1102605964"/>
+      <rdfs:seeAlso rdf:resource="https://opacsvr01.library.pref.nara.jp/opac/volume/504786"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.wakayama-c.ed.jp/winj/opac/switch-detail-iccap.do?bibid=1100438947"/>
+      <rdfs:seeAlso rdf:resource="https://www2.library.pref.shimane.lg.jp/opac/switch-detail-iccap.do?bibid=1100534564"/>
+      <rdfs:seeAlso rdf:resource="https://opac.libnet.pref.okayama.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009810735945"/>
+      <rdfs:seeAlso rdf:resource="https://www2.hplibra.pref.hiroshima.jp/bib/?B11049375"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.yamaguchi.lg.jp//wo/opc_srh/srh_detail/1000397672/"/>
+      <rdfs:seeAlso rdf:resource="https://alislibopac.bunmori.tokushima.jp/winj/opac/switch-detail-iccap.do?bibid=1100449770"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kagawa.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1101262875"/>
+      <rdfs:seeAlso rdf:resource="https://www.ehimetosyokan.jp/winj/opac/switch-detail-iccap.do?bibid=1100265393"/>
+      <rdfs:seeAlso rdf:resource="https://opac.miraionlibrary.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009110066677"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kumamoto.jp/winj/opac/switch-detail-iccap.do?bibid=1130036186"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.oita.jp/winj/opac/switch-detail-iccap.do?bibid=1103159646"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.okinawa.jp/winj/opac/switch-detail-iccap.do?bibid=1105060103"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I000002133645"/>
+      <rdfs:seeAlso rdf:resource="https://library.sapie.or.jp/cgi-bin/CN1MN1?S00101=J00DTL04&amp;S00222=3347604"/>
+      <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/pid/13078070"/>
+      <rdfs:seeAlso rdf:resource="https://mina.ndl.go.jp/books/R100000049-I027267903"/>
+      <rdfs:seeAlso rdf:resource="https://nierlib.nier.go.jp/opac/opac_details/?lang=0&amp;amode=11&amp;bibid=BB00030984"/>
+      <dc:description> 1991</dc:description>
+    </item>
+    <item>
+      <title>影響力の武器 : コミック版</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I024784390</link>
+      <description><![CDATA[<p>誠信書房,2013,978-4-414-30630-9<p><ul><li>タイトル：影響力の武器 : コミック版</li><li>タイトル（読み）：エイキョウリョク ノ ブキ : コミックバン</li><li>責任表示：ロバート・B.チャルディーニ [原作],安藤清志 監訳,池上小湖 訳</li><li>NDC(9)：361.3</li></ul>]]></description>
+      <author>Cialdini, Robert B,安藤, 清志, 1950-,池上, 小湖,ロバート・B.チャルディーニ [原作],安藤清志 監訳,池上小湖 訳</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I024784390</guid>
+      <pubDate>Tue, 1 Oct 2013 01:04:23 +0900</pubDate>
+      <dc:title>影響力の武器 : コミック版</dc:title>
+      <dcndl:titleTranscription>エイキョウリョク ノ ブキ : コミックバン</dcndl:titleTranscription>
+      <dc:creator>Cialdini, Robert B</dc:creator>
+      <dc:creator>安藤, 清志, 1950-</dc:creator>
+      <dc:creator>池上, 小湖</dc:creator>
+      <dcndl:creatorTranscription>アンドウ, キヨシ, 1950-</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>イケガミ, サコ</dcndl:creatorTranscription>
+      <dc:publisher>誠信書房</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2013</dc:date>
+      <dcterms:issued>2013.9</dcterms:issued>
+      <dcndl:price>1000円</dcndl:price>
+      <dc:extent>57p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-414-30630-9</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">024784390</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">22304316</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">32977241</dc:identifier>
+      <dc:subject>説得 (心理学)</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">EC71</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC9">361.3</dc:subject>
+      <dc:description>原タイトル: INFLUENCE</dc:description>
+      <dc:description>文献あり</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1008000709109"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000012798924"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I024784390"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970023484878077481"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784414306309"/>
+      <dc:description> 2013</dc:description>
+    </item>
+    <item>
+      <title>影響力の武器</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I030098581</link>
+      <description><![CDATA[<p>実践編,誠信書房,2019,978-4-414-30425-1<p><ul><li>タイトル：影響力の武器</li><li>タイトル（読み）：エイキョウリョク ノ ブキ</li><li>NDC(10)：361.3</li></ul>]]></description>
+      <author>Goldstein, Noah J,Martin, Steve J,Cialdini, Robert B,安藤, 清志, 1950-,曽根, 寛樹, 1976-</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I030098581</guid>
+      <pubDate>Thu, 26 Dec 2019 01:22:05 +0900</pubDate>
+      <dc:title>影響力の武器</dc:title>
+      <dcndl:titleTranscription>エイキョウリョク ノ ブキ</dcndl:titleTranscription>
+      <dc:creator>Goldstein, Noah J</dc:creator>
+      <dc:creator>Martin, Steve J</dc:creator>
+      <dc:creator>Cialdini, Robert B</dc:creator>
+      <dc:creator>安藤, 清志, 1950-</dc:creator>
+      <dc:creator>曽根, 寛樹, 1976-</dc:creator>
+      <dcndl:creatorTranscription>アンドウ, キヨシ, 1950-</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ソネ, ヒロキ, 1976-</dcndl:creatorTranscription>
+      <dcndl:volume>実践編</dcndl:volume>
+      <dcndl:edition>第2版</dcndl:edition>
+      <dc:publisher>誠信書房</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2019</dc:date>
+      <dcterms:issued>2019.12</dcterms:issued>
+      <dcndl:price>2200円</dcndl:price>
+      <dc:extent>309p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-414-30425-1</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">030098581</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23312468</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">34009608</dc:identifier>
+      <dc:subject>説得 (心理学)</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">EC71</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">361.3</dc:subject>
+      <dc:description>原タイトル: YES! 原著10周年記念版の翻訳</dc:description>
+      <dc:description>文献あり</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1008001437009"/>
+      <rdfs:seeAlso rdf:resource="https://www.plib.pref.aomori.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1104124350"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.miyagi.jp/winj/opac/switch-detail-iccap.do?bibid=1102180632"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.pref.yamagata.jp/winj/opac/switch-detail-iccap.do?bibid=1120248169"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.city.saitama.jp/bookdetail?num=2965448&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.chiba.lg.jp/licsxp-iopac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000100766592"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.chiba.jp/licsxp-opac/WOpacTifSchCmpdDispAction.do"/>
+      <rdfs:seeAlso rdf:resource="https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1153471334"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1113745782"/>
+      <rdfs:seeAlso rdf:resource="https://lib2.lib.pref.toyama.jp/opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000000816550"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.ishikawa.lg.jp/wo/opc_srh/srh_detail/1000001281545/"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.gifu.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1190452620"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001103648637"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bib/?B13761471"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib-sakai.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1007000988833"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.wakayama-c.ed.jp/winj/opac/switch-detail-iccap.do?bibid=1120087595"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.tottori.jp/winj/opac/switch-detail-iccap.do?bibid=1120308491"/>
+      <rdfs:seeAlso rdf:resource="https://opac.libnet.pref.okayama.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009812363207"/>
+      <rdfs:seeAlso rdf:resource="https://alislibopac.bunmori.tokushima.jp/winj/opac/switch-detail-iccap.do?bibid=1110417570"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kagawa.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1130183521"/>
+      <rdfs:seeAlso rdf:resource="https://www2.tosyo-saga.jp/kentosyo2/opac/switch-detail-iccap.do?bibid=1102248449"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I030098581"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/41400000000000000033"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784414304251"/>
+      <dc:description> 2019</dc:description>
+    </item>
+    <item>
+      <title>影響力の武器</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I027457180</link>
+      <description><![CDATA[<p>戦略編,誠信書房,2016,978-4-414-30423-7<p><ul><li>タイトル：影響力の武器</li><li>タイトル（読み）：エイキョウリョク ノ ブキ</li><li>責任表示：スティーブ・J・マーティン, ノア・J・ゴールドスタイン, ロバート・B・チャルディーニ 著,安藤清志 監訳,曽根寛樹 訳</li><li>NDC(9)：361.3</li></ul>]]></description>
+      <author>Martin, Steve J,Goldstein, Noah J,Cialdini, Robert B,安藤, 清志, 1950-,曽根, 寛樹, 1976-,スティーブ・J・マーティン, ノア・J・ゴールドスタイン, ロバート・B・チャルディーニ 著,安藤清志 監訳,曽根寛樹 訳</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I027457180</guid>
+      <pubDate>Tue, 2 Aug 2016 18:38:10 +0900</pubDate>
+      <dc:title>影響力の武器</dc:title>
+      <dcndl:titleTranscription>エイキョウリョク ノ ブキ</dcndl:titleTranscription>
+      <dc:creator>Martin, Steve J</dc:creator>
+      <dc:creator>Goldstein, Noah J</dc:creator>
+      <dc:creator>Cialdini, Robert B</dc:creator>
+      <dc:creator>安藤, 清志, 1950-</dc:creator>
+      <dc:creator>曽根, 寛樹, 1976-</dc:creator>
+      <dcndl:creatorTranscription>アンドウ, キヨシ, 1950-</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ソネ, ヒロキ, 1976-</dcndl:creatorTranscription>
+      <dcndl:volume>戦略編</dcndl:volume>
+      <dc:publisher>誠信書房</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2016</dc:date>
+      <dcterms:issued>2016.7</dcterms:issued>
+      <dcndl:price>2200円</dcndl:price>
+      <dc:extent>309p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-414-30423-7</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">027457180</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">22762688</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">33469874</dc:identifier>
+      <dc:subject>説得 (心理学)</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">EC71</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC9">361.3</dc:subject>
+      <dc:description>原タイトル: THE SMALL BIG</dc:description>
+      <dc:description>文献あり</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1008001069852"/>
+      <rdfs:seeAlso rdf:resource="https://www.plib.pref.aomori.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1103809587"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.miyagi.jp/winj/opac/switch-detail-iccap.do?bibid=1101873486"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.pref.yamagata.jp/winj/opac/switch-detail-iccap.do?bibid=1103556072"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.ibaraki.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1003000155445"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.city.saitama.jp/bookdetail?num=2594766&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.chiba.jp/licsxp-opac/WOpacTifSchCmpdDispAction.do"/>
+      <rdfs:seeAlso rdf:resource="https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1152848274"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1113397798"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.kawasaki.jp/bookdetail?num=2802639&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://opac.pref-lib.niigata.niigata.jp/winj/opac/switch-detail-iccap.do?bibid=1107939257"/>
+      <rdfs:seeAlso rdf:resource="https://lib2.lib.pref.toyama.jp/opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000000592195"/>
+      <rdfs:seeAlso rdf:resource="https://www.library-archives.pref.fukui.lg.jp/wo/opc_srh/srh_detail/1110193615/"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.gifu.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1190140359"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001103344990"/>
+      <rdfs:seeAlso rdf:resource="http://websv.aichi-pref-library.jp/winj/opac/switch-detail-iccap.do?bibid=1190240474"/>
+      <rdfs:seeAlso rdf:resource="https://www.shiga-pref-library.jp/wo/opc_srh/srh_detail/4431482/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bib/?B13325580"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000014136616"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib-sakai.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1007000649068"/>
+      <rdfs:seeAlso rdf:resource="https://opacsvr01.library.pref.nara.jp/opac/volume/1323705"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.wakayama-c.ed.jp/winj/opac/switch-detail-iccap.do?bibid=1102873568"/>
+      <rdfs:seeAlso rdf:resource="https://opac.libnet.pref.okayama.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009812034449"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.city.hiroshima.jp/winj/opac/switch-detail-iccap.do?bibid=1110079266"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kagawa.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1110391569"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.pref.fukuoka.jp/winj/opac/switch-detail-iccap.do?bibid=1111271138"/>
+      <rdfs:seeAlso rdf:resource="https://opac.miraionlibrary.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000002483224"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.okinawa.jp/winj/opac/switch-detail-iccap.do?bibid=1101349650"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I027457180"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/90357800000000236116"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784414304237"/>
+      <dc:description> 2016</dc:description>
+    </item>
+    <item>
+      <title>影響力の武器 : なぜ、人は動かされるのか</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I000009103263</link>
+      <description><![CDATA[<p>誠信書房,2007,978-4-414-30416-9<p><ul><li>タイトル：影響力の武器 : なぜ、人は動かされるのか</li><li>タイトル（読み）：エイキョウリョク ノ ブキ : ナゼ ヒト ワ ウゴカサレルノカ</li><li>責任表示：ロバート・B.チャルディーニ 著,社会行動研究会 訳</li><li>NDC(9)：361.3</li></ul>]]></description>
+      <author>Cialdini, Robert B,社会行動研究会,ロバート・B.チャルディーニ 著,社会行動研究会 訳</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I000009103263</guid>
+      <pubDate>Mon, 15 Oct 2007 20:16:17 +0900</pubDate>
+      <dc:title>影響力の武器 : なぜ、人は動かされるのか</dc:title>
+      <dcndl:titleTranscription>エイキョウリョク ノ ブキ : ナゼ ヒト ワ ウゴカサレルノカ</dcndl:titleTranscription>
+      <dc:creator>Cialdini, Robert B</dc:creator>
+      <dc:creator>社会行動研究会</dc:creator>
+      <dcndl:creatorTranscription>シャカイ コウドウ ケンキュウカイ</dcndl:creatorTranscription>
+      <dcndl:edition>第2版</dcndl:edition>
+      <dc:publisher>誠信書房</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2007</dc:date>
+      <dcterms:issued>2007.8</dcterms:issued>
+      <dcndl:price>2800円</dcndl:price>
+      <dc:extent>469p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-414-30416-9</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">000009103263</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">21299145</dc:identifier>
+      <dc:subject>説得 (心理学)</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">EC71</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC9">361.3</dc:subject>
+      <dc:description>原タイトル: Influence. (4th ed.)</dc:description>
+      <dc:description>文献あり</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1006700450269"/>
+      <rdfs:seeAlso rdf:resource="https://www.plib.pref.aomori.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1102883629"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.miyagi.jp/winj/opac/switch-detail-iccap.do?bibid=1100684493"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.pref.yamagata.jp/winj/opac/switch-detail-iccap.do?bibid=1101672050"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.ibaraki.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001001491472"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.pref.tochigi.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1101437154"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.city.saitama.jp/bookdetail?num=2156381&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.chiba.lg.jp//licsxp-iopac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000001779962"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1107066441"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.kawasaki.jp/bookdetail?num=622849&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://opac.pref-lib.niigata.niigata.jp/winj/opac/switch-detail-iccap.do?bibid=1106199200"/>
+      <rdfs:seeAlso rdf:resource="https://lib2.lib.pref.toyama.jp/opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009810719930"/>
+      <rdfs:seeAlso rdf:resource="https://www.library-archives.pref.fukui.lg.jp/wo/opc_srh/srh_detail/1104702956/"/>
+      <rdfs:seeAlso rdf:resource="https://www.tosyokan.pref.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000710387457"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001101621617"/>
+      <rdfs:seeAlso rdf:resource="http://websv.aichi-pref-library.jp/winj/opac/switch-detail-iccap.do?bibid=1182053182"/>
+      <rdfs:seeAlso rdf:resource="http://opac1.library.pref.mie.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1102563936"/>
+      <rdfs:seeAlso rdf:resource="https://www.shiga-pref-library.jp/wo/opc_srh/srh_detail/2066607/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bib/?B12268740"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000011493188"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib-sakai.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000700284421"/>
+      <rdfs:seeAlso rdf:resource="https://opacsvr01.library.pref.nara.jp/opac/volume/514448"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.wakayama-c.ed.jp/winj/opac/switch-detail-iccap.do?bibid=1100525935"/>
+      <rdfs:seeAlso rdf:resource="https://opac.libnet.pref.okayama.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009811005133"/>
+      <rdfs:seeAlso rdf:resource="https://www2.hplibra.pref.hiroshima.jp/bib/?B11465159"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kagawa.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1100146911"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kumamoto.jp/winj/opac/switch-detail-iccap.do?bibid=1100765439"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.miyazaki.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1101665080"/>
+      <rdfs:seeAlso rdf:resource="https://www2.library.pref.kagoshima.jp/kento/opac/switch-detail-iccap.do?bibid=1107050248"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.okinawa.jp/winj/opac/switch-detail-iccap.do?bibid=1100370268"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I000009103263"/>
+      <rdfs:seeAlso rdf:resource="https://app.sys.affrc.go.jp/api/QQ20310629"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784414304169"/>
+      <dc:description> 2007</dc:description>
+    </item>
+    <item>
+      <title>影響力の武器 : なぜ、人は動かされるのか</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I025549765</link>
+      <description><![CDATA[<p>誠信書房,2014,978-4-414-30422-0<p><ul><li>タイトル：影響力の武器 : なぜ、人は動かされるのか</li><li>タイトル（読み）：エイキョウリョク ノ ブキ : ナゼ ヒト ワ ウゴカサレル ノカ</li><li>責任表示：ロバート・B・チャルディーニ 著,社会行動研究会 訳</li><li>NDC(9)：361.3</li></ul>]]></description>
+      <author>Cialdini, Robert B,社会行動研究会,ロバート・B・チャルディーニ 著,社会行動研究会 訳</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I025549765</guid>
+      <pubDate>Fri, 8 Aug 2014 01:30:36 +0900</pubDate>
+      <dc:title>影響力の武器 : なぜ、人は動かされるのか</dc:title>
+      <dcndl:titleTranscription>エイキョウリョク ノ ブキ : ナゼ ヒト ワ ウゴカサレル ノカ</dcndl:titleTranscription>
+      <dc:creator>Cialdini, Robert B</dc:creator>
+      <dc:creator>社会行動研究会</dc:creator>
+      <dcndl:creatorTranscription>シャカイ コウドウ ケンキュウカイ</dcndl:creatorTranscription>
+      <dcndl:edition>第3版</dcndl:edition>
+      <dc:publisher>誠信書房</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2014</dc:date>
+      <dcterms:issued>2014.7</dcterms:issued>
+      <dcndl:price>2700円</dcndl:price>
+      <dc:extent>476p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-414-30422-0</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">025549765</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">22442211</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">33122142</dc:identifier>
+      <dc:subject>説得 (心理学)</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">EC71</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC9">361.3</dc:subject>
+      <dc:description>原タイトル: INFLUENCE 原著第5版の翻訳</dc:description>
+      <dc:description>文献あり</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.hokkaido.jp/wo/opc_srh/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1008000838768"/>
+      <rdfs:seeAlso rdf:resource="https://www.plib.pref.aomori.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1103608652"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.miyagi.jp/winj/opac/switch-detail-iccap.do?bibid=1101675129"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.pref.yamagata.jp/winj/opac/switch-detail-iccap.do?bibid=1103356735"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.ibaraki.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001002295408"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.pref.tochigi.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1101975647"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.saitama.jp/winj/opac/switch-detail-iccap.do?bibid=1101547798"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.city.saitama.jp/bookdetail?num=455131&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.chiba.lg.jp//licsxp-iopac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000100189398"/>
+      <rdfs:seeAlso rdf:resource="https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1152482772"/>
+      <rdfs:seeAlso rdf:resource="https://www.klnet.pref.kanagawa.jp/winj/opac/switch-detail-iccap.do?bibid=1104792733"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1113180177"/>
+      <rdfs:seeAlso rdf:resource="https://lib2.lib.pref.toyama.jp/opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000000418596"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.ishikawa.lg.jp/wo/opc_srh/srh_detail/1000000770070/"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.yamanashi.jp/licsxp-opac/WOpacMnuTopInitAction.do"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.nagano.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000000859537"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.gifu.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1102850271"/>
+      <rdfs:seeAlso rdf:resource="https://www.tosyokan.pref.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002000450790"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001103149447"/>
+      <rdfs:seeAlso rdf:resource="http://websv.aichi-pref-library.jp/winj/opac/switch-detail-iccap.do?bibid=1190040718"/>
+      <rdfs:seeAlso rdf:resource="http://opac1.library.pref.mie.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1110382109"/>
+      <rdfs:seeAlso rdf:resource="https://www.shiga-pref-library.jp/wo/opc_srh/srh_detail/4278950/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bib/?B13053232"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000013024284"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib-sakai.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1007000440868"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.tottori.jp/winj/opac/switch-detail-iccap.do?bibid=1102032957"/>
+      <rdfs:seeAlso rdf:resource="https://opac.libnet.pref.okayama.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009811807601"/>
+      <rdfs:seeAlso rdf:resource="https://www2.hplibra.pref.hiroshima.jp/bib/?B12046019"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.city.hiroshima.jp/winj/opac/switch-detail-iccap.do?bibid=1103631688"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.yamaguchi.lg.jp//wo/opc_srh/srh_detail/1001200638/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kagawa.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1110225255"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.pref.fukuoka.jp/winj/opac/switch-detail-iccap.do?bibid=1111068079"/>
+      <rdfs:seeAlso rdf:resource="https://www2.tosyo-saga.jp/kentosyo2/opac/switch-detail-iccap.do?bibid=1101753253"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.oita.jp/winj/opac/switch-detail-iccap.do?bibid=1102406948"/>
+      <rdfs:seeAlso rdf:resource="https://www2.library.pref.kagoshima.jp/kento/opac/switch-detail-iccap.do?bibid=1111372414"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.okinawa.jp/winj/opac/switch-detail-iccap.do?bibid=1101150262"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I025549765"/>
+      <rdfs:seeAlso rdf:resource="https://library.sapie.or.jp/cgi-bin/CN1MN1?S00101=J00DTL04&amp;S00222=3320687"/>
+      <rdfs:seeAlso rdf:resource="https://app.sys.affrc.go.jp/api/QQ20573993"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/41400000000000000024"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/90357800000000193032"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784414304220"/>
+      <rdfs:seeAlso rdf:resource="https://nierlib.nier.go.jp/opac/opac_details/?lang=0&amp;amode=11&amp;bibid=BB20070398"/>
+      <dc:description> 2014</dc:description>
+    </item>
+    <item>
+      <title>影響力の武器 : 人を動かす七つの原理</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I033134045</link>
+      <description><![CDATA[<p>誠信書房,2023,978-4-414-30429-9<p><ul><li>タイトル：影響力の武器 : 人を動かす七つの原理</li><li>タイトル（読み）：エイキョウリョク ノ ブキ : ヒト オ ウゴカス ナナツ ノ ゲンリ</li><li>責任表示：ロバート・B・チャルディーニ 著,社会行動研究会 監訳</li><li>NDC(10)：361.3</li></ul>]]></description>
+      <author>Cialdini, Robert B,社会行動研究会,ロバート・B・チャルディーニ 著,社会行動研究会 監訳</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I033134045</guid>
+      <pubDate>Wed, 6 Dec 2023 00:16:43 +0900</pubDate>
+      <dc:title>影響力の武器 : 人を動かす七つの原理</dc:title>
+      <dcndl:titleTranscription>エイキョウリョク ノ ブキ : ヒト オ ウゴカス ナナツ ノ ゲンリ</dcndl:titleTranscription>
+      <dc:creator>Cialdini, Robert B</dc:creator>
+      <dc:creator>社会行動研究会</dc:creator>
+      <dcndl:creatorTranscription>シャカイ コウドウ ケンキュウカイ</dcndl:creatorTranscription>
+      <dcndl:edition>新版</dcndl:edition>
+      <dc:publisher>誠信書房</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2023</dc:date>
+      <dcterms:issued>2023.11</dcterms:issued>
+      <dcndl:price>2900円</dcndl:price>
+      <dc:extent>580p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-414-30429-9</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">033134045</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23916365</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">34539730</dc:identifier>
+      <dc:subject>交渉</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">EC71</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">361.3</dc:subject>
+      <dc:description>出版</dc:description>
+      <dc:description>原タイトル: INFLUENCE 原著新版の翻訳</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1008001810245"/>
+      <rdfs:seeAlso rdf:resource="https://www.plib.pref.aomori.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1120142836"/>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009921056945"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.pref.yamagata.jp/winj/opac/switch-detail-iccap.do?bibid=1120566286"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.ibaraki.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1003000829544"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.pref.tochigi.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1102638068"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.saitama.jp/winj/opac/switch-detail-iccap.do?bibid=1198408526"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.city.saitama.jp/bookdetail?num=3334987&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.chiba.lg.jp/licsxp-iopac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000101112068"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.chiba.jp/licsxp-opac/WOpacTifSchCmpdDispAction.do"/>
+      <rdfs:seeAlso rdf:resource="https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1154261431"/>
+      <rdfs:seeAlso rdf:resource="https://www.klnet.pref.kanagawa.jp/winj/opac/switch-detail-iccap.do?bibid=1120840109"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1122095957"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.kawasaki.jp/bookdetail?num=3739914&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://lib2.lib.pref.toyama.jp/opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000001039497"/>
+      <rdfs:seeAlso rdf:resource="https://www.library-archives.pref.fukui.lg.jp/wo/opc_srh/srh_detail/1000311332/"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.yamanashi.jp/licsxp-opac/WOpacMnuTopInitAction.do"/>
+      <rdfs:seeAlso rdf:resource="https://www.tosyokan.pref.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1006000777918"/>
+      <rdfs:seeAlso rdf:resource="http://opac1.library.pref.mie.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1113664508"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bib/?B14354663"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000015442306"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib-sakai.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1007001343955"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.tottori.jp/winj/opac/switch-detail-iccap.do?bibid=1120574859"/>
+      <rdfs:seeAlso rdf:resource="https://opac.libnet.pref.okayama.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009812715665"/>
+      <rdfs:seeAlso rdf:resource="https://www2.hplibra.pref.hiroshima.jp/bib/?B13613371"/>
+      <rdfs:seeAlso rdf:resource="https://www.ehimetosyokan.jp/winj/opac/switch-detail-iccap.do?bibid=1120088401"/>
+      <rdfs:seeAlso rdf:resource="https://www2.tosyo-saga.jp/kentosyo2/opac/switch-detail-iccap.do?bibid=1102561298"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.oita.jp/winj/opac/switch-detail-iccap.do?bibid=1110523774"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.miyazaki.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1102581738"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I033134045"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970023484923049890"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970304959899446712"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/90357800000000273019"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784414304299"/>
+      <dc:description> 2023</dc:description>
+    </item>
+    <item>
+      <title>PRE-SUASION : 影響力と説得のための革命的瞬間</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I028671746</link>
+      <description><![CDATA[<p>誠信書房,2017,978-4-414-30424-4<p><ul><li>タイトル：PRE-SUASION : 影響力と説得のための革命的瞬間</li><li>タイトル（読み）：プリスエージョン : エイキョウリョク ト セットク ノ タメ ノ カクメイテキ シュンカン</li><li>責任表示：ロバート・チャルディーニ 著,安藤清志 監訳,曽根寛樹 訳</li><li>NDC(10)：361.454</li></ul>]]></description>
+      <author>Cialdini, Robert B,安藤, 清志, 1950-,曽根, 寛樹, 1976-,ロバート・チャルディーニ 著,安藤清志 監訳,曽根寛樹 訳</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I028671746</guid>
+      <pubDate>Sat, 6 Jan 2018 01:32:22 +0900</pubDate>
+      <dc:title>PRE-SUASION : 影響力と説得のための革命的瞬間</dc:title>
+      <dcndl:titleTranscription>プリスエージョン : エイキョウリョク ト セットク ノ タメ ノ カクメイテキ シュンカン</dcndl:titleTranscription>
+      <dc:creator>Cialdini, Robert B</dc:creator>
+      <dc:creator>安藤, 清志, 1950-</dc:creator>
+      <dc:creator>曽根, 寛樹, 1976-</dc:creator>
+      <dcndl:creatorTranscription>アンドウ, キヨシ, 1950-</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ソネ, ヒロキ, 1976-</dcndl:creatorTranscription>
+      <dc:publisher>誠信書房</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2017</dc:date>
+      <dcterms:issued>2017.12</dcterms:issued>
+      <dcndl:price>2700円</dcndl:price>
+      <dc:extent>489p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-414-30424-4</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">028671746</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">22989873</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">33696977</dc:identifier>
+      <dc:subject>説得 (心理学)</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">EC235</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">361.454</dc:subject>
+      <dc:description>原タイトル: PRE-SUASION</dc:description>
+      <dc:description>文献あり</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.hokkaido.jp/wo/opc_srh/"/>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009920544166"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.pref.tochigi.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1102230559"/>
+      <rdfs:seeAlso rdf:resource="https://www1.library.pref.gunma.jp/winj/opac/switch-detail-iccap.do?bibid=1110581279"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.city.saitama.jp/bookdetail?num=2755229&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1153106612"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1113546558"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.kawasaki.jp/bookdetail?num=2980276&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://opac.pref-lib.niigata.niigata.jp/winj/opac/switch-detail-iccap.do?bibid=1120091519"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.ishikawa.lg.jp/wo/opc_srh/srh_detail/1000001095602/"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.gifu.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1190273261"/>
+      <rdfs:seeAlso rdf:resource="https://www.tosyokan.pref.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1006000256205"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001103474249"/>
+      <rdfs:seeAlso rdf:resource="https://www.shiga-pref-library.jp/wo/opc_srh/srh_detail/4543487/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kyoto.jp/bib/?B11472833"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bib/?B13509168"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000014416102"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.hyogo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1103396948"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.wakayama-c.ed.jp/winj/opac/switch-detail-iccap.do?bibid=1103010493"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.tottori.jp/winj/opac/switch-detail-iccap.do?bibid=1120156667"/>
+      <rdfs:seeAlso rdf:resource="https://opac.libnet.pref.okayama.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009812174906"/>
+      <rdfs:seeAlso rdf:resource="https://www2.hplibra.pref.hiroshima.jp/bib/?B12420233"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.city.hiroshima.jp/winj/opac/switch-detail-iccap.do?bibid=1110209991"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.yamaguchi.lg.jp//wo/opc_srh/srh_detail/1001524340/"/>
+      <rdfs:seeAlso rdf:resource="https://www.ehimetosyokan.jp/winj/opac/switch-detail-iccap.do?bibid=1120026842"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.pref.fukuoka.jp/winj/opac/switch-detail-iccap.do?bibid=1111404224"/>
+      <rdfs:seeAlso rdf:resource="https://www2.tosyo-saga.jp/kentosyo2/opac/switch-detail-iccap.do?bibid=1102074533"/>
+      <rdfs:seeAlso rdf:resource="https://opac.miraionlibrary.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000002620698"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kumamoto.jp/winj/opac/switch-detail-iccap.do?bibid=1102626123"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.oita.jp/winj/opac/switch-detail-iccap.do?bibid=1110033468"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I028671746"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971993809754046794"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/90357800000000244166"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784414304244"/>
+      <dc:description> 2017</dc:description>
+    </item>
+    <item>
+      <title>ポケットブック影響力の武器 : 仕事と人間関係が変わる21の心理学</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I030449088</link>
+      <description><![CDATA[<p>誠信書房,2020,978-4-414-30427-5<p><ul><li>タイトル：ポケットブック影響力の武器 : 仕事と人間関係が変わる21の心理学</li><li>タイトル（読み）：ポケット ブック エイキョウリョク ノ ブキ : シゴト ト ニンゲン カンケイ ガ カワル ニジュウイチ ノ シンリガク</li><li>責任表示：N.ゴールドスタイン, S.マーティン, R.B.チャルディーニ 著,安藤清志 監訳,曽根寛樹 訳</li><li>NDC(10)：361.3</li></ul>]]></description>
+      <author>Goldstein, Noah J,Martin, Steve J,Cialdini, Robert B,安藤, 清志, 1950-,曽根, 寛樹, 1976-,N.ゴールドスタイン, S.マーティン, R.B.チャルディーニ 著,安藤清志 監訳,曽根寛樹 訳</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I030449088</guid>
+      <pubDate>Fri, 4 Sep 2020 23:30:36 +0900</pubDate>
+      <dc:title>ポケットブック影響力の武器 : 仕事と人間関係が変わる21の心理学</dc:title>
+      <dcndl:titleTranscription>ポケット ブック エイキョウリョク ノ ブキ : シゴト ト ニンゲン カンケイ ガ カワル ニジュウイチ ノ シンリガク</dcndl:titleTranscription>
+      <dc:creator>Goldstein, Noah J</dc:creator>
+      <dc:creator>Martin, Steve J</dc:creator>
+      <dc:creator>Cialdini, Robert B</dc:creator>
+      <dc:creator>安藤, 清志, 1950-</dc:creator>
+      <dc:creator>曽根, 寛樹, 1976-</dc:creator>
+      <dcndl:creatorTranscription>アンドウ, キヨシ, 1950-</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ソネ, ヒロキ, 1976-</dcndl:creatorTranscription>
+      <dc:publisher>誠信書房</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2020</dc:date>
+      <dcterms:issued>2020.6</dcterms:issued>
+      <dcndl:price>1300円</dcndl:price>
+      <dc:extent>121p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-414-30427-5</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">030449088</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23413418</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">34081518</dc:identifier>
+      <dc:subject>説得 (心理学)</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">EC71</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">361.3</dc:subject>
+      <dc:description>原タイトル: THE LITTLE BOOK OF YES</dc:description>
+      <dc:description>文献あり</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.plib.pref.aomori.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1104169297"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1113794011"/>
+      <rdfs:seeAlso rdf:resource="https://lib2.lib.pref.toyama.jp/opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000000848514"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.ishikawa.lg.jp/wo/opc_srh/srh_detail/1000001328511/"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000014876290"/>
+      <rdfs:seeAlso rdf:resource="https://opac.libnet.pref.okayama.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009812409800"/>
+      <rdfs:seeAlso rdf:resource="https://opac.library.kochi.jp/winj/opac/switch-detail-iccap.do?bibid=1120472816"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.pref.fukuoka.jp/winj/opac/switch-detail-iccap.do?bibid=1111626611"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I030449088"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971430859835124871"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784414304275"/>
+      <dc:description> 2020</dc:description>
+    </item>
+    <item>
+      <title>Influence : science and practice</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I025063922</link>
+      <description><![CDATA[<p>Allyn and Bacon,2001,0321011473<p><ul><li>タイトル：Influence : science and practice</li><li>責任表示：Robert B. Cialdini.</li></ul>]]></description>
+      <author>Cialdini, Robert B,Robert B. Cialdini.</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I025063922</guid>
+      <pubDate>Thu, 30 Jun 2016 20:45:57 +0900</pubDate>
+      <dc:title>Influence : science and practice</dc:title>
+      <dc:creator>Cialdini, Robert B</dc:creator>
+      <dcndl:edition>Fourth edition.</dcndl:edition>
+      <dc:publisher>Allyn and Bacon</dc:publisher>
+      <dcndl:publicationPlace>US</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2001</dc:date>
+      <dcterms:issued>[2001]</dcterms:issued>
+      <dc:extent>x, 262 pages</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">0321011473</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">025063922</dc:identifier>
+      <dc:identifier xsi:type="dcndl:USMARCNO">00026647</dc:identifier>
+      <dc:identifier xsi:type="dcndl:OCLCNO">43607370</dc:identifier>
+      <dc:subject>Influence (Psychology)</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">EC71</dc:subject>
+      <dc:subject xsi:type="dcterms:LCC">BF774</dc:subject>
+      <dc:subject xsi:type="dcterms:DDC">153.8/52</dc:subject>
+      <dc:description>Includes bibliographical references (pages 241-256) and index.</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I025063922"/>
+      <dc:description> 2001</dc:description>
+    </item>
+  </channel>
+</rss>

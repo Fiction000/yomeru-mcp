@@ -1,0 +1,164 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { parseIsbnQuery, toIsbn10, toIsbn13 } from "../src/isbn.js";
+import { authorsOverlap, coreTitle, sameTitle } from "../src/normalize.js";
+import { recommend } from "../src/resolve.js";
+import { indexByTitle, matchAozora, parseAozoraCsv } from "../src/sources/aozora.js";
+import { readCheck, toLibraryState } from "../src/sources/calil.js";
+import { freeIn, indexCatalog, matchGutenberg, parseCatalog, parsePeople } from "../src/sources/gutenberg.js";
+import { originalTitleFrom, parseNdlOpenSearch } from "../src/sources/ndl.js";
+import { matchOwned, parseKindleNote } from "../src/sources/owned.js";
+import type { ReadOption, SourceReport } from "../src/types.js";
+
+const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8");
+const T = "2026-12-02T00:00:00.000Z";
+
+describe("isbn", () => {
+  it("converts and validates", () => {
+    expect(toIsbn13("4-414-30269-2")).toBe("9784414302691");
+    expect(toIsbn13("978-4-414-30422-0")).toBe("9784414304220");
+    expect(toIsbn13("9784414304221")).toBeUndefined();
+    expect(toIsbn13("006124189X")).toBe("9780061241895");
+    expect(toIsbn10("9780061241895")).toBe("006124189X");
+  });
+  it("treats only a whole-string ISBN as an ISBN query", () => {
+    expect(parseIsbnQuery(" 978-4-414-30422-0 ")).toBe("9784414304220");
+    expect(parseIsbnQuery("1984")).toBeUndefined();
+    expect(parseIsbnQuery("Influence 9784414304220")).toBeUndefined();
+  });
+});
+
+describe("normalize", () => {
+  it("compares main titles across punctuation and subtitles", () => {
+    expect(sameTitle("影響力の武器 : なぜ、人は動かされるのか", "影響力の武器")).toBe(true);
+    expect(sameTitle("Influence: The Psychology of Persuasion", "INFLUENCE")).toBe(true);
+    expect(sameTitle("影響力の正体", "影響力の武器")).toBe(false);
+    expect(coreTitle("The Count of Monte Cristo")).toBe("countofmontecristo");
+  });
+  it("matches authors by family name in either order and in Japanese without a separator", () => {
+    expect(authorsOverlap(["Cialdini"], ["Cialdini, Robert B"])).toBe(true);
+    expect(authorsOverlap(["Robert B. Cialdini"], ["Cialdini, Robert B"])).toBe(true);
+    expect(authorsOverlap(["夏目漱石"], ["夏目, 漱石, 1867-1916"])).toBe(true);
+    expect(authorsOverlap(["Heath"], ["Cialdini, Robert B"])).toBe(false);
+    expect(authorsOverlap(["夏"], ["夏目, 漱石"])).toBe(false);
+  });
+});
+
+describe("ndl opensearch", () => {
+  it("reads translations with their original title", () => {
+    const { total, editions } = parseNdlOpenSearch(fx("ndl_opensearch_any_influence_cialdini.xml"));
+    expect(total).toBe(11);
+    const weapons = editions.find((e) => e.isbn13 === "9784414304220");
+    expect(weapons).toMatchObject({ title: "影響力の武器 : なぜ、人は動かされるのか", lang: "ja", originalTitle: "INFLUENCE", source: "ndl" });
+    expect(weapons!.authors).toContain("Cialdini, Robert B");
+  });
+  it("strips edition notes from the original title", () => {
+    expect(originalTitleFrom(["原タイトル: Influence. 2nd ed"])).toBe("Influence");
+    expect(originalTitleFrom(["原タイトル: INFLUENCE 原著第5版の翻訳"])).toBe("INFLUENCE");
+    expect(originalTitleFrom(["文献あり"])).toBeUndefined();
+  });
+  it("does not label Chinese editions as Japanese", () => {
+    const { editions } = parseNdlOpenSearch(fx("ndl_opensearch_title_wagahai.xml"));
+    expect(editions.filter((e) => e.title.startsWith("我是猫")).every((e) => e.lang !== "ja")).toBe(true);
+  });
+});
+
+describe("gutenberg", () => {
+  const idx = indexCatalog(parseCatalog(fx("pg_catalog_sample.csv")));
+  it("parses authors, translators and BCE dates", () => {
+    expect(parsePeople("Sophocles, 496? BCE-407 BCE; Storr, Francis, 1839-1919 [Translator]")).toEqual([
+      { name: "Sophocles", deathYear: -407, role: "author" },
+      { name: "Storr, Francis", deathYear: 1919, role: "translator" },
+    ]);
+  });
+  it("finds text editions only", () => {
+    const r = matchGutenberg(idx, "Pride and Prejudice", ["Austen"], "JP", T);
+    expect(r.options.map((o) => o.url)).toEqual(["https://www.gutenberg.org/ebooks/1342"]);
+  });
+  it("refuses to call a book free in Japan when a translator died after 1957 or has no dates", () => {
+    const late = { id: "1", title: "X", lang: "en", people: [{ name: "A", deathYear: 1900, role: "author" as const }, { name: "T", deathYear: 1970, role: "translator" as const }] };
+    const undated = { id: "2", title: "Y", lang: "en", people: [{ name: "A", role: "author" as const }] };
+    expect(freeIn(late, "JP").ok).toBe(false);
+    expect(freeIn(undated, "JP").ok).toBe(false);
+    expect(freeIn(late, "US").ok).toBe(true);
+  });
+  it("reports a US-only free copy instead of offering it in Japan", () => {
+    const lateIdx = indexCatalog([{ id: "9", title: "Late Book", lang: "en", people: [{ name: "Writer, Ann", deathYear: 1990, role: "author" }] }]);
+    const r = matchGutenberg(lateIdx, "Late Book", ["Writer"], "JP", T);
+    expect(r.options).toEqual([]);
+    expect(r.usOnly).toEqual(["https://www.gutenberg.org/ebooks/9"]);
+  });
+});
+
+describe("aozora", () => {
+  const idx = indexByTitle(parseAozoraCsv(fx("aozora_sample.csv")));
+  it("matches title and author", () => {
+    const r = matchAozora(idx, "吾輩は猫である", ["夏目漱石"], T);
+    expect(r).toHaveLength(1);
+    expect(r[0]).toMatchObject({ kind: "public_domain", source: "aozora", url: "https://www.aozora.gr.jp/cards/000148/card789.html" });
+  });
+  it("does not match on title alone with the wrong author", () => {
+    expect(matchAozora(idx, "吾輩は猫である", ["太宰治"], T)).toEqual([]);
+  });
+});
+
+describe("calil", () => {
+  it("maps states and keeps unfinished systems as unresolved", () => {
+    expect(toLibraryState("貸出可")).toBe("available");
+    expect(toLibraryState("行方不明")).toBe("other");
+    const r = readCheck(
+      {
+        session: "s",
+        continue: 0,
+        books: {
+          "9784414304220": {
+            Tokyo_Setagaya: { status: "OK", reserveurl: "https://lib/1", libkey: { 世田谷: "貸出中", 経堂: "貸出可" } },
+            Tokyo_Meguro: { status: "Running", reserveurl: "", libkey: {} },
+          },
+        },
+      },
+      new Map([["9784414304220", { isbn13: "9784414304220", lang: "ja" as const }]]),
+      T,
+    );
+    expect(r.options.map((o) => o.kind === "library" && `${o.branch}:${o.state}`)).toEqual(["世田谷:on_loan", "経堂:available"]);
+    expect(r.unresolved).toEqual(["Tokyo_Meguro:9784414304220:Running"]);
+  });
+});
+
+describe("owned", () => {
+  const note = `---\nkindle-sync:\n  bookId: '5509'\n  title: >-\n    SEO 2026: Learn search engine optimization with smart internet marketing\n    strategies (English Edition)\n  author: Adam Clarke\n  asin: B00NH0XZR0\n---\n# SEO 2026\n`;
+  it("reads folded titles from kindle-sync front matter", () => {
+    const b = parseKindleNote(note, "a.md");
+    expect(b).toMatchObject({ authors: ["Adam Clarke"], asin: "B00NH0XZR0" });
+    expect(b!.title).toMatch(/^SEO 2026: Learn search/);
+  });
+  it("needs both the main title and an author to call a book owned", () => {
+    const owned = [parseKindleNote(note, "a.md")!];
+    expect(matchOwned(owned, ["SEO 2026"], ["Clarke"], T)).toHaveLength(1);
+    expect(matchOwned(owned, ["SEO 2026"], ["Someone"], T)).toHaveLength(0);
+    expect(matchOwned(owned, ["SEO 2026"], [], T)).toHaveLength(0);
+  });
+});
+
+describe("recommend", () => {
+  const free: ReadOption = { kind: "public_domain", title: "x", lang: "ja", url: "u", formats: [], source: "aozora", basis: "b", fetchedAt: T };
+  const lib = (state: "available" | "on_loan"): ReadOption => ({
+    kind: "library", isbn13: "9784414304220", lang: "ja", systemId: "S", branch: "B", state, rawState: state, calilUrl: "c", source: "calil", fetchedAt: T,
+  });
+  const failed: SourceReport[] = [{ source: "ndl", status: "rate_limited", fetchedAt: T }];
+  it("never turns a failed source into a definite no", () => {
+    const r = recommend([], failed, true);
+    expect(r.today).toBeUndefined();
+    expect(r.reason).toMatch(/not a definite no/);
+    expect(r.reason).toMatch(/ndl \(rate_limited\)/);
+  });
+  it("says libraries were not checked when no key is set", () => {
+    expect(recommend([], [], false).reason).toMatch(/libraries \(no Calil key/);
+  });
+  it("prefers a free copy today and does not offer an on-loan copy as today", () => {
+    expect(recommend([lib("on_loan"), free], [], true)).toMatchObject({ today: free });
+    const r = recommend([lib("on_loan")], [], true);
+    expect(r.today).toBeUndefined();
+    expect(r.wait).toMatchObject({ state: "on_loan" });
+  });
+});

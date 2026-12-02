@@ -1,0 +1,474 @@
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:openSearch="http://a9.com/-/spec/opensearchrss/1.0/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" version="2.0">
+  <channel>
+    <title>iss-ndl-opac 吾輩は猫である 夏目 - 国立国会図書館サーチ OpenSearch</title>
+    <link>https://ios-v2-prod-eks-alb.ndlsearch.ndl.go.jp/api/opensearch?cnt=10&amp;dpid=iss-ndl-opac&amp;title=%E5%90%BE%E8%BC%A9%E3%81%AF%E7%8C%AB%E3%81%A7%E3%81%82%E3%82%8B&amp;creator=%E5%A4%8F%E7%9B%AE</link>
+    <description>Search results for cnt=10 dpid=iss-ndl-opac title=吾輩は猫である creator=夏目</description>
+    <language>ja</language>
+    <openSearch:totalResults>211</openSearch:totalResults>
+    <openSearch:startIndex>1</openSearch:startIndex>
+    <openSearch:itemsPerPage>10</openSearch:itemsPerPage>
+    <item>
+      <title>赤い実 : ほか</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I000008036046</link>
+      <description><![CDATA[<p>光村図書出版,2005,4-89528-369-0<p><ul><li>タイトル：赤い実 : ほか</li><li>タイトル（読み）：アカイ ミ : ホカ</li><li>責任表示：井上靖, 三木卓, 安岡章太郎, F=ムンテヤーヌ, 山本周五郎, 三浦哲郎, 夏目漱石 著,直野敦 訳</li><li>シリーズ名：光村ライブラリー ; 中学校編 第1巻</li><li>シリーズ名（読み）：ミツムラ ライブラリー ; チュウガッコウヘン ダイ 1カン</li><li>NDC(9)：913.68</li></ul>]]></description>
+      <author>井上, 靖, 1907-1991,三木, 卓, 1935-2023,安岡, 章太郎, 1920-2013,直野, 敦, 1929-,井上靖, 三木卓, 安岡章太郎, F=ムンテヤーヌ, 山本周五郎, 三浦哲郎, 夏目漱石 著,直野敦 訳</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I000008036046</guid>
+      <pubDate>Tue, 1 Sep 2026 20:50:23 +0900</pubDate>
+      <dc:title>赤い実 : ほか</dc:title>
+      <dcndl:titleTranscription>アカイ ミ : ホカ</dcndl:titleTranscription>
+      <dc:creator>井上, 靖, 1907-1991</dc:creator>
+      <dc:creator>三木, 卓, 1935-2023</dc:creator>
+      <dc:creator>安岡, 章太郎, 1920-2013</dc:creator>
+      <dc:creator>直野, 敦, 1929-</dc:creator>
+      <dcndl:creatorTranscription>イノウエ, ヤスシ, 1907-1991</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ミキ, タク, 1935-2023</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ヤスオカ, ショウタロウ, 1920-2013</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ナオノ, アツシ, 1929-</dcndl:creatorTranscription>
+      <dcndl:seriesTitle>光村ライブラリー ; 中学校編 第1巻</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ミツムラ ライブラリー ; チュウガッコウヘン ダイ 1カン</dcndl:seriesTitleTranscription>
+      <dc:publisher>光村図書出版</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2005</dc:date>
+      <dcterms:issued>2005.11</dcterms:issued>
+      <dcndl:price>1000円</dcndl:price>
+      <dc:extent>117p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">4-89528-369-0</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">4-89528-369-0</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">000008036046</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">20963910</dc:identifier>
+      <dcndl:genre>児童図書</dcndl:genre>
+      <dcndl:genreTranscription>ジドウ トショ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y8</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC9">913.68</dc:subject>
+      <dc:description>挿画: 鈴木登良次ほか</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.hokkaido.jp/wo/opc_srh/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1006500279192"/>
+      <rdfs:seeAlso rdf:resource="https://www.plib.pref.aomori.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1102690754"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.iwate.jp/opac/advanced-search"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.miyagi.jp/winj/opac/switch-detail-iccap.do?bibid=1100494528"/>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000000016957"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.pref.yamagata.jp/winj/opac/switch-detail-iccap.do?bibid=1101495067"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.fcs.ed.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001102233228"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.ibaraki.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001001277532"/>
+      <rdfs:seeAlso rdf:resource="https://www1.library.pref.gunma.jp/winj/opac/switch-detail-iccap.do?bibid=1100468484"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.saitama.jp/winj/opac/switch-detail-iccap.do?bibid=1197512435"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.city.saitama.jp/bookdetail?num=1714073&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.chiba.lg.jp//licsxp-iopac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000000702194"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.chiba.jp/licsxp-opac/WOpacTifSchCmpdDispAction.do"/>
+      <rdfs:seeAlso rdf:resource="https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1106710367"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.kawasaki.jp/bookdetail?num=443621&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.sagamihara.kanagawa.jp/TOSHOW/asp/WwShousaiKen.aspx?FCode=1200712"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.ishikawa.lg.jp/wo/opc_srh/srh_detail/1009910684617/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library-archives.pref.fukui.lg.jp/wo/opc_srh/srh_detail/1104557596/"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.yamanashi.jp/licsxp-opac/WOpacMnuTopInitAction.do"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.nagano.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001100297292"/>
+      <rdfs:seeAlso rdf:resource="https://www.tosyokan.pref.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000510199965"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001100494821"/>
+      <rdfs:seeAlso rdf:resource="http://websv.aichi-pref-library.jp/winj/opac/switch-detail-iccap.do?bibid=1160666396"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009915059685"/>
+      <rdfs:seeAlso rdf:resource="http://opac1.library.pref.mie.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1102371292"/>
+      <rdfs:seeAlso rdf:resource="https://www.shiga-pref-library.jp/wo/opc_srh/srh_detail/1896031/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bib/?B12068533"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000011099998"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib-sakai.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000500111748"/>
+      <rdfs:seeAlso rdf:resource="https://opacsvr01.library.pref.nara.jp/opac/volume/561654"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.wakayama-c.ed.jp/winj/opac/switch-detail-iccap.do?bibid=1100490370"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.tottori.jp/winj/opac/switch-detail-iccap.do?bibid=1101316787"/>
+      <rdfs:seeAlso rdf:resource="https://www2.library.pref.shimane.lg.jp/opac/switch-detail-iccap.do?bibid=1100984315"/>
+      <rdfs:seeAlso rdf:resource="https://opac.libnet.pref.okayama.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009810808342"/>
+      <rdfs:seeAlso rdf:resource="https://www2.hplibra.pref.hiroshima.jp/bib/?B11963168"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.city.hiroshima.jp/winj/opac/switch-detail-iccap.do?bibid=1102740184"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.yamaguchi.lg.jp//wo/opc_srh/srh_detail/1000279449/"/>
+      <rdfs:seeAlso rdf:resource="https://alislibopac.bunmori.tokushima.jp/winj/opac/switch-detail-iccap.do?bibid=1102203756"/>
+      <rdfs:seeAlso rdf:resource="https://opac.library.kochi.jp/winj/opac/switch-detail-iccap.do?bibid=1108865971"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.pref.fukuoka.jp/winj/opac/switch-detail-iccap.do?bibid=1106247093"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.fukuoka.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1102964713"/>
+      <rdfs:seeAlso rdf:resource="https://www2.tosyo-saga.jp/kentosyo2/opac/switch-detail-iccap.do?bibid=1100769696"/>
+      <rdfs:seeAlso rdf:resource="https://opac.miraionlibrary.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009810858475"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kumamoto.jp/winj/opac/switch-detail-iccap.do?bibid=1117562203"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.oita.jp/winj/opac/switch-detail-iccap.do?bibid=1100086878"/>
+      <rdfs:seeAlso rdf:resource="https://www2.library.pref.kagoshima.jp/kento/opac/switch-detail-iccap.do?bibid=1105065392"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.okinawa.jp/winj/opac/switch-detail-iccap.do?bibid=1100190082"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I000008036046"/>
+      <rdfs:seeAlso rdf:resource="https://library.sapie.or.jp/cgi-bin/CN1MN1?S00101=J00DTL04&amp;S00222=1100612"/>
+      <rdfs:seeAlso rdf:resource="https://library.sapie.or.jp/cgi-bin/CN1MN1?S00101=J00DTL04&amp;S00222=1786747"/>
+      <rdfs:seeAlso rdf:resource="https://library.sapie.or.jp/cgi-bin/CN1MN1?S00101=J00DTL04&amp;S00222=4664091"/>
+      <rdfs:seeAlso rdf:resource="https://library.sapie.or.jp/cgi-bin/CN1MN1?S00101=J00DTL04&amp;S00222=4855318"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B16451541"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970304959873490212"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784895283694"/>
+      <dc:description> 2005</dc:description>
+    </item>
+    <item>
+      <title>我是猫</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I034040535</link>
+      <description><![CDATA[<p>北京联合出版,2020,9787559638427<p><ul><li>タイトル：我是猫</li><li>タイトル（読み）：ガ ゼ ネコ</li><li>責任表示：夏目漱石 著,孙静 译</li></ul>]]></description>
+      <author>夏目, 漱石, 1867-1916,孙, 静,夏目漱石 著,孙静 译</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I034040535</guid>
+      <pubDate>Thu, 19 Nov 2026 01:14:23 +0900</pubDate>
+      <dc:title>我是猫</dc:title>
+      <dcndl:titleTranscription>ガ ゼ ネコ</dcndl:titleTranscription>
+      <dc:creator>夏目, 漱石, 1867-1916</dc:creator>
+      <dc:creator>孙, 静</dc:creator>
+      <dcndl:creatorTranscription>ナツメ, ソウセキ, 1867-1916</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ソン, セイ</dcndl:creatorTranscription>
+      <dc:publisher>北京联合出版</dc:publisher>
+      <dcndl:publicationPlace>CN</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2020</dc:date>
+      <dcterms:issued>2020.1</dcterms:issued>
+      <dcndl:price>46.00元</dcndl:price>
+      <dc:extent>2, 1, 377 p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">9787559638427</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">9787559638427</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">034040535</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDLC">KH971</dc:subject>
+      <dc:description>出版</dc:description>
+      <dc:description>記述は第13次印刷 (2023.11)による</dc:description>
+      <dc:description>原書タイトル: 吾輩は猫である</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I034040535"/>
+      <dc:description> 2020</dc:description>
+    </item>
+    <item>
+      <title>我是貓 : 首二章 : 日漢對照・精裝有聲版</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I030002887</link>
+      <description><![CDATA[<p>香港中和出版,2018,978-988-8570-09-6<p><ul><li>タイトル：我是貓 : 首二章 : 日漢對照・精裝有聲版</li><li>タイトル（読み）：ガ ゼ ビョウ : シュ ニショウ : ニッカン タイショウ セイソウ ユウセイバン</li><li>責任表示：夏目漱石 著,鄒波 譯</li></ul>]]></description>
+      <author>夏目, 漱石, 1867-1916,鄒, 波,夏目漱石 著,鄒波 譯</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I030002887</guid>
+      <pubDate>Thu, 19 Nov 2026 01:14:38 +0900</pubDate>
+      <dc:title>我是貓 : 首二章 : 日漢對照・精裝有聲版</dc:title>
+      <dcndl:titleTranscription>ガ ゼ ビョウ : シュ ニショウ : ニッカン タイショウ セイソウ ユウセイバン</dcndl:titleTranscription>
+      <dc:creator>夏目, 漱石, 1867-1916</dc:creator>
+      <dc:creator>鄒, 波</dc:creator>
+      <dcndl:creatorTranscription>ナツメ, ソウセキ, 1867-1916</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>スウ, ハ</dcndl:creatorTranscription>
+      <dc:publisher>香港中和出版</dc:publisher>
+      <dc:publisher>香港聯合書刊物流</dc:publisher>
+      <dcndl:publicationPlace>CN</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2018</dc:date>
+      <dcterms:issued>2018.12</dcterms:issued>
+      <dc:extent>192 p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-988-8570-09-6</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">030002887</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDLC">Y9</dc:subject>
+      <dc:description>出版</dc:description>
+      <dc:description>頒布</dc:description>
+      <dc:description>原タイトル: 吾輩は猫である</dc:description>
+      <dc:description>付属資料 : 1枚 : 我是貓, 吾輩は猫である, 獲取日語朗讀音頻步驟</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I030002887"/>
+      <dc:description> 2018</dc:description>
+    </item>
+    <item>
+      <title>我是猫</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-Ia1000089198</link>
+      <description><![CDATA[<p>译林出版社,2001,7806572856<p><ul><li>タイトル：我是猫</li><li>タイトル（読み）：ガ ゼ ビョウ</li><li>責任表示：夏目漱石著,于雷译</li><li>シリーズ名：译林世界文学名著</li><li>シリーズ名（読み）：ヤクリン セカイ ブンガク メイチョ</li></ul>]]></description>
+      <author>夏目漱石著,于雷译</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-Ia1000089198</guid>
+      <pubDate>Thu, 16 Dec 2021 18:59:37 +0900</pubDate>
+      <dc:title>我是猫</dc:title>
+      <dcndl:titleTranscription>ガ ゼ ビョウ</dcndl:titleTranscription>
+      <dcndl:seriesTitle>译林世界文学名著</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>ヤクリン セカイ ブンガク メイチョ</dcndl:seriesTitleTranscription>
+      <dc:publisher>译林出版社</dc:publisher>
+      <dcndl:publicationPlace>CN</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2001</dc:date>
+      <dcterms:issued>2001.9</dcterms:issued>
+      <dcndl:price>17.50元</dcndl:price>
+      <dc:extent>5, 5, 383p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">7806572856</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">a1000089198</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NIIBibID">BA83739643</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDLC">KH426</dc:subject>
+      <dc:description>記述は第3次印刷 (2002.5) による</dc:description>
+      <dc:description>岩波書店1962年版の翻訳</dc:description>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1104010491"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.nagano.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001100342217"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-Ia1000089198"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971993809689508364"/>
+      <dc:description> 2001</dc:description>
+    </item>
+    <item>
+      <title>画譜吾輩は猫である</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I000000928188</link>
+      <description><![CDATA[<p>竜星閣,1954,<p><ul><li>タイトル：画譜吾輩は猫である</li><li>タイトル（読み）：ガフ ワガハイ ワ ネコ デ アル</li><li>責任表示：近藤浩一路 [画並に文]</li></ul>]]></description>
+      <author>近藤, 浩一路, 1884-1962,夏目, 漱石, 1867-1916,近藤浩一路 [画並に文]</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I000000928188</guid>
+      <pubDate>Thu, 19 Nov 2026 01:20:01 +0900</pubDate>
+      <dc:title>画譜吾輩は猫である</dc:title>
+      <dcndl:titleTranscription>ガフ ワガハイ ワ ネコ デ アル</dcndl:titleTranscription>
+      <dc:creator>近藤, 浩一路, 1884-1962</dc:creator>
+      <dc:creator>夏目, 漱石, 1867-1916</dc:creator>
+      <dcndl:creatorTranscription>コンドウ, コウイチロ, 1884-1962</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ナツメ, ソウセキ, 1867-1916</dcndl:creatorTranscription>
+      <dc:publisher>竜星閣</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">1954</dc:date>
+      <dcterms:issued>1954</dcterms:issued>
+      <dc:extent>図版100p (解説共)</dc:extent>
+      <dc:identifier xsi:type="dcndl:NDLBibID">000000928188</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">55001006</dc:identifier>
+      <dc:subject>イラストレーション</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC">913.6</dc:subject>
+      <dc:description>原作は夏目漱石</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.hokkaido.jp/wo/opc_srh/"/>
+      <rdfs:seeAlso rdf:resource="https://www.plib.pref.aomori.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1100069865"/>
+      <rdfs:seeAlso rdf:resource="https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1100468567"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.yamanashi.jp/licsxp-opac/WOpacMnuTopInitAction.do"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.gifu.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1100310876"/>
+      <rdfs:seeAlso rdf:resource="https://www.ehimetosyokan.jp/winj/opac/switch-detail-iccap.do?bibid=1100360875"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kumamoto.jp/winj/opac/switch-detail-iccap.do?bibid=1104168434"/>
+      <rdfs:seeAlso rdf:resource="https://www2.library.pref.kagoshima.jp/kento/opac/switch-detail-iccap.do?bibid=1137043797"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I000000928188"/>
+      <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/pid/1643903"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971430859736459534"/>
+      <dc:description> 1954</dc:description>
+    </item>
+    <item>
+      <title>近代文学館 : 名著複刻全集</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I000001248400</link>
+      <description><![CDATA[<p>[35],日本近代文学館,1968,<p><ul><li>タイトル：近代文学館 : 名著複刻全集</li><li>タイトル（読み）：キンダイ ブンガクカン</li></ul>]]></description>
+      <author>夏目, 漱石, 1867-1916</author>
+      <category>図書</category>
+      <category>紙</category>
+      <category>デジタル</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I000001248400</guid>
+      <pubDate>Thu, 19 Nov 2026 01:22:12 +0900</pubDate>
+      <dc:title>近代文学館 : 名著複刻全集</dc:title>
+      <dcndl:titleTranscription>キンダイ ブンガクカン</dcndl:titleTranscription>
+      <dc:creator>夏目, 漱石, 1867-1916</dc:creator>
+      <dcndl:creatorTranscription>ナツメ, ソウセキ, 1867-1916</dcndl:creatorTranscription>
+      <dcndl:volume>[35]</dcndl:volume>
+      <dc:publisher>日本近代文学館</dc:publisher>
+      <dc:publisher>図書月販 (発売)</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">1968</dc:date>
+      <dcterms:issued>1968</dcterms:issued>
+      <dc:extent>3冊</dc:extent>
+      <dc:identifier xsi:type="dcndl:NDLBibID">000001248400</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">75003131</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDC">918.6</dc:subject>
+      <dc:subject xsi:type="dcndl:NDLC">KH6</dc:subject>
+      <dc:description>大倉書店明治38年刊</dc:description>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I000001248400"/>
+      <dc:description> 1968</dc:description>
+    </item>
+    <item>
+      <title>幻想と怪奇の夏目漱石</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I030718318</link>
+      <description><![CDATA[<p>双葉社,2020,978-4-575-52420-8<p><ul><li>タイトル：幻想と怪奇の夏目漱石</li><li>タイトル（読み）：ゲンソウ ト カイキ ノ ナツメ ソウセキ</li><li>責任表示：夏目漱石 著,東雅夫 編</li><li>シリーズ名：双葉文庫 ; ふ-32-01. 文豪怪奇コレクション</li><li>シリーズ名（読み）：フタバ ブンコ ; フ-32-1. ブンゴウ カイキ コレクション</li><li>NDC(10)：918.68</li></ul>]]></description>
+      <author>夏目, 漱石, 1867-1916,東, 雅夫, 1958-,夏目漱石 著,東雅夫 編</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I030718318</guid>
+      <pubDate>Thu, 19 Nov 2026 01:14:55 +0900</pubDate>
+      <dc:title>幻想と怪奇の夏目漱石</dc:title>
+      <dcndl:titleTranscription>ゲンソウ ト カイキ ノ ナツメ ソウセキ</dcndl:titleTranscription>
+      <dc:creator>夏目, 漱石, 1867-1916</dc:creator>
+      <dc:creator>東, 雅夫, 1958-</dc:creator>
+      <dcndl:creatorTranscription>ナツメ, ソウセキ, 1867-1916</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ヒガシ, マサオ, 1958-</dcndl:creatorTranscription>
+      <dcndl:seriesTitle>双葉文庫 ; ふ-32-01. 文豪怪奇コレクション</dcndl:seriesTitle>
+      <dcndl:seriesTitleTranscription>フタバ ブンコ ; フ-32-1. ブンゴウ カイキ コレクション</dcndl:seriesTitleTranscription>
+      <dc:publisher>双葉社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2020</dc:date>
+      <dcterms:issued>2020.11</dcterms:issued>
+      <dcndl:price>760円</dcndl:price>
+      <dc:extent>364p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-575-52420-8</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">030718318</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">23460754</dc:identifier>
+      <dc:identifier xsi:type="dcndl:TOHANMARCNO">34135135</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDLC">KH971</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC10">918.68</dc:subject>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.miyagi.jp/winj/opac/switch-detail-iccap.do?bibid=1102257290"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.city.saitama.jp/bookdetail?num=3053396&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.chiba.jp/licsxp-opac/WOpacTifSchCmpdDispAction.do"/>
+      <rdfs:seeAlso rdf:resource="https://catalog.library.metro.tokyo.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1153725105"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1113828724"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001103724632"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.nagoya.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002010063022"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bib/?B13868540"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000014946164"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib-sakai.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1007001077424"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.city.hiroshima.jp/winj/opac/switch-detail-iccap.do?bibid=1110464207"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.pref.fukuoka.jp/winj/opac/switch-detail-iccap.do?bibid=1111660543"/>
+      <rdfs:seeAlso rdf:resource="https://opac.miraionlibrary.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000002895407"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.oita.jp/winj/opac/switch-detail-iccap.do?bibid=1110284495"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I030718318"/>
+      <rdfs:seeAlso rdf:resource="https://library.sapie.or.jp/cgi-bin/CN1MN1?S00101=J00DTL04&amp;S00222=4239876"/>
+      <rdfs:seeAlso rdf:resource="https://library.sapie.or.jp/cgi-bin/CN1MN1?S00101=J00DTL04&amp;S00222=4248110"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1971430859802282545"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784575524208"/>
+      <dc:description> 2020</dc:description>
+    </item>
+    <item>
+      <title>齋藤孝のイッキによめる!小学生のための夏目漱石×太宰治</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I023458727</link>
+      <description><![CDATA[<p>講談社,2012,978-4-06-217575-3<p><ul><li>タイトル：齋藤孝のイッキによめる!小学生のための夏目漱石×太宰治</li><li>タイトル（読み）：サイトウ タカシ ノ イッキ ニ ヨメル ショウガクセイ ノ タメノ ナツメ ソウセキ ダザイ オサム</li><li>責任表示：夏目漱石, 太宰治 [著],齋藤孝 編</li><li>NDC(9)：913.6</li></ul>]]></description>
+      <author>夏目, 漱石, 1867-1916,太宰, 治, 1909-1948,齋藤, 孝, 1960-,夏目漱石, 太宰治 [著],齋藤孝 編</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I023458727</guid>
+      <pubDate>Thu, 19 Nov 2026 01:16:16 +0900</pubDate>
+      <dc:title>齋藤孝のイッキによめる!小学生のための夏目漱石×太宰治</dc:title>
+      <dcndl:titleTranscription>サイトウ タカシ ノ イッキ ニ ヨメル ショウガクセイ ノ タメノ ナツメ ソウセキ ダザイ オサム</dcndl:titleTranscription>
+      <dc:creator>夏目, 漱石, 1867-1916</dc:creator>
+      <dc:creator>太宰, 治, 1909-1948</dc:creator>
+      <dc:creator>齋藤, 孝, 1960-</dc:creator>
+      <dcndl:creatorTranscription>ナツメ, ソウセキ, 1867-1916</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>ダザイ, オサム, 1909-1948</dcndl:creatorTranscription>
+      <dcndl:creatorTranscription>サイトウ, タカシ, 1960-</dcndl:creatorTranscription>
+      <dc:publisher>講談社</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2012</dc:date>
+      <dcterms:issued>2012.3</dcterms:issued>
+      <dcndl:price>1000円</dcndl:price>
+      <dc:extent>283p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">978-4-06-217575-3</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">023458727</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">22056983</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NSMARCNO">132181400</dc:identifier>
+      <dcndl:genre>児童図書</dcndl:genre>
+      <dcndl:genreTranscription>ジドウ トショ</dcndl:genreTranscription>
+      <dc:subject xsi:type="dcndl:NDLC">Y8</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC9">913.6</dc:subject>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1008000513385"/>
+      <rdfs:seeAlso rdf:resource="https://www.plib.pref.aomori.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1103364714"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.miyagi.jp/winj/opac/switch-detail-iccap.do?bibid=1101433487"/>
+      <rdfs:seeAlso rdf:resource="https://www.apl.pref.akita.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000000655529"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.kawasaki.jp/bookdetail?num=2265793&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.library-archives.pref.fukui.lg.jp/wo/opc_srh/srh_detail/1105073466/"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.yamanashi.jp/licsxp-opac/WOpacMnuTopInitAction.do"/>
+      <rdfs:seeAlso rdf:resource="https://www.tosyokan.pref.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1002000201638"/>
+      <rdfs:seeAlso rdf:resource="http://opac1.library.pref.mie.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1110136928"/>
+      <rdfs:seeAlso rdf:resource="https://www.shiga-pref-library.jp/wo/opc_srh/srh_detail/4098697/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bib/?B12755936"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000012474076"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib-sakai.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1007000181401"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.wakayama-c.ed.jp/winj/opac/switch-detail-iccap.do?bibid=1102402387"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.tottori.jp/winj/opac/switch-detail-iccap.do?bibid=1101846145"/>
+      <rdfs:seeAlso rdf:resource="https://opac.libnet.pref.okayama.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009811533358"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.city.hiroshima.jp/winj/opac/switch-detail-iccap.do?bibid=1103387282"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.yamaguchi.lg.jp//wo/opc_srh/srh_detail/1000963058/"/>
+      <rdfs:seeAlso rdf:resource="https://www.ehimetosyokan.jp/winj/opac/switch-detail-iccap.do?bibid=1101058149"/>
+      <rdfs:seeAlso rdf:resource="https://opac.miraionlibrary.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000002030017"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kumamoto.jp/winj/opac/switch-detail-iccap.do?bibid=1102013918"/>
+      <rdfs:seeAlso rdf:resource="https://www2.library.pref.kagoshima.jp/kento/opac/switch-detail-iccap.do?bibid=1111131089"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I023458727"/>
+      <rdfs:seeAlso rdf:resource="https://library.sapie.or.jp/cgi-bin/CN1MN1?S00101=J00DTL04&amp;S00222=4040341"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bibj/?B12755936"/>
+      <rdfs:seeAlso rdf:resource="https://cir.nii.ac.jp/crid/1970304959830716978"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784062175753"/>
+      <dc:description> 2012</dc:description>
+    </item>
+    <item>
+      <title>ザ・漱石 : 全小説全二冊 : グラスレス眼鏡無用</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I000008359793</link>
+      <description><![CDATA[<p>下巻,第三書館,2006,4-8074-0601-9<p><ul><li>タイトル：ザ・漱石 : 全小説全二冊 : グラスレス眼鏡無用</li><li>タイトル（読み）：ザ ソウセキ : ゼンショウセツ ゼンニサツ : グラスレス メガネ ムヨウ</li><li>責任表示：夏目漱石 著</li><li>NDC(9)：913.6</li></ul>]]></description>
+      <author>夏目, 漱石, 1867-1916,夏目漱石 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I000008359793</guid>
+      <pubDate>Thu, 19 Nov 2026 01:17:10 +0900</pubDate>
+      <dc:title>ザ・漱石 : 全小説全二冊 : グラスレス眼鏡無用</dc:title>
+      <dcndl:titleTranscription>ザ ソウセキ : ゼンショウセツ ゼンニサツ : グラスレス メガネ ムヨウ</dcndl:titleTranscription>
+      <dc:creator>夏目, 漱石, 1867-1916</dc:creator>
+      <dcndl:creatorTranscription>ナツメ, ソウセキ, 1867-1916</dcndl:creatorTranscription>
+      <dcndl:volume>下巻</dcndl:volume>
+      <dcndl:edition>大活字版</dcndl:edition>
+      <dc:publisher>第三書館</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">2006</dc:date>
+      <dcterms:issued>2006.4</dcterms:issued>
+      <dcndl:price>1900円</dcndl:price>
+      <dc:extent>p963-2175</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">4-8074-0601-9</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">4-8074-0601-9</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">000008359793</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">21133110</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDLC">KH426</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC9">913.6</dc:subject>
+      <dc:description>年譜あり</dc:description>
+      <rdfs:seeAlso rdf:resource="https://www.library.fcs.ed.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001102275775"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.city.saitama.jp/bookdetail?num=2080806&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.chiba.jp/licsxp-opac/WOpacTifSchCmpdDispAction.do"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.kawasaki.jp/bookdetail?num=499581&amp;ctg=1"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.sagamihara.kanagawa.jp/TOSHOW/asp/WwShousaiKen.aspx?FCode=1226414"/>
+      <rdfs:seeAlso rdf:resource="https://opac.pref-lib.niigata.niigata.jp/winj/opac/switch-detail-iccap.do?bibid=1106076300"/>
+      <rdfs:seeAlso rdf:resource="https://www.tosyokan.pref.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000610239459"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001100546094"/>
+      <rdfs:seeAlso rdf:resource="http://websv.aichi-pref-library.jp/winj/opac/switch-detail-iccap.do?bibid=1160705055"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000011182395"/>
+      <rdfs:seeAlso rdf:resource="https://opacsvr01.library.pref.nara.jp/opac/volume/483734"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.wakayama-c.ed.jp/winj/opac/switch-detail-iccap.do?bibid=1101749397"/>
+      <rdfs:seeAlso rdf:resource="http://www.library.pref.tottori.jp/winj/opac/switch-detail-iccap.do?bibid=1101331035"/>
+      <rdfs:seeAlso rdf:resource="https://opac.libnet.pref.okayama.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009810848218"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.yamaguchi.lg.jp//wo/opc_srh/srh_detail/1000318087/"/>
+      <rdfs:seeAlso rdf:resource="https://www2.tosyo-saga.jp/kentosyo2/opac/switch-detail-iccap.do?bibid=1100793208"/>
+      <rdfs:seeAlso rdf:resource="https://opac.miraionlibrary.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009810896217"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kumamoto.jp/winj/opac/switch-detail-iccap.do?bibid=1119606169"/>
+      <rdfs:seeAlso rdf:resource="https://library.pref.oita.jp/winj/opac/switch-detail-iccap.do?bibid=1100122321"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.okinawa.jp/winj/opac/switch-detail-iccap.do?bibid=1100225843"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I000008359793"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784807406012"/>
+      <dc:description> 2006</dc:description>
+    </item>
+    <item>
+      <title>ザ・漱石</title>
+      <link>https://ndlsearch.ndl.go.jp/books/R100000002-I000002855812</link>
+      <description><![CDATA[<p>第三書館,1999,4-8074-9910-6<p><ul><li>タイトル：ザ・漱石</li><li>タイトル（読み）：ザ ソウセキ</li><li>責任表示：夏目漱石 著</li><li>NDC(9)：913.6</li></ul>]]></description>
+      <author>夏目, 漱石, 1867-1916,夏目漱石 著</author>
+      <category>図書</category>
+      <category>紙</category>
+      <guid isPermaLink="true">https://ndlsearch.ndl.go.jp/books/R100000002-I000002855812</guid>
+      <pubDate>Thu, 19 Nov 2026 01:18:15 +0900</pubDate>
+      <dc:title>ザ・漱石</dc:title>
+      <dcndl:titleTranscription>ザ ソウセキ</dcndl:titleTranscription>
+      <dc:creator>夏目, 漱石, 1867-1916</dc:creator>
+      <dcndl:creatorTranscription>ナツメ, ソウセキ, 1867-1916</dcndl:creatorTranscription>
+      <dcndl:edition>増補新版</dcndl:edition>
+      <dc:publisher>第三書館</dc:publisher>
+      <dcndl:publicationPlace>JP</dcndl:publicationPlace>
+      <dc:date xsi:type="dcterms:W3CDTF">1999</dc:date>
+      <dcterms:issued>1999.6</dcterms:issued>
+      <dcndl:price>2800円</dcndl:price>
+      <dc:extent>783p</dc:extent>
+      <dc:identifier xsi:type="dcndl:ISBN">4-8074-9910-6</dc:identifier>
+      <dc:identifier xsi:type="dcndl:ISBN13">4-8074-9910-6</dc:identifier>
+      <dc:identifier xsi:type="dcndl:NDLBibID">000002855812</dc:identifier>
+      <dc:identifier xsi:type="dcndl:JPNO">20030074</dc:identifier>
+      <dc:subject xsi:type="dcndl:NDLC">KH426</dc:subject>
+      <dc:subject xsi:type="dcndl:NDC9">913.6</dc:subject>
+      <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001000124069"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.pref.yamagata.jp/winj/opac/switch-detail-iccap.do?bibid=1100344891"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.pref.tochigi.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1101130028"/>
+      <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1199029138"/>
+      <rdfs:seeAlso rdf:resource="https://www.library-archives.pref.fukui.lg.jp/wo/opc_srh/srh_detail/1103693984/"/>
+      <rdfs:seeAlso rdf:resource="https://www.toshokan.city.shizuoka.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001100847456"/>
+      <rdfs:seeAlso rdf:resource="http://websv.aichi-pref-library.jp/winj/opac/switch-detail-iccap.do?bibid=1100406966"/>
+      <rdfs:seeAlso rdf:resource="https://www.shiga-pref-library.jp/wo/opc_srh/srh_detail/1292133/"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.osaka.jp/bib/?B10409074"/>
+      <rdfs:seeAlso rdf:resource="https://www.oml.city.osaka.lg.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1000000742621"/>
+      <rdfs:seeAlso rdf:resource="https://alislibopac.bunmori.tokushima.jp/winj/opac/switch-detail-iccap.do?bibid=1100344429"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kagawa.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1108092527"/>
+      <rdfs:seeAlso rdf:resource="http://www.lib.pref.fukuoka.jp/winj/opac/switch-detail-iccap.do?bibid=1105305628"/>
+      <rdfs:seeAlso rdf:resource="https://opac.miraionlibrary.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1009810151586"/>
+      <rdfs:seeAlso rdf:resource="https://www.library.pref.kumamoto.jp/winj/opac/switch-detail-iccap.do?bibid=1138051794"/>
+      <rdfs:seeAlso rdf:resource="https://www.lib.pref.miyazaki.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1100878845"/>
+      <rdfs:seeAlso rdf:resource="https://ndlsearch.ndl.go.jp/books/R100000002-I000002855812"/>
+      <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/pid/14148098"/>
+      <rdfs:seeAlso rdf:resource="https://www.books.or.jp/book-details/9784807499106"/>
+      <dc:description> 1999</dc:description>
+    </item>
+  </channel>
+</rss>

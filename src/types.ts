@@ -1,0 +1,97 @@
+export type SourceId = "ndl" | "openlibrary" | "gutenberg" | "aozora" | "calil" | "owned";
+
+/**
+ * Outcome of asking one source. `not_found` is the only status that means
+ * "the source answered and has nothing". Every other non-found status means
+ * the answer is unknown and must never be reported as an absence.
+ */
+export type SourceStatus = "found" | "not_found" | "error" | "rate_limited" | "skipped";
+
+export interface SourceReport {
+  source: SourceId;
+  status: SourceStatus;
+  fetchedAt: string;
+  detail?: string;
+}
+
+export type Lang = "ja" | "en" | "other";
+
+export interface Edition {
+  isbn13?: string;
+  title: string;
+  authors: string[];
+  publisher?: string;
+  year?: number;
+  lang: Lang;
+  /** Title of the work this edition translates, when the catalogue states it. */
+  originalTitle?: string;
+  source: SourceId;
+  url?: string;
+}
+
+/** How sure we are that an edition belongs to the requested work. */
+export type Confidence = "isbn" | "title_author" | "candidate";
+
+export interface MatchedEdition extends Edition {
+  confidence: Confidence;
+}
+
+export type LibraryState =
+  | "available"
+  | "in_library_only"
+  | "held_unknown_state"
+  | "on_loan"
+  | "reserved"
+  | "not_held"
+  | "closed"
+  | "other";
+
+export type ReadOption =
+  | {
+      kind: "owned";
+      title: string;
+      url?: string;
+      source: "owned";
+      match: "isbn" | "asin" | "exact_title_author";
+      fetchedAt: string;
+    }
+  | {
+      kind: "public_domain";
+      title: string;
+      lang: Lang;
+      url: string;
+      formats: string[];
+      source: "aozora" | "gutenberg";
+      basis: string;
+      fetchedAt: string;
+    }
+  | {
+      kind: "library";
+      isbn13: string;
+      lang: Lang;
+      systemId: string;
+      branch: string;
+      state: LibraryState;
+      rawState: string;
+      reserveUrl?: string;
+      calilUrl: string;
+      source: "calil";
+      fetchedAt: string;
+    };
+
+export interface Recommendation {
+  today?: ReadOption;
+  wait?: ReadOption;
+  reason: string;
+}
+
+export interface ReadPlan {
+  query: string;
+  work?: { title: string; authors: string[] };
+  editions: MatchedEdition[];
+  options: ReadOption[];
+  recommendation: Recommendation;
+  sources: SourceReport[];
+  notes: string[];
+  attribution: string[];
+}
