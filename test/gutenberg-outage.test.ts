@@ -48,6 +48,15 @@ describe("Gutenberg catalogue download failure", () => {
     });
   }, 30000);
 
+  it("does not claim the download failed while it is still running", async () => {
+    oldCache();
+    const { loadGutenberg } = await import("../src/sources/gutenberg.js");
+    await loadGutenberg(() => new Promise<Response>(() => undefined), 20);
+    const { gutenberg } = await lookup("Pride and Prejudice", "Jane Austen");
+    expect(gutenberg.detail).toMatch(/failed or is still running/);
+    expect(gutenberg.detail).toContain(`fetched ${downloaded.toISOString()}`);
+  }, 30000);
+
   it("does not call a miss in the old copy not_found", async () => {
     oldCache();
     const { plan, gutenberg } = await lookup("A Book Added Yesterday", "Jane Austen");
