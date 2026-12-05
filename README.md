@@ -16,20 +16,56 @@ It works with **no API keys**. A Calil key adds library loan status.
 
 ## Install
 
+The first run downloads the Aozora Bunko list (about 2 MB) and, for non-Japanese titles, the Project Gutenberg catalogue (about 6 MB). Both are cached for a week.
+
+### Claude Code
+
 ```sh
 claude mcp add yomeru -- npx -y yomeru-mcp
 ```
 
-Any MCP client that runs a stdio server works the same way. Codex and Cursor use `npx -y yomeru-mcp` as the command.
+This adds the server for the current project only. Add `--scope user` to use it in every project. To share it with everyone who works on a project, commit a `.mcp.json` at the project root:
 
-Try it without an MCP client:
+```json
+{
+  "mcpServers": {
+    "yomeru": {
+      "command": "npx",
+      "args": ["-y", "yomeru-mcp"]
+    }
+  }
+}
+```
+
+### Codex
+
+```sh
+codex mcp add yomeru -- npx -y yomeru-mcp
+```
+
+Or add it to `~/.codex/config.toml` (or `.codex/config.toml` in a trusted project):
+
+```toml
+[mcp_servers.yomeru]
+command = "npx"
+args = ["-y", "yomeru-mcp"]
+startup_timeout_sec = 60
+```
+
+The first start downloads the package and can take longer than Codex's default startup timeout of 10 seconds. `startup_timeout_sec = 60` leaves room for that. If you used `codex mcp add`, add that line to the `[mcp_servers.yomeru]` table it wrote.
+
+### Other clients
+
+Any MCP client that runs a stdio server works the same way. Use `npx -y yomeru-mcp` as the command, for example in Cursor.
+
+### Without an MCP client
+
+Try the search from a terminal:
 
 ```sh
 npx -y yomeru-mcp find "Influence" Cialdini
 npx -y yomeru-mcp find 9784414304220
 ```
-
-The first run downloads the Aozora Bunko list (about 2 MB) and, for non-Japanese titles, the Project Gutenberg catalogue (about 6 MB). Both are cached for a week.
 
 ## Tools
 
@@ -59,6 +95,15 @@ claude mcp add yomeru \
   -e YOMERU_LIBRARIES=Tokyo_Setagaya \
   -e YOMERU_KINDLE_DIR="$HOME/Obsidian/Kindle" \
   -- npx -y yomeru-mcp
+```
+
+In Codex, pass the same variables with `--env KEY=value` before `--`, or set them in an `env` table. TOML does not expand `$HOME`, so use a full path:
+
+```toml
+[mcp_servers.yomeru.env]
+CALIL_APPKEY = "your-key"
+YOMERU_LIBRARIES = "Tokyo_Setagaya"
+YOMERU_KINDLE_DIR = "/Users/you/Obsidian/Kindle"
 ```
 
 ## How "free" is decided
@@ -98,6 +143,8 @@ npm test
 ```
 
 The `eval/` folder holds the golden-set harness used to measure matching accuracy against real catalogue records.
+
+`server.json` describes the npm package for the [MCP Registry](https://registry.modelcontextprotocol.io). Its `name` must match `mcpName` in `package.json`, and its `version` and `packages[0].version` must match `version` in `package.json`. A test checks both.
 
 ## License
 
