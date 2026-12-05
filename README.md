@@ -16,13 +16,45 @@ It works with **no API keys**. A Calil key adds library loan status.
 
 ## Install
 
+### Claude Code
+
 ```sh
 claude mcp add yomeru -- npx -y yomeru-mcp
 ```
 
-Any MCP client that runs a stdio server works the same way. Codex and Cursor use `npx -y yomeru-mcp` as the command.
+This adds it to the current project, for you only. Add `--scope user` to use it in all your projects. `--scope project` shares it with everyone on the project by writing `.mcp.json` at the project root:
 
-Try it without an MCP client:
+```json
+{
+  "mcpServers": {
+    "yomeru": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "yomeru-mcp"]
+    }
+  }
+}
+```
+
+### Codex
+
+```sh
+codex mcp add yomeru -- npx -y yomeru-mcp
+```
+
+Or add it to `~/.codex/config.toml` yourself:
+
+```toml
+[mcp_servers.yomeru]
+command = "npx"
+args = ["-y", "yomeru-mcp"]
+```
+
+### Other clients
+
+Any MCP client that runs a stdio server works the same way. Cursor and others use `npx -y yomeru-mcp` as the command.
+
+### Without an MCP client
 
 ```sh
 npx -y yomeru-mcp find "Influence" Cialdini
@@ -59,6 +91,19 @@ claude mcp add yomeru \
   -e YOMERU_LIBRARIES=Tokyo_Setagaya \
   -e YOMERU_KINDLE_DIR="$HOME/Obsidian/Kindle" \
   -- npx -y yomeru-mcp
+```
+
+Codex takes the same settings in `~/.codex/config.toml`. TOML does not expand `$HOME` or `~`, so write `YOMERU_KINDLE_DIR` as a full path:
+
+```toml
+[mcp_servers.yomeru]
+command = "npx"
+args = ["-y", "yomeru-mcp"]
+
+[mcp_servers.yomeru.env]
+CALIL_APPKEY = "your-key"
+YOMERU_LIBRARIES = "Tokyo_Setagaya"
+YOMERU_KINDLE_DIR = "/Users/you/Obsidian/Kindle"
 ```
 
 ## How "free" is decided
