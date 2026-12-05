@@ -16,11 +16,37 @@ It works with **no API keys**. A Calil key adds library loan status.
 
 ## Install
 
+The server runs over stdio as `npx -y yomeru-mcp`. Any MCP client that starts a stdio server can use it. In Cursor and other clients, set the command to `npx` and the arguments to `-y yomeru-mcp`.
+
+### Claude Code
+
 ```sh
 claude mcp add yomeru -- npx -y yomeru-mcp
 ```
 
-Any MCP client that runs a stdio server works the same way. Codex and Cursor use `npx -y yomeru-mcp` as the command.
+This adds the server to the current project only. To use it in every project, add `--scope user` before `--`. To share it through version control, add `--scope project`. Claude Code then writes `.mcp.json` in the project root and asks each person to approve the server:
+
+```json
+{
+  "mcpServers": {
+    "yomeru": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "yomeru-mcp"]
+    }
+  }
+}
+```
+
+Keep API keys out of `.mcp.json`. Set them in a local or user scope instead.
+
+### Codex
+
+```sh
+codex mcp add yomeru -- npx -y yomeru-mcp
+```
+
+This writes a `[mcp_servers.yomeru]` table to `~/.codex/config.toml`. You can also write the table by hand. [Configuration](#configuration) shows it with environment variables.
 
 Try it without an MCP client:
 
@@ -51,7 +77,7 @@ All optional.
 | `YOMERU_CACHE_DIR` | Cache location. Default `~/.cache/yomeru-mcp`. |
 | `YOMERU_DEADLINE_MS` | Time budget for one lookup, default `45000`. A source that has not answered by then is reported as `error` (unknown), never as not found, and keeps loading in the background so the next lookup is fast. |
 
-Example with everything on:
+Example with everything on, in Claude Code:
 
 ```sh
 claude mcp add yomeru \
@@ -59,6 +85,29 @@ claude mcp add yomeru \
   -e YOMERU_LIBRARIES=Tokyo_Setagaya \
   -e YOMERU_KINDLE_DIR="$HOME/Obsidian/Kindle" \
   -- npx -y yomeru-mcp
+```
+
+The same in Codex. Pass each variable as `--env KEY=value` before `--`:
+
+```sh
+codex mcp add yomeru \
+  --env CALIL_APPKEY=your-key \
+  --env YOMERU_LIBRARIES=Tokyo_Setagaya \
+  --env YOMERU_KINDLE_DIR="$HOME/Obsidian/Kindle" \
+  -- npx -y yomeru-mcp
+```
+
+The command writes this to `~/.codex/config.toml`. TOML does not expand `$HOME`, so write the full path if you edit the file by hand:
+
+```toml
+[mcp_servers.yomeru]
+command = "npx"
+args = ["-y", "yomeru-mcp"]
+
+[mcp_servers.yomeru.env]
+CALIL_APPKEY = "your-key"
+YOMERU_LIBRARIES = "Tokyo_Setagaya"
+YOMERU_KINDLE_DIR = "/Users/you/Obsidian/Kindle"
 ```
 
 ## How "free" is decided
