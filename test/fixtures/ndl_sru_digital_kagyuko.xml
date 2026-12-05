@@ -1,0 +1,1009 @@
+<searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/">
+  <version>1.2</version>
+  <numberOfRecords>8</numberOfRecords>
+  <records>
+    <record>
+      <recordSchema>info:srw/schema/1/dc-v1.1</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:owl="http://www.w3.org/2002/07/owl#">
+          <dcndl:BibAdminResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000001458512">
+            <dcndl:catalogingStatus>C7</dcndl:catalogingStatus>
+            <dcndl:catalogingRule>ncr/1977</dcndl:catalogingRule>
+            <dcterms:description>type : book</dcterms:description>
+            <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+            <dcndl:bibRecordSubCategory>111</dcndl:bibRecordSubCategory>
+            <dcndl:rights rdf:resource="https://creativecommons.org/licenses/by/4.0/" rdfs:label="CC BY（表示）"/>
+            <dcterms:provenance>
+              <rdf:Description rdf:about="https://ndlsearch.ndl.go.jp">
+                <foaf:name xml:lang="ja">国立国会図書館蔵書</foaf:name>
+                <foaf:name xml:lang="en">National Diet Library Catalog</foaf:name>
+                <dcndl:transcription>コクリツコッカイトショカンゾウショ</dcndl:transcription>
+                <dcterms:contributor>国立国会図書館</dcterms:contributor>
+                <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+              </rdf:Description>
+            </dcterms:provenance>
+          </dcndl:BibAdminResource>
+          <dcndl:BibResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000001458512#material">
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/jpno/80027964"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/bib/000001458512"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/JPNO">80027964</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLBibID">000001458512</dcterms:identifier>
+            <dcterms:title>蝸牛考</dcterms:title>
+            <dc:title>
+              <rdf:Description>
+                <rdf:value>蝸牛考</rdf:value>
+                <dcndl:transcription>カギュウ コウ</dcndl:transcription>
+              </rdf:Description>
+            </dc:title>
+            <dcndl:seriesTitle>
+              <rdf:Description>
+                <rdf:value>岩波文庫</rdf:value>
+              </rdf:Description>
+            </dcndl:seriesTitle>
+            <dcterms:creator>
+              <foaf:Agent>
+                <foaf:name>柳田, 国男, 1875-1962</foaf:name>
+                <dcndl:transcription>ヤナギタ, クニオ, 1875-1962</dcndl:transcription>
+                <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/auth/entity/00095034"/>
+              </foaf:Agent>
+            </dcterms:creator>
+            <dc:creator>柳田国男 著</dc:creator>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>岩波書店</foaf:name>
+                <dcndl:location>東京</dcndl:location>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcndl:publicationPlace rdf:datatype="http://purl.org/dc/terms/ISO3166">JP</dcndl:publicationPlace>
+            <dcterms:date>1980.5</dcterms:date>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">1980</dcterms:issued>
+            <dcterms:subject>
+              <rdf:Description rdf:about="http://id.ndl.go.jp/auth/ndlsh/00568390">
+                <rdf:value>日本語--方言</rdf:value>
+                <dcndl:transcription>ニホンゴ ホウゲン</dcndl:transcription>
+              </rdf:Description>
+            </dcterms:subject>
+            <dcterms:subject rdf:resource="http://id.ndl.go.jp/class/ndlc/KF121"/>
+            <dc:subject rdf:datatype="http://ndl.go.jp/dcndl/terms/NDC8">818</dc:subject>
+            <dcterms:language rdf:datatype="http://purl.org/dc/terms/ISO639-2">jpn</dcterms:language>
+            <dcndl:price>350円</dcndl:price>
+            <dcterms:extent>236p ; 15cm</dcterms:extent>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:audience>一般</dcterms:audience>
+          </dcndl:BibResource>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000001-I01211001000352157#item">
+            <dcndl:holdingAgent>
+              <foaf:Agent>
+                <foaf:name xml:lang="ja">札幌市中央図書館</foaf:name>
+                <dcndl:transcription>さっぽろしちゅうおうとしょかん</dcndl:transcription>
+                <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLLibCode">0121</dcterms:identifier>
+              </foaf:Agent>
+            </dcndl:holdingAgent>
+            <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001000352157"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuBibID">1001000352157</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuSubID">0111081766</dcterms:identifier>
+            <dcndl:callNumber>818/ﾔ/</dcndl:callNumber>
+            <dcndl:availability>一般貸出</dcndl:availability>
+            <dcterms:description>配架場所 : 書庫１</dcterms:description>
+            <dcterms:description>資料種別 : 一般図書</dcterms:description>
+            <dcndl:price>￥３５０</dcndl:price>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+          </dcndl:Item>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000039-I12449106#item">
+            <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/pid/12449106"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/digimeta/12449106"/>
+            <rdfs:seeAlso rdf:resource="https://doi.org/10.11501/12449106"/>
+            <dcndl:callNumber>KF121-42</dcndl:callNumber>
+            <dcterms:description>一部判読不能：表紙</dcterms:description>
+            <dcterms:description>資料形態 : テキストデータ</dcterms:description>
+            <dcterms:description>資料形態 : プレーンテキスト</dcterms:description>
+            <dcndl:collection>
+              <rdf:Description rdf:about="https://dl.ndl.go.jp/collections/A00001">
+                <rdf:value>国立国会図書館デジタルコレクション &gt; デジタル化資料 &gt; 図書</rdf:value>
+              </rdf:Description>
+            </dcndl:collection>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>国立国会図書館</foaf:name>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">2022-09-12</dcterms:issued>
+            <dcterms:available rdf:datatype="http://purl.org/dc/terms/W3CDTF">2023-02-03</dcterms:available>
+            <dcndl:price>350円</dcndl:price>
+            <dcterms:format rdf:datatype="http://purl.org/dc/terms/IMT">image/jp2</dcterms:format>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:accessRights>国立国会図書館内限定公開</dcterms:accessRights>
+            <dcterms:accessRights>図書館・個人送信対象外</dcterms:accessRights>
+            <foaf:thumbnail rdf:resource="https://dl.ndl.go.jp/titleThumb/info:ndljp/pid/12449106"/>
+            <dcterms:source rdf:resource="https://id.ndl.go.jp/bib/000001458512"/>
+            <dcterms:source rdf:resource="http://id.ndl.go.jp/jpno/80027964"/>
+          </dcndl:Item>
+        </rdf:RDF>
+      </recordData>
+      <recordPosition>1</recordPosition>
+    </record>
+    <record>
+      <recordSchema>info:srw/schema/1/dc-v1.1</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:owl="http://www.w3.org/2002/07/owl#">
+          <dcndl:BibAdminResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000000893880">
+            <dcndl:catalogingStatus>C7</dcndl:catalogingStatus>
+            <dcndl:catalogingRule>ncr</dcndl:catalogingRule>
+            <dcterms:description>type : book</dcterms:description>
+            <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+            <dcndl:bibRecordSubCategory>111</dcndl:bibRecordSubCategory>
+            <dcndl:rights rdf:resource="https://creativecommons.org/licenses/by/4.0/" rdfs:label="CC BY（表示）"/>
+            <dcterms:provenance>
+              <rdf:Description rdf:about="https://ndlsearch.ndl.go.jp">
+                <foaf:name xml:lang="ja">国立国会図書館蔵書</foaf:name>
+                <foaf:name xml:lang="en">National Diet Library Catalog</foaf:name>
+                <dcndl:transcription>コクリツコッカイトショカンゾウショ</dcndl:transcription>
+                <dcterms:contributor>国立国会図書館</dcterms:contributor>
+                <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+              </rdf:Description>
+            </dcterms:provenance>
+          </dcndl:BibAdminResource>
+          <dcndl:BibResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000000893880#material">
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/jpno/52010914"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/bib/000000893880"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/JPNO">52010914</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLBibID">000000893880</dcterms:identifier>
+            <dcterms:title>蝸牛考</dcterms:title>
+            <dc:title>
+              <rdf:Description>
+                <rdf:value>蝸牛考</rdf:value>
+                <dcndl:transcription>カギュウコウ</dcndl:transcription>
+              </rdf:Description>
+            </dc:title>
+            <dcndl:seriesTitle>
+              <rdf:Description>
+                <rdf:value>言語誌叢刊</rdf:value>
+                <dcndl:transcription>ゲンゴシ ソウカン</dcndl:transcription>
+              </rdf:Description>
+            </dcndl:seriesTitle>
+            <dcterms:creator>
+              <foaf:Agent>
+                <foaf:name>柳田, 国男, 1875-1962</foaf:name>
+                <dcndl:transcription>ヤナギタ, クニオ, 1875-1962</dcndl:transcription>
+                <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/auth/entity/00095034"/>
+              </foaf:Agent>
+            </dcterms:creator>
+            <dc:creator>柳田国男 著</dc:creator>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>刀江書院</foaf:name>
+                <dcndl:transcription>トウコウ ショイン</dcndl:transcription>
+                <dcndl:location>東京</dcndl:location>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcndl:publicationPlace rdf:datatype="http://purl.org/dc/terms/ISO3166">JP</dcndl:publicationPlace>
+            <dcterms:date>1930</dcterms:date>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">1930</dcterms:issued>
+            <dcterms:subject>
+              <rdf:Description rdf:about="http://id.ndl.go.jp/auth/ndlsh/00568390">
+                <rdf:value>日本語--方言</rdf:value>
+                <dcndl:transcription>ニホンゴ ホウゲン</dcndl:transcription>
+              </rdf:Description>
+            </dcterms:subject>
+            <dc:subject rdf:datatype="http://ndl.go.jp/dcndl/terms/NDC">818</dc:subject>
+            <dcterms:language rdf:datatype="http://purl.org/dc/terms/ISO639-2">jpn</dcterms:language>
+            <dcterms:extent>173p 地図 ; 23cm</dcterms:extent>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:audience>一般</dcterms:audience>
+          </dcndl:BibResource>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000001-I01111009610117627#item">
+            <dcndl:holdingAgent>
+              <foaf:Agent>
+                <foaf:name xml:lang="ja">北海道立図書館</foaf:name>
+                <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLLibCode">0111</dcterms:identifier>
+              </foaf:Agent>
+            </dcndl:holdingAgent>
+            <rdfs:seeAlso rdf:resource="https://www.library.pref.hokkaido.jp/wo/opc_srh/"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuBibID">1009610117627</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuSubID">1103705131</dcterms:identifier>
+            <dcndl:callNumber>８１８／３７３／５５</dcndl:callNumber>
+            <dcndl:availability>館内利用資料</dcndl:availability>
+            <dcterms:description>旧分類</dcterms:description>
+            <dcndl:price>¥１．８０</dcndl:price>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+          </dcndl:Item>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000039-I1823865#item">
+            <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/pid/1823865"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/digimeta/1823865"/>
+            <rdfs:seeAlso rdf:resource="https://doi.org/10.11501/1823865"/>
+            <dcndl:callNumber>818-Y529k</dcndl:callNumber>
+            <dcterms:description>資料形態 : テキストデータ</dcterms:description>
+            <dcterms:description>資料形態 : プレーンテキスト</dcterms:description>
+            <dcndl:collection>
+              <rdf:Description rdf:about="https://dl.ndl.go.jp/collections/A00001">
+                <rdf:value>国立国会図書館デジタルコレクション &gt; デジタル化資料 &gt; 図書</rdf:value>
+              </rdf:Description>
+            </dcndl:collection>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>国立国会図書館</foaf:name>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">2011-03-31</dcterms:issued>
+            <dcterms:format rdf:datatype="http://purl.org/dc/terms/IMT">image/jp2</dcterms:format>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:accessRights>インターネット公開</dcterms:accessRights>
+            <dcndl:rights rdf:resource="https://creativecommons.org/publicdomain/mark/1.0/" rdfs:label="PDM"/>
+            <dcterms:rights>pdm</dcterms:rights>
+            <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/api/iiif/1823865/manifest.json" rdf:type="http://iiif.io/api/presentation/2#Manifest#Manifest"/>
+            <foaf:thumbnail rdf:resource="https://dl.ndl.go.jp/titleThumb/info:ndljp/pid/1823865"/>
+            <dcterms:source rdf:resource="https://id.ndl.go.jp/bib/000000893880"/>
+            <dcterms:source rdf:resource="http://id.ndl.go.jp/jpno/52010914"/>
+          </dcndl:Item>
+        </rdf:RDF>
+      </recordData>
+      <recordPosition>2</recordPosition>
+    </record>
+    <record>
+      <recordSchema>info:srw/schema/1/dc-v1.1</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:owl="http://www.w3.org/2002/07/owl#">
+          <dcndl:BibAdminResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000000746064">
+            <dcndl:catalogingStatus>C7</dcndl:catalogingStatus>
+            <dcndl:catalogingRule>ncr</dcndl:catalogingRule>
+            <dcterms:description>type : book</dcterms:description>
+            <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+            <dcndl:bibRecordSubCategory>111</dcndl:bibRecordSubCategory>
+            <dcndl:rights rdf:resource="https://creativecommons.org/licenses/by/4.0/" rdfs:label="CC BY（表示）"/>
+            <dcterms:provenance>
+              <rdf:Description rdf:about="https://ndlsearch.ndl.go.jp">
+                <foaf:name xml:lang="ja">国立国会図書館蔵書</foaf:name>
+                <foaf:name xml:lang="en">National Diet Library Catalog</foaf:name>
+                <dcndl:transcription>コクリツコッカイトショカンゾウショ</dcndl:transcription>
+                <dcterms:contributor>国立国会図書館</dcterms:contributor>
+                <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+              </rdf:Description>
+            </dcterms:provenance>
+          </dcndl:BibAdminResource>
+          <dcndl:BibResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000000746064#material">
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/jpno/46085985"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/bib/000000746064"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/JPNO">46085985</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLBibID">000000746064</dcterms:identifier>
+            <dcterms:title>言語誌叢刊. [第4]</dcterms:title>
+            <dc:title>
+              <rdf:Description>
+                <rdf:value>言語誌叢刊</rdf:value>
+                <dcndl:transcription>ゲンゴシ ソウカン</dcndl:transcription>
+              </rdf:Description>
+            </dc:title>
+            <dcndl:volume>
+              <rdf:Description>
+                <rdf:value>[第4]</rdf:value>
+                <dcndl:transcription>4</dcndl:transcription>
+              </rdf:Description>
+            </dcndl:volume>
+            <dcndl:alternative>
+              <rdf:Description>
+                <rdf:value>蝸牛考</rdf:value>
+                <dcndl:transcription>カギュウコウ</dcndl:transcription>
+              </rdf:Description>
+            </dcndl:alternative>
+            <dcterms:creator>
+              <foaf:Agent>
+                <foaf:name>柳田, 国男, 1875-1962</foaf:name>
+                <dcndl:transcription>ヤナギタ, クニオ, 1875-1962</dcndl:transcription>
+                <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/auth/entity/00095034"/>
+              </foaf:Agent>
+            </dcterms:creator>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>刀江書院</foaf:name>
+                <dcndl:transcription>トウコウ ショイン</dcndl:transcription>
+                <dcndl:location>東京</dcndl:location>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcndl:publicationPlace rdf:datatype="http://purl.org/dc/terms/ISO3166">JP</dcndl:publicationPlace>
+            <dcterms:date>昭5</dcterms:date>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">1930</dcterms:issued>
+            <dcndl:partInformation>
+              <rdf:Description>
+                <dcterms:title>蝸牛考</dcterms:title>
+                <dc:creator>柳田国男 編</dc:creator>
+              </rdf:Description>
+            </dcndl:partInformation>
+            <dc:subject rdf:datatype="http://ndl.go.jp/dcndl/terms/NDC">810</dc:subject>
+            <dcterms:language rdf:datatype="http://purl.org/dc/terms/ISO639-2">jpn</dcterms:language>
+            <dcterms:extent>149, 24, 5p ; 23cm</dcterms:extent>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:audience>一般</dcterms:audience>
+          </dcndl:BibResource>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000001-I45111101025983#item">
+            <dcndl:holdingAgent>
+              <foaf:Agent>
+                <foaf:name xml:lang="ja">宮崎県立図書館</foaf:name>
+                <dcndl:transcription>みやざきけんりつとしょかん</dcndl:transcription>
+                <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLLibCode">4511</dcterms:identifier>
+              </foaf:Agent>
+            </dcndl:holdingAgent>
+            <rdfs:seeAlso rdf:resource="https://www.lib.pref.miyazaki.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1101025983"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuBibID">1101025983</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuSubID">1170694457</dcterms:identifier>
+            <dcndl:callNumber>8181-0001-4</dcndl:callNumber>
+            <dcndl:availability>利用可</dcndl:availability>
+            <dcterms:description>所蔵場所 : 書庫８</dcterms:description>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+          </dcndl:Item>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000039-I1223876#item">
+            <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/pid/1223876"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/digimeta/1223876"/>
+            <rdfs:seeAlso rdf:resource="https://doi.org/10.11501/1223876"/>
+            <dcndl:callNumber>399-24</dcndl:callNumber>
+            <dcterms:description>資料形態 : テキストデータ</dcterms:description>
+            <dcterms:description>資料形態 : プレーンテキスト</dcterms:description>
+            <dcndl:collection>
+              <rdf:Description rdf:about="https://dl.ndl.go.jp/collections/A00001">
+                <rdf:value>国立国会図書館デジタルコレクション &gt; デジタル化資料 &gt; 図書</rdf:value>
+              </rdf:Description>
+            </dcndl:collection>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>国立国会図書館</foaf:name>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">2010-09-30</dcterms:issued>
+            <dcterms:available rdf:datatype="http://purl.org/dc/terms/W3CDTF">2022-01-04</dcterms:available>
+            <dcterms:format rdf:datatype="http://purl.org/dc/terms/IMT">image/jp2</dcterms:format>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:accessRights>インターネット公開</dcterms:accessRights>
+            <dcndl:rights rdf:resource="https://creativecommons.org/publicdomain/mark/1.0/" rdfs:label="PDM"/>
+            <dcterms:rights>pdm</dcterms:rights>
+            <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/api/iiif/1223876/manifest.json" rdf:type="http://iiif.io/api/presentation/2#Manifest#Manifest"/>
+            <foaf:thumbnail rdf:resource="https://dl.ndl.go.jp/titleThumb/info:ndljp/pid/1223876"/>
+            <dcterms:source rdf:resource="https://id.ndl.go.jp/bib/000000746064"/>
+            <dcterms:source rdf:resource="http://id.ndl.go.jp/jpno/46085985"/>
+          </dcndl:Item>
+        </rdf:RDF>
+      </recordData>
+      <recordPosition>3</recordPosition>
+    </record>
+    <record>
+      <recordSchema>info:srw/schema/1/dc-v1.1</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:owl="http://www.w3.org/2002/07/owl#">
+          <dcndl:BibAdminResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000000841745">
+            <dcndl:catalogingStatus>C7</dcndl:catalogingStatus>
+            <dcndl:catalogingRule>ncr</dcndl:catalogingRule>
+            <dcterms:description>type : book</dcterms:description>
+            <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+            <dcndl:bibRecordSubCategory>111</dcndl:bibRecordSubCategory>
+            <dcndl:rights rdf:resource="https://creativecommons.org/licenses/by/4.0/" rdfs:label="CC BY（表示）"/>
+            <dcterms:provenance>
+              <rdf:Description rdf:about="https://ndlsearch.ndl.go.jp">
+                <foaf:name xml:lang="ja">国立国会図書館蔵書</foaf:name>
+                <foaf:name xml:lang="en">National Diet Library Catalog</foaf:name>
+                <dcndl:transcription>コクリツコッカイトショカンゾウショ</dcndl:transcription>
+                <dcterms:contributor>国立国会図書館</dcterms:contributor>
+                <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+              </rdf:Description>
+            </dcterms:provenance>
+          </dcndl:BibAdminResource>
+          <dcndl:BibResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000000841745#material">
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/jpno/48007481"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/bib/000000841745"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/JPNO">48007481</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLBibID">000000841745</dcterms:identifier>
+            <dcterms:title>定本柳田国男集. 第18巻</dcterms:title>
+            <dc:title>
+              <rdf:Description>
+                <rdf:value>定本柳田国男集</rdf:value>
+                <dcndl:transcription>テイホン ヤナギタ クニオ シュウ</dcndl:transcription>
+              </rdf:Description>
+            </dc:title>
+            <dcndl:volume>
+              <rdf:Description>
+                <rdf:value>第18巻</rdf:value>
+                <dcndl:transcription>18</dcndl:transcription>
+              </rdf:Description>
+            </dcndl:volume>
+            <dcterms:creator>
+              <foaf:Agent>
+                <foaf:name>柳田, 国男, 1875-1962</foaf:name>
+                <dcndl:transcription>ヤナギタ, クニオ, 1875-1962</dcndl:transcription>
+                <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/auth/entity/00095034"/>
+              </foaf:Agent>
+            </dcterms:creator>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>筑摩書房</foaf:name>
+                <dcndl:transcription>チクマ ショボウ</dcndl:transcription>
+                <dcndl:location>東京</dcndl:location>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcndl:publicationPlace rdf:datatype="http://purl.org/dc/terms/ISO3166">JP</dcndl:publicationPlace>
+            <dcterms:date>1963</dcterms:date>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">1963</dcterms:issued>
+            <dcndl:partInformation>
+              <rdf:Description>
+                <dcterms:title>蝸牛考,方言覚書,方言と昔,国語史新語篇,標準語と方言</dcterms:title>
+              </rdf:Description>
+            </dcndl:partInformation>
+            <dcterms:subject>
+              <rdf:Description rdf:about="http://id.ndl.go.jp/auth/ndlsh/00614122">
+                <rdf:value>民俗学--叢書</rdf:value>
+                <dcndl:transcription>ミンゾクガク ソウショ</dcndl:transcription>
+              </rdf:Description>
+            </dcterms:subject>
+            <dc:subject rdf:datatype="http://ndl.go.jp/dcndl/terms/NDC">380.8</dc:subject>
+            <dcterms:language rdf:datatype="http://purl.org/dc/terms/ISO639-2">jpn</dcterms:language>
+            <dcterms:extent>608p 図版 ; 23cm</dcterms:extent>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:audience>一般</dcterms:audience>
+          </dcndl:BibResource>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000001-I01111009510089939#item">
+            <dcndl:holdingAgent>
+              <foaf:Agent>
+                <foaf:name xml:lang="ja">北海道立図書館</foaf:name>
+                <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLLibCode">0111</dcterms:identifier>
+              </foaf:Agent>
+            </dcndl:holdingAgent>
+            <rdfs:seeAlso rdf:resource="https://www.library.pref.hokkaido.jp/wo/opc_srh/"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/jpno/48007481"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuBibID">1009510089939</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuSubID">1102908553</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/JPNO">48007481</dcterms:identifier>
+            <dcndl:callNumber>０８１．６／Ｙ／１８</dcndl:callNumber>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+          </dcndl:Item>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000039-I9541748#item">
+            <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/pid/9541748"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/digimeta/9541748"/>
+            <rdfs:seeAlso rdf:resource="https://doi.org/10.11501/9541748"/>
+            <dcndl:callNumber>380.8-Y529y2</dcndl:callNumber>
+            <dcterms:description>資料形態 : テキストデータ</dcterms:description>
+            <dcterms:description>資料形態 : プレーンテキスト</dcterms:description>
+            <dcndl:collection>
+              <rdf:Description rdf:about="https://dl.ndl.go.jp/collections/A00001">
+                <rdf:value>国立国会図書館デジタルコレクション &gt; デジタル化資料 &gt; 図書</rdf:value>
+              </rdf:Description>
+            </dcndl:collection>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>国立国会図書館</foaf:name>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">2016-03-25</dcterms:issued>
+            <dcterms:available rdf:datatype="http://purl.org/dc/terms/W3CDTF">2025-09-01</dcterms:available>
+            <dcterms:format rdf:datatype="http://purl.org/dc/terms/IMT">image/jp2</dcterms:format>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:accessRights>インターネット公開</dcterms:accessRights>
+            <dcndl:rights rdf:resource="https://creativecommons.org/publicdomain/mark/1.0/" rdfs:label="PDM"/>
+            <dcterms:rights>pdm</dcterms:rights>
+            <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/api/iiif/9541748/manifest.json" rdf:type="http://iiif.io/api/presentation/2#Manifest#Manifest"/>
+            <foaf:thumbnail rdf:resource="https://dl.ndl.go.jp/titleThumb/info:ndljp/pid/9541748"/>
+            <dcterms:source rdf:resource="https://id.ndl.go.jp/bib/000000841745"/>
+            <dcterms:source rdf:resource="http://id.ndl.go.jp/jpno/48007481"/>
+          </dcndl:Item>
+        </rdf:RDF>
+      </recordData>
+      <recordPosition>4</recordPosition>
+    </record>
+    <record>
+      <recordSchema>info:srw/schema/1/dc-v1.1</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:owl="http://www.w3.org/2002/07/owl#">
+          <dcndl:BibAdminResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000001692058">
+            <dcndl:catalogingStatus>C7</dcndl:catalogingStatus>
+            <dcndl:catalogingRule>ncr/1977</dcndl:catalogingRule>
+            <dcterms:description>type : book</dcterms:description>
+            <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+            <dcndl:bibRecordSubCategory>111</dcndl:bibRecordSubCategory>
+            <dcndl:rights rdf:resource="https://creativecommons.org/licenses/by/4.0/" rdfs:label="CC BY（表示）"/>
+            <dcterms:provenance>
+              <rdf:Description rdf:about="https://ndlsearch.ndl.go.jp">
+                <foaf:name xml:lang="ja">国立国会図書館蔵書</foaf:name>
+                <foaf:name xml:lang="en">National Diet Library Catalog</foaf:name>
+                <dcndl:transcription>コクリツコッカイトショカンゾウショ</dcndl:transcription>
+                <dcterms:contributor>国立国会図書館</dcterms:contributor>
+                <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+              </rdf:Description>
+            </dcterms:provenance>
+          </dcndl:BibAdminResource>
+          <dcndl:BibResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000001692058#material">
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/jpno/84055709"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/bib/000001692058"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/JPNO">84055709</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLBibID">000001692058</dcterms:identifier>
+            <dcterms:title>定本柳田国男集. 第18巻</dcterms:title>
+            <dc:title>
+              <rdf:Description>
+                <rdf:value>定本柳田国男集</rdf:value>
+                <dcndl:transcription>テイホン ヤナギタ クニオ シュウ</dcndl:transcription>
+              </rdf:Description>
+            </dc:title>
+            <dcndl:volume>
+              <rdf:Description>
+                <rdf:value>第18巻</rdf:value>
+                <dcndl:transcription>18</dcndl:transcription>
+              </rdf:Description>
+            </dcndl:volume>
+            <dcterms:creator>
+              <foaf:Agent>
+                <foaf:name>柳田, 国男, 1875-1962</foaf:name>
+                <dcndl:transcription>ヤナギタ, クニオ, 1875-1962</dcndl:transcription>
+                <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/auth/entity/00095034"/>
+              </foaf:Agent>
+            </dcterms:creator>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>筑摩書房</foaf:name>
+                <dcndl:location>東京</dcndl:location>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcndl:publicationPlace rdf:datatype="http://purl.org/dc/terms/ISO3166">JP</dcndl:publicationPlace>
+            <dcterms:date>1981.10</dcterms:date>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">1981</dcterms:issued>
+            <dcndl:partInformation>
+              <rdf:Description>
+                <dcterms:title>蝸牛考.方言覚書.方言と昔.国語史 新語篇.標準語と方言</dcterms:title>
+              </rdf:Description>
+            </dcndl:partInformation>
+            <dcterms:description>愛蔵版</dcterms:description>
+            <dcterms:description>著者の肖像あり</dcterms:description>
+            <dcterms:subject>
+              <rdf:Description rdf:about="http://id.ndl.go.jp/auth/ndlsh/00567699">
+                <rdf:value>民俗学</rdf:value>
+                <dcndl:transcription>ミンゾクガク</dcndl:transcription>
+              </rdf:Description>
+            </dcterms:subject>
+            <dcterms:subject rdf:resource="http://id.ndl.go.jp/class/ndlc/GD1"/>
+            <dc:subject rdf:datatype="http://ndl.go.jp/dcndl/terms/NDC8">380.8</dc:subject>
+            <dcterms:language rdf:datatype="http://purl.org/dc/terms/ISO639-2">jpn</dcterms:language>
+            <dcterms:extent>608p ; 23cm</dcterms:extent>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:audience>一般</dcterms:audience>
+          </dcndl:BibResource>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000001-I14211190131918#item">
+            <dcndl:holdingAgent>
+              <foaf:Agent>
+                <foaf:name xml:lang="ja">横浜市立図書館</foaf:name>
+                <dcndl:transcription>ヨコハマシリツトショカン</dcndl:transcription>
+                <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLLibCode">1421</dcterms:identifier>
+              </foaf:Agent>
+            </dcndl:holdingAgent>
+            <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1190131918"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/jpno/84055709"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuBibID">1190131918</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuSubID">0101008963</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/JPNO">84055709</dcterms:identifier>
+            <dcndl:callNumber>380</dcndl:callNumber>
+            <dcndl:availability>-</dcndl:availability>
+            <dcterms:description>旭図書館 書庫・‐・‐</dcterms:description>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+          </dcndl:Item>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000039-I12174235#item">
+            <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/pid/12174235"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/digimeta/12174235"/>
+            <rdfs:seeAlso rdf:resource="https://doi.org/10.11501/12174235"/>
+            <dcndl:callNumber>GD1-252</dcndl:callNumber>
+            <dcterms:description>資料形態 : テキストデータ</dcterms:description>
+            <dcterms:description>資料形態 : プレーンテキスト</dcterms:description>
+            <dcndl:collection>
+              <rdf:Description rdf:about="https://dl.ndl.go.jp/collections/A00001">
+                <rdf:value>国立国会図書館デジタルコレクション &gt; デジタル化資料 &gt; 図書</rdf:value>
+              </rdf:Description>
+            </dcndl:collection>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>国立国会図書館</foaf:name>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">2022-03-22</dcterms:issued>
+            <dcterms:available rdf:datatype="http://purl.org/dc/terms/W3CDTF">2022-05-31</dcterms:available>
+            <dcterms:format rdf:datatype="http://purl.org/dc/terms/IMT">image/jp2</dcterms:format>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:accessRights>国立国会図書館内限定公開</dcterms:accessRights>
+            <dcterms:accessRights>図書館・個人送信対象</dcterms:accessRights>
+            <foaf:thumbnail rdf:resource="https://dl.ndl.go.jp/titleThumb/info:ndljp/pid/12174235"/>
+            <dcterms:source rdf:resource="https://id.ndl.go.jp/bib/000001692058"/>
+            <dcterms:source rdf:resource="http://id.ndl.go.jp/jpno/84055709"/>
+          </dcndl:Item>
+        </rdf:RDF>
+      </recordData>
+      <recordPosition>5</recordPosition>
+    </record>
+    <record>
+      <recordSchema>info:srw/schema/1/dc-v1.1</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:owl="http://www.w3.org/2002/07/owl#">
+          <dcndl:BibAdminResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000001212900">
+            <dcndl:catalogingStatus>C7</dcndl:catalogingStatus>
+            <dcndl:catalogingRule>ncr</dcndl:catalogingRule>
+            <dcterms:description>type : book</dcterms:description>
+            <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+            <dcndl:bibRecordSubCategory>111</dcndl:bibRecordSubCategory>
+            <dcndl:rights rdf:resource="https://creativecommons.org/licenses/by/4.0/" rdfs:label="CC BY（表示）"/>
+            <dcterms:provenance>
+              <rdf:Description rdf:about="https://ndlsearch.ndl.go.jp">
+                <foaf:name xml:lang="ja">国立国会図書館蔵書</foaf:name>
+                <foaf:name xml:lang="en">National Diet Library Catalog</foaf:name>
+                <dcndl:transcription>コクリツコッカイトショカンゾウショ</dcndl:transcription>
+                <dcterms:contributor>国立国会図書館</dcterms:contributor>
+                <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+              </rdf:Description>
+            </dcterms:provenance>
+          </dcndl:BibAdminResource>
+          <dcndl:BibResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000001212900#material">
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/jpno/73003929"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/bib/000001212900"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/JPNO">73003929</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLBibID">000001212900</dcterms:identifier>
+            <dcterms:title>柳田国男集 : 定本. 第18巻</dcterms:title>
+            <dc:title>
+              <rdf:Description>
+                <rdf:value>柳田国男集 : 定本</rdf:value>
+                <dcndl:transcription>ヤナギタ クニオ シュウ</dcndl:transcription>
+              </rdf:Description>
+            </dc:title>
+            <dcndl:volume>
+              <rdf:Description>
+                <rdf:value>第18巻</rdf:value>
+                <dcndl:transcription>18</dcndl:transcription>
+              </rdf:Description>
+            </dcndl:volume>
+            <dcterms:creator>
+              <foaf:Agent>
+                <foaf:name>柳田, 国男, 1875-1962</foaf:name>
+                <dcndl:transcription>ヤナギタ, クニオ, 1875-1962</dcndl:transcription>
+                <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/auth/entity/00095034"/>
+              </foaf:Agent>
+            </dcterms:creator>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>筑摩書房</foaf:name>
+                <dcndl:location>東京</dcndl:location>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcndl:publicationPlace rdf:datatype="http://purl.org/dc/terms/ISO3166">JP</dcndl:publicationPlace>
+            <dcterms:date>1969</dcterms:date>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">1969</dcterms:issued>
+            <dcndl:partInformation>
+              <rdf:Description>
+                <dcterms:title>蝸牛考,方言覚書,方言と昔,国語史新語篇,標準語と方言</dcterms:title>
+              </rdf:Description>
+            </dcndl:partInformation>
+            <dcterms:description>新装版</dcterms:description>
+            <dcterms:subject>
+              <rdf:Description rdf:about="http://id.ndl.go.jp/auth/ndlsh/00567699">
+                <rdf:value>民俗学</rdf:value>
+                <dcndl:transcription>ミンゾクガク</dcndl:transcription>
+              </rdf:Description>
+            </dcterms:subject>
+            <dcterms:subject rdf:resource="http://id.ndl.go.jp/class/ndlc/GD1"/>
+            <dc:subject rdf:datatype="http://ndl.go.jp/dcndl/terms/NDC">380.8</dc:subject>
+            <dcterms:language rdf:datatype="http://purl.org/dc/terms/ISO639-2">jpn</dcterms:language>
+            <dcndl:price>980円</dcndl:price>
+            <dcterms:extent>608p 図版 ; 23cm</dcterms:extent>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:audience>一般</dcterms:audience>
+          </dcndl:BibResource>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000001-I14211190146944#item">
+            <dcndl:holdingAgent>
+              <foaf:Agent>
+                <foaf:name xml:lang="ja">横浜市立図書館</foaf:name>
+                <dcndl:transcription>ヨコハマシリツトショカン</dcndl:transcription>
+                <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLLibCode">1421</dcterms:identifier>
+              </foaf:Agent>
+            </dcndl:holdingAgent>
+            <rdfs:seeAlso rdf:resource="https://opac.lib.city.yokohama.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1190146944"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/jpno/73003929"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuBibID">1190146944</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuSubID">0071160543</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/JPNO">73003929</dcterms:identifier>
+            <dcndl:callNumber>380テ</dcndl:callNumber>
+            <dcndl:availability>-</dcndl:availability>
+            <dcterms:description>保土ケ谷図書館 書庫・‐・‐</dcterms:description>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+          </dcndl:Item>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000039-I9546133#item">
+            <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/pid/9546133"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/digimeta/9546133"/>
+            <rdfs:seeAlso rdf:resource="https://doi.org/10.11501/9546133"/>
+            <dcndl:callNumber>380.8-Y529y2-(s)</dcndl:callNumber>
+            <dcterms:description>資料形態 : テキストデータ</dcterms:description>
+            <dcterms:description>資料形態 : プレーンテキスト</dcterms:description>
+            <dcndl:collection>
+              <rdf:Description rdf:about="https://dl.ndl.go.jp/collections/A00001">
+                <rdf:value>国立国会図書館デジタルコレクション &gt; デジタル化資料 &gt; 図書</rdf:value>
+              </rdf:Description>
+            </dcndl:collection>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>国立国会図書館</foaf:name>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">2016-03-25</dcterms:issued>
+            <dcndl:price>980円</dcndl:price>
+            <dcterms:format rdf:datatype="http://purl.org/dc/terms/IMT">image/jp2</dcterms:format>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:accessRights>国立国会図書館内限定公開</dcterms:accessRights>
+            <dcterms:accessRights>図書館・個人送信対象</dcterms:accessRights>
+            <foaf:thumbnail rdf:resource="https://dl.ndl.go.jp/titleThumb/info:ndljp/pid/9546133"/>
+            <dcterms:source rdf:resource="https://id.ndl.go.jp/bib/000001212900"/>
+            <dcterms:source rdf:resource="http://id.ndl.go.jp/jpno/73003929"/>
+          </dcndl:Item>
+        </rdf:RDF>
+      </recordData>
+      <recordPosition>6</recordPosition>
+    </record>
+    <record>
+      <recordSchema>info:srw/schema/1/dc-v1.1</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:owl="http://www.w3.org/2002/07/owl#">
+          <dcndl:BibAdminResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000002056548">
+            <dcndl:catalogingStatus>C7</dcndl:catalogingStatus>
+            <dcndl:catalogingRule>ncr/1977</dcndl:catalogingRule>
+            <dcterms:description>type : book</dcterms:description>
+            <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+            <dcndl:bibRecordSubCategory>111</dcndl:bibRecordSubCategory>
+            <dcndl:rights rdf:resource="https://creativecommons.org/licenses/by/4.0/" rdfs:label="CC BY（表示）"/>
+            <dcterms:provenance>
+              <rdf:Description rdf:about="https://ndlsearch.ndl.go.jp">
+                <foaf:name xml:lang="ja">国立国会図書館蔵書</foaf:name>
+                <foaf:name xml:lang="en">National Diet Library Catalog</foaf:name>
+                <dcndl:transcription>コクリツコッカイトショカンゾウショ</dcndl:transcription>
+                <dcterms:contributor>国立国会図書館</dcterms:contributor>
+                <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+              </rdf:Description>
+            </dcterms:provenance>
+          </dcndl:BibAdminResource>
+          <dcndl:BibResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000002056548#material">
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/jpno/90050495"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/bib/000002056548"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/JPNO">90050495</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLBibID">000002056548</dcterms:identifier>
+            <rdfs:seeAlso rdf:resource="http://iss.ndl.go.jp/isbn/4480024190"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/ISBN">4-480-02419-0</dcterms:identifier>
+            <dcterms:title>柳田国男全集. 19</dcterms:title>
+            <dc:title>
+              <rdf:Description>
+                <rdf:value>柳田国男全集</rdf:value>
+                <dcndl:transcription>ヤナギタ クニオ ゼンシュウ</dcndl:transcription>
+              </rdf:Description>
+            </dc:title>
+            <dcndl:volume>
+              <rdf:Description>
+                <rdf:value>19</rdf:value>
+              </rdf:Description>
+            </dcndl:volume>
+            <dcndl:seriesTitle>
+              <rdf:Description>
+                <rdf:value>ちくま文庫</rdf:value>
+              </rdf:Description>
+            </dcndl:seriesTitle>
+            <dcterms:creator>
+              <foaf:Agent>
+                <foaf:name>柳田, 国男, 1875-1962</foaf:name>
+                <dcndl:transcription>ヤナギタ, クニオ, 1875-1962</dcndl:transcription>
+                <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/auth/entity/00095034"/>
+              </foaf:Agent>
+            </dcterms:creator>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>筑摩書房</foaf:name>
+                <dcndl:location>東京</dcndl:location>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcndl:publicationPlace rdf:datatype="http://purl.org/dc/terms/ISO3166">JP</dcndl:publicationPlace>
+            <dcterms:date>1990.7</dcterms:date>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">1990</dcterms:issued>
+            <dcndl:partInformation>
+              <rdf:Description>
+                <dcterms:title>蝸牛考.西は何方.毎日の言葉</dcterms:title>
+              </rdf:Description>
+            </dcndl:partInformation>
+            <dcterms:subject>
+              <rdf:Description rdf:about="http://id.ndl.go.jp/auth/ndlsh/00567699">
+                <rdf:value>民俗学</rdf:value>
+                <dcndl:transcription>ミンゾクガク</dcndl:transcription>
+              </rdf:Description>
+            </dcterms:subject>
+            <dcterms:subject rdf:resource="http://id.ndl.go.jp/class/ndlc/GD1"/>
+            <dc:subject rdf:datatype="http://ndl.go.jp/dcndl/terms/NDC8">380.8</dc:subject>
+            <dcterms:language rdf:datatype="http://purl.org/dc/terms/ISO639-2">jpn</dcterms:language>
+            <dcndl:price>1030円 (税込)</dcndl:price>
+            <dcterms:extent>569p ; 15cm</dcterms:extent>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:audience>一般</dcterms:audience>
+          </dcndl:BibResource>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000001-I01211001001121811#item">
+            <dcndl:holdingAgent>
+              <foaf:Agent>
+                <foaf:name xml:lang="ja">札幌市中央図書館</foaf:name>
+                <dcndl:transcription>さっぽろしちゅうおうとしょかん</dcndl:transcription>
+                <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLLibCode">0121</dcterms:identifier>
+              </foaf:Agent>
+            </dcndl:holdingAgent>
+            <rdfs:seeAlso rdf:resource="https://www.library.city.sapporo.jp/licsxp-opac/WOpacMsgNewListToTifTilDetailAction.do?tilcod=1001001121811"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuBibID">1001001121811</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuSubID">8012001122</dcterms:identifier>
+            <dcndl:callNumber>918/ﾔ/</dcndl:callNumber>
+            <dcndl:availability>一般貸出</dcndl:availability>
+            <dcterms:description>配架場所 : 書庫文庫</dcterms:description>
+            <dcterms:description>資料種別 : 一般図書</dcterms:description>
+            <dcndl:price>￥１０００</dcndl:price>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+          </dcndl:Item>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000039-I13256708#item">
+            <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/pid/13256708"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/digimeta/13256708"/>
+            <rdfs:seeAlso rdf:resource="https://doi.org/10.11501/13256708"/>
+            <dcndl:callNumber>GD1-E61</dcndl:callNumber>
+            <dcterms:description>資料形態 : テキストデータ</dcterms:description>
+            <dcterms:description>資料形態 : プレーンテキスト</dcterms:description>
+            <dcndl:collection>
+              <rdf:Description rdf:about="https://dl.ndl.go.jp/collections/A00001">
+                <rdf:value>国立国会図書館デジタルコレクション &gt; デジタル化資料 &gt; 図書</rdf:value>
+              </rdf:Description>
+            </dcndl:collection>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>国立国会図書館</foaf:name>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">2023-09-25</dcterms:issued>
+            <dcterms:available rdf:datatype="http://purl.org/dc/terms/W3CDTF">2024-03-28</dcterms:available>
+            <dcndl:price>1030円 (税込)</dcndl:price>
+            <dcterms:format rdf:datatype="http://purl.org/dc/terms/IMT">image/jp2</dcterms:format>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:accessRights>国立国会図書館内限定公開</dcterms:accessRights>
+            <dcterms:accessRights>図書館・個人送信対象</dcterms:accessRights>
+            <foaf:thumbnail rdf:resource="https://dl.ndl.go.jp/titleThumb/info:ndljp/pid/13256708"/>
+            <dcterms:source rdf:resource="https://id.ndl.go.jp/bib/000002056548"/>
+            <dcterms:source rdf:resource="http://id.ndl.go.jp/jpno/90050495"/>
+          </dcndl:Item>
+        </rdf:RDF>
+      </recordData>
+      <recordPosition>7</recordPosition>
+    </record>
+    <record>
+      <recordSchema>info:srw/schema/1/dc-v1.1</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:owl="http://www.w3.org/2002/07/owl#">
+          <dcndl:BibAdminResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000002677365">
+            <dcndl:catalogingStatus>C7</dcndl:catalogingStatus>
+            <dcndl:catalogingRule>ncr/1987</dcndl:catalogingRule>
+            <dcterms:description>type : book</dcterms:description>
+            <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+            <dcndl:bibRecordSubCategory>111</dcndl:bibRecordSubCategory>
+            <dcndl:rights rdf:resource="https://creativecommons.org/licenses/by/4.0/" rdfs:label="CC BY（表示）"/>
+            <dcterms:provenance>
+              <rdf:Description rdf:about="https://ndlsearch.ndl.go.jp">
+                <foaf:name xml:lang="ja">国立国会図書館蔵書</foaf:name>
+                <foaf:name xml:lang="en">National Diet Library Catalog</foaf:name>
+                <dcndl:transcription>コクリツコッカイトショカンゾウショ</dcndl:transcription>
+                <dcterms:contributor>国立国会図書館</dcterms:contributor>
+                <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+              </rdf:Description>
+            </dcterms:provenance>
+          </dcndl:BibAdminResource>
+          <dcndl:BibResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000002677365#material">
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/jpno/98073060"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/bib/000002677365"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/JPNO">98073060</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLBibID">000002677365</dcterms:identifier>
+            <rdfs:seeAlso rdf:resource="http://iss.ndl.go.jp/isbn/4480750657"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/ISBN">4-480-75065-7</dcterms:identifier>
+            <dcterms:title>柳田國男全集. 第5巻</dcterms:title>
+            <dc:title>
+              <rdf:Description>
+                <rdf:value>柳田國男全集</rdf:value>
+                <dcndl:transcription>ヤナギタ クニオ ゼンシュウ</dcndl:transcription>
+              </rdf:Description>
+            </dc:title>
+            <dcndl:volume>
+              <rdf:Description>
+                <rdf:value>第5巻</rdf:value>
+                <dcndl:transcription>5</dcndl:transcription>
+              </rdf:Description>
+            </dcndl:volume>
+            <dcterms:creator>
+              <foaf:Agent>
+                <foaf:name>柳田, 国男, 1875-1962</foaf:name>
+                <dcndl:transcription>ヤナギタ, クニオ, 1875-1962</dcndl:transcription>
+                <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/auth/entity/00095034"/>
+              </foaf:Agent>
+            </dcterms:creator>
+            <dc:creator>柳田国男 著</dc:creator>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>筑摩書房</foaf:name>
+                <dcndl:location>東京</dcndl:location>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcndl:publicationPlace rdf:datatype="http://purl.org/dc/terms/ISO3166">JP</dcndl:publicationPlace>
+            <dcterms:date>1998.1</dcterms:date>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">1998</dcterms:issued>
+            <dcndl:partInformation>
+              <rdf:Description>
+                <dcterms:title>日本昔話集</dcterms:title>
+              </rdf:Description>
+            </dcndl:partInformation>
+            <dcndl:partInformation>
+              <rdf:Description>
+                <dcterms:title>蝸牛考</dcterms:title>
+              </rdf:Description>
+            </dcndl:partInformation>
+            <dcndl:partInformation>
+              <rdf:Description>
+                <dcterms:title>明治大正史 世相篇</dcterms:title>
+              </rdf:Description>
+            </dcndl:partInformation>
+            <dcterms:subject>
+              <rdf:Description rdf:about="http://id.ndl.go.jp/auth/ndlsh/00567699">
+                <rdf:value>民俗学</rdf:value>
+                <dcndl:transcription>ミンゾクガク</dcndl:transcription>
+              </rdf:Description>
+            </dcterms:subject>
+            <dcterms:subject rdf:resource="http://id.ndl.go.jp/class/ndlc/GD1"/>
+            <dcterms:subject rdf:resource="http://id.ndl.go.jp/class/ndc9/380.8"/>
+            <dcterms:language rdf:datatype="http://purl.org/dc/terms/ISO639-2">jpn</dcterms:language>
+            <dcndl:price>6500円</dcndl:price>
+            <dcterms:extent>657p ; 22cm</dcterms:extent>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:audience>一般</dcterms:audience>
+          </dcndl:BibResource>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000001-I02111102228681#item">
+            <dcndl:holdingAgent>
+              <foaf:Agent>
+                <foaf:name xml:lang="ja">青森県立図書館</foaf:name>
+                <dcndl:transcription>あおもりけんりつとしょかん</dcndl:transcription>
+                <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLLibCode">0211</dcterms:identifier>
+              </foaf:Agent>
+            </dcndl:holdingAgent>
+            <rdfs:seeAlso rdf:resource="https://www.plib.pref.aomori.lg.jp/winj/opac/switch-detail-iccap.do?bibid=1102228681"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuBibID">1102228681</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuSubID">10212699711</dcterms:identifier>
+            <dcndl:callNumber>380.8-ﾔﾅｷﾞﾀ*ｸ-(5)</dcndl:callNumber>
+            <dcndl:availability>利用可</dcndl:availability>
+            <dcterms:description>所蔵場所 : 書庫３(XYL)</dcterms:description>
+            <dcndl:price>¥6500</dcndl:price>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+          </dcndl:Item>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000039-I14022038#item">
+            <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/pid/14022038"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/digimeta/14022038"/>
+            <rdfs:seeAlso rdf:resource="https://doi.org/10.11501/14022038"/>
+            <dcndl:callNumber>GD1-G83</dcndl:callNumber>
+            <dcterms:description>資料形態 : テキストデータ</dcterms:description>
+            <dcterms:description>資料形態 : プレーンテキスト</dcterms:description>
+            <dcndl:collection>
+              <rdf:Description rdf:about="https://dl.ndl.go.jp/collections/A00001">
+                <rdf:value>国立国会図書館デジタルコレクション &gt; デジタル化資料 &gt; 図書</rdf:value>
+              </rdf:Description>
+            </dcndl:collection>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>国立国会図書館</foaf:name>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">2024-09-04</dcterms:issued>
+            <dcterms:available rdf:datatype="http://purl.org/dc/terms/W3CDTF">2025-03-18</dcterms:available>
+            <dcndl:price>6500円</dcndl:price>
+            <dcterms:format rdf:datatype="http://purl.org/dc/terms/IMT">image/jp2</dcterms:format>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:accessRights>国立国会図書館内限定公開</dcterms:accessRights>
+            <dcterms:accessRights>図書館・個人送信対象外</dcterms:accessRights>
+            <foaf:thumbnail rdf:resource="https://dl.ndl.go.jp/titleThumb/info:ndljp/pid/14022038"/>
+            <dcterms:source rdf:resource="https://id.ndl.go.jp/bib/000002677365"/>
+            <dcterms:source rdf:resource="http://id.ndl.go.jp/jpno/98073060"/>
+          </dcndl:Item>
+        </rdf:RDF>
+      </recordData>
+      <recordPosition>8</recordPosition>
+    </record>
+  </records>
+</searchRetrieveResponse>

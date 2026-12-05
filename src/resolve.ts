@@ -2,12 +2,13 @@ import { RateLimited } from "./http.js";
 import { parseIsbnQuery } from "./isbn.js";
 import { authorKeys, authorsOverlap, looksJapanese, sameTitle } from "./normalize.js";
 import { AOZORA_ATTRIBUTION, loadAozora, matchAozora } from "./sources/aozora.js";
-import { CALIL_ATTRIBUTION, calilCheck } from "./sources/calil.js";
+import { CALIL_ATTRIBUTION, CALIL_QUEUE_NOTE, calilCheck } from "./sources/calil.js";
 import { GUTENBERG_ATTRIBUTION, loadGutenberg, matchGutenberg, type Jurisdiction } from "./sources/gutenberg.js";
 import { NDL_ATTRIBUTION, ndlByIsbn, ndlByTitle, ndlTranslations } from "./sources/ndl.js";
+import { matchNdlDigital, ndlDigitalSearch } from "./sources/ndlDigital.js";
 import { OPENLIBRARY_ATTRIBUTION, olByIsbn, olSearch } from "./sources/openlibrary.js";
 import { loadOwned, matchOwned } from "./sources/owned.js";
-import type { Edition, MatchedEdition, ReadOption, ReadPlan, Recommendation, SourceId, SourceReport } from "./types.js";
+import type { Edition, MatchedEdition, NdlAccess, ReadOption, ReadPlan, Recommendation, SourceId, SourceReport } from "./types.js";
 
 export interface Config {
   calilAppkey?: string;
@@ -53,12 +54,9 @@ class DeadlineExceeded extends Error {}
  * slow catalogue download still lands in the cache and the next request is fast.
  */
 function withDeadline<T>(p: Promise<T>, deadline: number, budgetMs: number): Promise<T> {
-  const left = deadline - Date.now();
+  // Past the deadline the timer is zero, so an answer that is already there still counts.
+  const left = Math.max(0, deadline - Date.now());
   const msg = `no answer within ${Math.round(budgetMs / 1000)}s; still loading in the background, ask again shortly`;
-  if (left <= 0) {
-    p.catch(() => undefined);
-    return Promise.reject(new DeadlineExceeded(msg));
-  }
   let timer: NodeJS.Timeout | undefined;
   const late = new Promise<never>((_, reject) => {
     timer = setTimeout(() => reject(new DeadlineExceeded(msg)), left);
@@ -104,6 +102,22 @@ class Ledger {
   }
 }
 
+/** Names the settings that keep libraries unchecked, or nothing when libraries can be checked. */
+function calilSkipReason(cfg: Config): string | undefined {
+  const unset = [!cfg.calilAppkey && "CALIL_APPKEY", !cfg.librarySystemIds.length && "YOMERU_LIBRARIES"].filter(Boolean);
+  if (!unset.length) return undefined;
+  return `libraries skipped because ${unset.join(" and ")} ${unset.length > 1 ? "are" : "is"} unset`;
+}
+
+/**
+ * The author to send to NDL's creator search. NDL files names as "夏目, 漱石", so a
+ * full name typed as one word misses records; the catalogue's family name does not.
+ */
+function creatorTerm(author: string, editions: Edition[]): string {
+  const heading = editions.flatMap((e) => e.authors).find((a) => a.includes(",") && authorsOverlap([author], [a]));
+  return heading ? heading.split(",")[0]!.trim() : author;
+}
+
 function matchSeed(e: Edition, title: string, author?: string): MatchedEdition | undefined {
   if (!sameTitle(e.title, title)) return undefined;
   if (author) return authorsOverlap([author], e.authors) ? { ...e, confidence: "title_author" } : undefined;
@@ -127,7 +141,11 @@ function dedupe(editions: MatchedEdition[]): MatchedEdition[] {
  */
 export function recommend(options: ReadOption[], sources: SourceReport[]): Recommendation {
   const owned = options.find((o) => o.kind === "owned");
-  const free = options.find((o) => o.kind === "public_domain");
+  const digital = (access: NdlAccess) => options.find((o) => o.kind === "ndl_digital" && o.access === access);
+  const online = options.filter((o) => o.kind === "ndl_digital" && o.access === "internet");
+  const wholeOnline = online.find((o) => o.kind === "ndl_digital" && !o.volume);
+  const free = options.find((o) => o.kind === "public_domain") ?? wholeOnline ?? online[0];
+  const personal = digital("personal_transmission");
   const lib = options.filter((o): o is Extract<ReadOption, { kind: "library" }> => o.kind === "library");
   const order = ["available", "in_library_only", "held_unknown_state", "reserved", "on_loan"] as const;
   const bestLib = (states: readonly string[]) => lib.filter((o) => states.includes(o.state)).sort((a, b) => order.indexOf(a.state as never) - order.indexOf(b.state as never))[0];
@@ -137,17 +155,33 @@ export function recommend(options: ReadOption[], sources: SourceReport[]): Recom
   const unknown = sources.filter((s) => s.status !== "found" && s.status !== "not_found").map((s) => `${s.source} (${s.status})`);
   const failed = sources.filter((s) => s.status === "error" || s.status === "rate_limited");
 
-  const today = owned ?? free ?? libToday;
+  // Personal transmission ranks last for today: only registered residents of Japan can use it.
+  const today = owned ?? free ?? libToday ?? personal;
   const wait = today?.kind === "library" ? undefined : libWait;
+  const conditions = "full NDL registration (本登録) and residence in Japan";
   let reason: string;
   if (owned?.kind === "owned") reason = owned.match === "series_volume" ? "You own a volume or issue of it (see today.title)." : "You already own it.";
-  else if (free) reason = "A free, legal copy exists (see today.basis).";
-  else if (libToday) reason = "A library has it on the shelf (see today.branch).";
-  else if (libWait) reason = "A library holds it but it is out or reserved; reserve it (see wait).";
+  else if (free) {
+    reason = `A free, legal copy exists (see today.${free.kind === "ndl_digital" ? "note" : "basis"}).`;
+    if (free.kind === "ndl_digital" && free.volume) reason += " It is one volume of the work (see today.title).";
+  }
+  else if (libToday) {
+    reason = "A library has it on the shelf (see today.branch).";
+    if (personal) reason += ` NDL personal transmission also has a digitized copy to read at home; it needs ${conditions}.`;
+  } else if (personal) {
+    reason = `A digitized copy can be read at home through NDL personal transmission, which needs ${conditions} (see today.note).`;
+    if (libWait) reason += " A library also holds it (see wait).";
+  } else if (libWait) reason = "A library holds it but it is out or reserved; reserve it (see wait).";
+  else if (digital("library_transmission")) reason = "A digitized copy can be read at a participating library (see options).";
+  else if (digital("ndl_onsite")) reason = "A digitized copy exists, readable only inside the National Diet Library (see options).";
+  else if (digital("unknown")) reason = "A digitized copy exists, but its access level is not confirmed (see options).";
   else if (failed.length) reason = "Nothing found yet, but some sources did not answer, so this is not a definite no.";
   else if (unknown.length) reason = "Nothing found among the sources checked. Buying is not the only route until the unchecked ones are covered.";
   else reason = "No owned, free or library copy found. Buying is the remaining route.";
   if (unknown.length) reason += ` Not checked or unanswered: ${unknown.join(", ")}.`;
+  // Skip details are this program's own wording, never catalogue text.
+  const noLibraries = sources.find((s) => s.source === "calil" && s.status === "skipped")?.detail;
+  if (noLibraries) reason += ` Note: ${noLibraries}.`;
   return { today, wait, reason };
 }
 
@@ -184,11 +218,17 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
       }
     }
     if (editions.length === 0) {
+      let reason = ledger.all().some((s) => s.status !== "not_found") ? "The catalogue could not be reached, so nothing is known about this ISBN yet." : "No catalogue record for this ISBN.";
+      const noLibraries = calilSkipReason(cfg);
+      if (noLibraries) {
+        ledger.record({ source: "calil", status: "skipped", fetchedAt: now(), detail: noLibraries });
+        reason += ` Note: ${noLibraries}.`;
+      }
       return {
         query: q.query,
         editions: [],
         options: [],
-        recommendation: { reason: ledger.all().some((s) => s.status !== "not_found") ? "The catalogue could not be reached, so nothing is known about this ISBN yet." : "No catalogue record for this ISBN." },
+        recommendation: { reason },
         sources: ledger.all(),
         notes,
         attribution: [jp ? NDL_ATTRIBUTION : OPENLIBRARY_ATTRIBUTION],
@@ -281,10 +321,23 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
     notes.push("No edition matched. Check the spelling or add the author.");
   }
 
+  // Not awaited until later, so that it runs alongside the catalogue downloads instead of after them.
+  const digitalTitles = jaTitles.length ? jaTitles.slice(0, 2) : enTitles.slice(0, 1);
+  const knownAuthors = [...workAuthors, ...all.flatMap((e) => e.authors)];
+  const digital = workAuthors.length
+    ? digitalTitles.map((title) => ({
+        title,
+        result: attempt("ndl_digital", () => ndlDigitalSearch(title, q.author && creatorTerm(q.author, all))),
+      }))
+    : [];
+  if (!workAuthors.length) {
+    ledger.record({ source: "ndl_digital", status: "skipped", fetchedAt: now(), detail: "no author to confirm a match; pass `author`" });
+  }
+
   if (jaTitles.length && workAuthors.length) {
     const r = await attempt("aozora", async () => {
       const idx = await loadAozora();
-      return jaTitles.flatMap((t) => matchAozora(idx, t, [...workAuthors, ...all.flatMap((e) => e.authors)], now()));
+      return jaTitles.flatMap((t) => matchAozora(idx, t, knownAuthors, now()));
     });
     if (r.ok) {
       ledger.hit("aozora", r.value.length > 0);
@@ -295,16 +348,44 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
 
   if (enTitles.length && workAuthors.length) {
     const r = await attempt("gutenberg", async () => {
-      const idx = await loadGutenberg();
-      const found = enTitles.map((t) => matchGutenberg(idx, t, workAuthors, cfg.jurisdiction, now()));
-      return { options: found.flatMap((x) => x.options), usOnly: [...new Set(found.flatMap((x) => x.usOnly))] };
+      const { index, fetchedAt, stale } = await loadGutenberg();
+      const found = enTitles.map((t) => matchGutenberg(index, t, workAuthors, cfg.jurisdiction, stale ? fetchedAt : now()));
+      return { options: found.flatMap((x) => x.options), usOnly: [...new Set(found.flatMap((x) => x.usOnly))], stale: stale ? fetchedAt : undefined };
     });
     if (r.ok) {
-      ledger.hit("gutenberg", r.value.options.length > 0);
+      const { stale } = r.value;
+      if (!stale) ledger.hit("gutenberg", r.value.options.length > 0);
+      else {
+        const matched = r.value.options.length > 0 || r.value.usOnly.length > 0;
+        ledger.record({
+          source: "gutenberg",
+          status: r.value.options.length ? "found" : "partial",
+          fetchedAt: stale,
+          detail: `catalogue download failed; answered from the copy fetched ${stale}${matched ? "" : ", where nothing matched"}`,
+        });
+      }
       options.push(...r.value.options);
       if (r.value.options.length) attribution.add(GUTENBERG_ATTRIBUTION);
       if (r.value.usOnly.length) notes.push(`Free in the US on Project Gutenberg, but not confirmed free in Japan: ${r.value.usOnly.join(", ")}`);
     } else ledger.record(r.report);
+  }
+
+  for (const { title, result } of digital) {
+    const r = await result;
+    if (!r.ok) {
+      ledger.record(r.report);
+      continue;
+    }
+    const m = matchNdlDigital(r.value.records, title, knownAuthors, now());
+    const truncated = r.value.total > r.value.returned;
+    const detail = [
+      truncated && `inspected ${r.value.returned} of ${r.value.total} digitized hits`,
+      m.unreadable && `${m.unreadable} matching records had no readable digitized item`,
+      m.omitted && `${m.omitted} more digitized copies not listed`,
+    ].filter(Boolean).join("; ");
+    const status = m.options.length ? "found" : truncated || m.unreadable ? "partial" : "not_found";
+    ledger.record({ source: "ndl_digital", status, fetchedAt: now(), detail: detail || undefined });
+    options.push(...m.options);
   }
 
   if (!cfg.ownedDir) {
@@ -317,16 +398,17 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
     } else ledger.record(r.report);
   }
 
-  const calilConfigured = !!cfg.calilAppkey && cfg.librarySystemIds.length > 0;
+  const noLibraries = calilSkipReason(cfg);
   const withIsbn = all.filter((e): e is MatchedEdition & { isbn13: string } => !!e.isbn13 && e.confidence !== "candidate");
-  if (!calilConfigured) {
-    ledger.record({ source: "calil", status: "skipped", fetchedAt: now(), detail: "set CALIL_APPKEY and YOMERU_LIBRARIES to check libraries" });
+  if (noLibraries) {
+    ledger.record({ source: "calil", status: "skipped", fetchedAt: now(), detail: noLibraries });
   } else if (withIsbn.length) {
     const r = await attempt("calil", () => calilCheck(cfg.calilAppkey!, cfg.librarySystemIds, withIsbn));
     if (r.ok) {
       ledger.hit("calil", r.value.options.length > 0);
       if (r.value.unresolved.length) ledger.record({ source: "calil", status: "error", fetchedAt: now(), detail: `unfinished: ${r.value.unresolved.join(", ")}` });
       options.push(...r.value.options);
+      if (r.value.options.length) notes.push(CALIL_QUEUE_NOTE);
       attribution.add(CALIL_ATTRIBUTION);
     } else ledger.record(r.report);
   } else {
@@ -335,7 +417,8 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
 
   const seen = new Set<string>();
   const unique = options.filter((o) => {
-    const k = o.kind === "library" ? `${o.systemId}|${o.branch}|${o.isbn13}` : `${o.kind}|${o.url ?? o.title}`;
+    const k =
+      o.kind === "library" ? `${o.systemId}|${o.branch}|${o.isbn13}` : o.kind === "ndl_digital" ? `${o.pid}|${o.access}` : `${o.kind}|${o.url ?? o.title}`;
     return seen.has(k) ? false : (seen.add(k), true);
   });
 

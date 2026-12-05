@@ -3,6 +3,8 @@ import type { Lang, LibraryState, ReadOption } from "../types.js";
 
 const BASE = "https://api.calil.jp";
 export const CALIL_ATTRIBUTION = "図書館の蔵書情報: カーリル（https://calil.jp/）";
+/** The check API returns a status, a reservation page and per-branch states. It has no hold count. */
+export const CALIL_QUEUE_NOTE = "予約件数は図書館で確認（カーリルの API は予約件数を返さない）。予約は各館の reserveUrl から。";
 
 const STATES: Record<string, LibraryState> = {
   貸出可: "available",
@@ -62,7 +64,7 @@ export function readCheck(
           branch,
           state,
           rawState: raw,
-          reserveUrl: s.reserveurl || undefined,
+          reserveUrl: /^https?:\/\//i.test(s.reserveurl ?? "") ? s.reserveurl : undefined,
           calilUrl: `https://calil.jp/book/${isbn}`,
           source: "calil",
           fetchedAt,

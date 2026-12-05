@@ -1,6 +1,7 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_DEADLINE_MS, MAX_DEADLINE_MS, configFromEnv, findReadingOptions, parseDeadline } from "../src/resolve.js";
 
@@ -44,5 +45,26 @@ describe("request deadline", () => {
     expect(g?.status).toBe("error");
     expect(g?.detail).toMatch(/no answer within/);
     expect(plan.recommendation.reason).not.toMatch(/Buying is the remaining route/);
+  }, 20000);
+
+  it("keeps an answer that is already there when an earlier source used up the time", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "yomeru-ready-"));
+    process.env.YOMERU_CACHE_DIR = dir;
+    writeFileSync(join(dir, "pg_catalog.csv.gz"), gzipSync(readFileSync(new URL("./fixtures/pg_catalog_sample.csv", import.meta.url))));
+    vi.resetModules();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockImplementation(async (url: string, init?: { signal?: AbortSignal }) => {
+        if (url.includes("ndlsearch")) return new Promise((_, reject) => init?.signal?.addEventListener("abort", () => reject(init.signal!.reason)));
+        return new Response("", { status: 404 });
+      }),
+    );
+    const fresh = await import("../src/resolve.js");
+    const plan = await fresh.findReadingOptions(
+      { query: "Pride and Prejudice", author: "Jane Austen" },
+      { librarySystemIds: [], jurisdiction: "JP", deadlineMs: 1500 },
+    );
+    expect(plan.sources.find((s) => s.source === "ndl")?.status).toBe("error");
+    expect(plan.sources.find((s) => s.source === "gutenberg")?.status).toBe("found");
   }, 20000);
 });
