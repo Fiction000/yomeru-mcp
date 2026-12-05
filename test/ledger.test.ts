@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -64,7 +64,9 @@ afterEach(() => {
 const bare: Config = { librarySystemIds: [], jurisdiction: "JP", deadlineMs: 30000 };
 const configured = (): Config => ({ ...bare, calilAppkey: "k", librarySystemIds: ["Tokyo_Setagaya"], ownedDir: dir });
 
-type Expected = Record<SourceId, SourceStatus | [SourceStatus, RegExp]>;
+/** A skip because the source does not bear on this work, as opposed to one nobody checked. */
+type NotApplicable = ["n/a", RegExp];
+type Expected = Record<SourceId, SourceStatus | [SourceStatus, RegExp] | NotApplicable>;
 
 interface Case {
   name: string;
@@ -93,9 +95,9 @@ const cases: Case[] = [
     route: rangaku,
     expected: {
       ndl: "found",
-      openlibrary: ["skipped", /Japanese-language title.*no original title/],
+      openlibrary: ["n/a", /Japanese-language title.*no original title/],
       aozora: "not_found",
-      gutenberg: ["skipped", /Japanese-language work.*Gutenberg not searched/],
+      gutenberg: ["n/a", /Japanese-language work.*Gutenberg not searched/],
       ndl_digital: "found",
       owned: NO_OWNED,
       calil: NO_CALIL,
@@ -109,9 +111,9 @@ const cases: Case[] = [
     route: rangaku,
     expected: {
       ndl: "found",
-      openlibrary: ["skipped", /Japanese-language title/],
+      openlibrary: ["n/a", /Japanese-language title/],
       aozora: "not_found",
-      gutenberg: ["skipped", /Japanese-language work/],
+      gutenberg: ["n/a", /Japanese-language work/],
       ndl_digital: "found",
       owned: "not_found",
       calil: ["skipped", /no confirmed ISBN/],
@@ -140,7 +142,7 @@ const cases: Case[] = [
     expected: {
       ndl: "not_found",
       openlibrary: "not_found",
-      aozora: ["skipped", /no Japanese title.*Aozora Bunko not searched/],
+      aozora: ["n/a", /no Japanese title.*Aozora Bunko not searched/],
       gutenberg: "found",
       ndl_digital: "not_found",
       owned: NO_OWNED,
@@ -154,7 +156,7 @@ const cases: Case[] = [
     expected: {
       ndl: "not_found",
       openlibrary: "not_found",
-      aozora: ["skipped", /no Japanese title/],
+      aozora: ["n/a", /no Japanese title/],
       gutenberg: NO_AUTHOR,
       ndl_digital: NO_AUTHOR,
       owned: NO_AUTHOR,
@@ -167,9 +169,9 @@ const cases: Case[] = [
     cfg: configured,
     expected: {
       ndl: "not_found",
-      openlibrary: ["skipped", /Japanese-language title/],
+      openlibrary: ["n/a", /Japanese-language title/],
       aozora: NO_AUTHOR,
-      gutenberg: ["skipped", /Japanese-language work/],
+      gutenberg: ["n/a", /Japanese-language work/],
       ndl_digital: NO_AUTHOR,
       owned: NO_AUTHOR,
       calil: ["skipped", /no confirmed ISBN/],
@@ -180,7 +182,7 @@ const cases: Case[] = [
     query: "9784000000000",
     expected: {
       ndl: "not_found",
-      openlibrary: ["skipped", /Japanese ISBN.*NDL/],
+      openlibrary: ["n/a", /Japanese ISBN.*NDL/],
       aozora: NO_RECORD,
       gutenberg: NO_RECORD,
       ndl_digital: NO_RECORD,
@@ -194,7 +196,7 @@ const cases: Case[] = [
     cfg: configured,
     expected: {
       ndl: "not_found",
-      openlibrary: ["skipped", /Japanese ISBN/],
+      openlibrary: ["n/a", /Japanese ISBN/],
       aozora: NO_RECORD,
       gutenberg: NO_RECORD,
       ndl_digital: NO_RECORD,
@@ -223,9 +225,9 @@ const cases: Case[] = [
       url.includes("/api/opensearch") ? opensearch(item("蘭学事始", { author: "杉田, 玄白", isbn: "9784414304220" })) : undefined,
     expected: {
       ndl: "found",
-      openlibrary: ["skipped", /no original title/],
+      openlibrary: ["n/a", /no original title/],
       aozora: "not_found",
-      gutenberg: ["skipped", /Japanese-language work/],
+      gutenberg: ["n/a", /Japanese-language work/],
       ndl_digital: "not_found",
       owned: "not_found",
       calil: "error",
@@ -256,9 +258,9 @@ const cases: Case[] = [
     route: (url) => (url.includes("/api/opensearch") ? opensearch(item("蘭学事始", { isbn: "9784414304220" })) : undefined),
     expected: {
       ndl: "found",
-      openlibrary: ["skipped", /no original title/],
+      openlibrary: ["n/a", /no original title/],
       aozora: "not_found",
-      gutenberg: ["skipped", /Japanese-language work/],
+      gutenberg: ["n/a", /Japanese-language work/],
       ndl_digital: "not_found",
       owned: NO_OWNED,
       calil: NO_CALIL,
@@ -313,30 +315,105 @@ const cases: Case[] = [
   },
 ];
 
+const heldNowhere: Route = (url) =>
+  url.includes("api.calil.jp")
+    ? Response.json({ session: "s", continue: 0, books: { "9784414304220": { Tokyo_Setagaya: { status: "OK", reserveurl: "", libkey: {} } } } })
+    : url.includes("/api/opensearch")
+      ? opensearch(item("存在する本", { author: "山田, 太郎", isbn: "9784414304220" }))
+      : undefined;
+
+cases.push(
+  {
+    name: "non-Japanese ISBN of a Japanese edition",
+    query: "9780141439518",
+    route: (url) => {
+      if (url.includes("/isbn/9780141439518.json")) return Response.json({ key: "/books/x", title: "高慢と偏見", languages: [{ key: "/languages/jpn" }], authors: [{ key: "/authors/a" }] });
+      if (url.includes("/authors/a.json")) return Response.json({ name: "Jane Austen" });
+      return undefined;
+    },
+    expected: {
+      ndl: ["n/a", /non-Japanese ISBN/],
+      openlibrary: "found",
+      aozora: "not_found",
+      gutenberg: ["n/a", /Japanese-language work/],
+      ndl_digital: "not_found",
+      owned: NO_OWNED,
+      calil: NO_CALIL,
+    },
+  },
+  {
+    name: "Japanese title whose NDL search was cut short, so nothing rules the other sources out",
+    query: "存在しない本",
+    author: "山田太郎",
+    route: (url) => (url.includes("/api/opensearch") ? new Response("<rss><channel><openSearch:totalResults>900</openSearch:totalResults></channel></rss>") : undefined),
+    expected: {
+      ndl: "partial",
+      openlibrary: ["skipped", /no original title/],
+      aozora: "not_found",
+      gutenberg: ["skipped", /Japanese-language work/],
+      ndl_digital: "not_found",
+      owned: NO_OWNED,
+      calil: NO_CALIL,
+    },
+  },
+);
+
 function checkLedger(plan: ReadPlan, expected: Expected) {
   expect(plan.sources.map((s) => s.source).sort()).toEqual([...SOURCES].sort());
+  const unchecked: string[] = [];
   for (const s of plan.sources) {
     const want = expected[s.source];
-    const [status, detail] = typeof want === "string" ? [want, undefined] : want;
+    const [kind, detail] = typeof want === "string" ? [want, undefined] : want;
+    const status = kind === "n/a" ? "skipped" : kind;
     expect(s.status, `${s.source}: ${s.detail ?? ""}`).toBe(status);
+    expect(s.applicable, `${s.source}: ${s.detail ?? ""}`).toBe(kind === "n/a" ? false : undefined);
     if (detail) expect(s.detail, s.source).toMatch(detail);
     if (s.status === "skipped") expect(s.detail, s.source).not.toMatch(/no reason was recorded/);
+    if (kind !== "n/a" && status !== "found" && status !== "not_found") unchecked.push(`${s.source} (${status})`);
   }
-  const unchecked = plan.sources.filter((s) => s.status !== "found" && s.status !== "not_found").map((s) => `${s.source} (${s.status})`);
-  const named = plan.recommendation.reason.match(/Not checked or unanswered: (.*?\))\./)?.[1]?.split(", ") ?? [];
-  expect(named).toEqual(unchecked);
+  expect(named(plan)).toEqual(unchecked);
+}
+
+const named = (plan: ReadPlan) => plan.recommendation.reason.match(/Not checked or unanswered: (.*?\))\./)?.[1]?.split(", ") ?? [];
+
+async function lookup(query: string, author: string | undefined, cfg: Config, route?: Route) {
+  stubNetwork(route);
+  const { findReadingOptions } = await import("../src/resolve.js");
+  return findReadingOptions({ query, author }, cfg);
 }
 
 describe("source ledger", () => {
   it.each(cases)(
     "lists every source exactly once: $name",
     async (c) => {
-      writeFileSync(join(dir, "notes.txt"), "");
-      stubNetwork(c.route);
-      const { findReadingOptions } = await import("../src/resolve.js");
-      const plan = await findReadingOptions({ query: c.query, author: c.author }, c.cfg?.() ?? bare);
+      const plan = await lookup(c.query, c.author, c.cfg?.() ?? bare, c.route);
       checkLedger(plan, c.expected);
     },
     60000,
   );
+});
+
+describe("recommendation for a Japanese title with no free or library copy", () => {
+  const buying = "No owned, free or library copy found. Buying is the remaining route.";
+  const ask = (cfg: Config) => lookup("存在する本", "山田太郎", cfg, heldNowhere);
+
+  it("names calil as unchecked when there is no key, and holds back the buying sentence", async () => {
+    const plan = await ask({ ...bare, ownedDir: dir });
+    expect(named(plan)).toEqual(["calil (skipped)"]);
+    expect(plan.recommendation.reason).toMatch(/CALIL_APPKEY and YOMERU_LIBRARIES are unset/);
+    expect(plan.recommendation.reason).not.toContain("Buying is the remaining route");
+  }, 60000);
+
+  it("reaches the buying sentence once the libraries answer that they do not hold it", async () => {
+    const plan = await ask(configured());
+    expect(plan.sources.find((s) => s.source === "calil")?.status).toBe("not_found");
+    expect(plan.sources.filter((s) => s.applicable === false).map((s) => s.source)).toEqual(["openlibrary", "gutenberg"]);
+    expect(plan.recommendation.reason).toBe(buying);
+  }, 60000);
+
+  it("still counts an unset owned folder as unchecked", async () => {
+    const plan = await ask({ ...configured(), ownedDir: undefined });
+    expect(named(plan)).toEqual(["owned (skipped)"]);
+    expect(plan.recommendation.reason).not.toContain("Buying is the remaining route");
+  }, 60000);
 });
