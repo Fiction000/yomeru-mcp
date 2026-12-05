@@ -1,0 +1,56 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Fiction000/yomeru-mcp",
+  "title": "yomeru",
+  "description": "Find every legal way to read a book: owned copies, free editions and library loans. Japan first.",
+  "repository": {
+    "url": "https://github.com/Fiction000/yomeru-mcp",
+    "source": "github"
+  },
+  "version": "0.1.3",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "yomeru-mcp",
+      "version": "0.1.3",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CALIL_APPKEY",
+          "description": "Calil API key. Enables library holdings and live loan status.",
+          "isSecret": true
+        },
+        {
+          "name": "YOMERU_LIBRARIES",
+          "description": "Comma-separated Calil library system IDs to check.",
+          "placeholder": "Tokyo_Setagaya,Tokyo_Meguro"
+        },
+        {
+          "name": "YOMERU_KINDLE_DIR",
+          "description": "Folder of Markdown notes with kindle-sync front matter, used to find books you already own. Read only.",
+          "format": "filepath"
+        },
+        {
+          "name": "YOMERU_JURISDICTION",
+          "description": "Copyright jurisdiction that decides when a Project Gutenberg book counts as free.",
+          "default": "JP",
+          "choices": ["JP", "US"]
+        },
+        {
+          "name": "YOMERU_CACHE_DIR",
+          "description": "Cache location. Defaults to ~/.cache/yomeru-mcp.",
+          "format": "filepath"
+        },
+        {
+          "name": "YOMERU_DEADLINE_MS",
+          "description": "Time budget for one lookup, in milliseconds.",
+          "format": "number",
+          "default": "45000"
+        }
+      ]
+    }
+  ]
+}
