@@ -7,9 +7,9 @@ Give `find_reading_options` a title in any language, or an ISBN. It checks your 
 ## What one call checks
 
 - **Books you already own**, from a folder of Kindle highlight notes (optional).
-- **Free editions under Japanese law**: Aozora Bunko (青空文庫) and Project Gutenberg, each with the copyright basis.
+- **Free editions, judged under Japanese law by default**: Aozora Bunko (青空文庫) and Project Gutenberg, each with the copyright basis.
 - **National Diet Library digitized books** (国立国会図書館デジタルコレクション), including the out-of-print ones you can read at home through personal transmission (個人送信).
-- **Library holdings and loan status** at the libraries you choose, with each library's reservation page. This uses Calil (カーリル) and needs a free key.
+- **Library holdings and loan status** at the libraries you choose, with a link to each library's reservation page when it has one. This uses Calil (カーリル) and needs a free key.
 - **Translations and originals**: the Japanese translations of a foreign book, and the original of a translated one, each with an ISBN where the catalogue has one and a confidence level.
 
 The answer includes a recommendation (`today` and `wait`), every option it found, and a status for each source.
@@ -67,7 +67,7 @@ npx -y yomeru-mcp find "Influence" Cialdini
 npx -y yomeru-mcp find 9784414304220
 ```
 
-The first run downloads the Aozora Bunko list (about 2 MB) and, for non-Japanese titles, the Project Gutenberg catalogue (about 6 MB). Both are cached for a week.
+The first run downloads the Aozora Bunko list (about 2 MB) and the Project Gutenberg catalogue (about 6 MB). Both are cached for a week.
 
 ## Tools
 
@@ -142,13 +142,13 @@ NDL Search states an access level for each scan. Every `ndl_digital` option carr
 
 NDL marks one set of scans for both personal and library transmission, so those scans appear under both. Access levels can change. `fetchedAt` records the lookup, and NDL answers are cached for up to a day.
 
-The server lists the newest 3 scans per access level and says how many more matched.
+The server lists the newest 3 scans per access level and says in the `ndl_digital` source detail how many more it left out.
 
 ## How "free" is decided
 
 - **Aozora Bunko**: the library itself confirms each work is out of copyright, or that the rights holder allows free publication. Those works are offered as free.
 - **National Diet Library**: a scan counts as free when NDL marks it open on the internet (インターネット公開).
-- **Project Gutenberg**: Gutenberg clears works under US law, which is not the same as Japanese law. Under `JP`, a Gutenberg book counts as free only when every author and translator died in 1957 or earlier. That covers Japan's 70-year term plus the wartime extension for some Allied-country authors. Anything else is listed in `notes` as "free in the US, not confirmed in Japan".
+- **Project Gutenberg**: Gutenberg clears works under US law, which is not the same as Japanese law. Under `JP`, a Gutenberg book counts as free only when every author and translator died in 1957 or earlier. That covers Japan's old 50-year term plus the longest wartime extension for Allied-country authors, both of which ran out before Japan moved to 70 years at the end of 2018. Anything else is listed in `notes` as "free in the US, not confirmed in Japan".
 
 If the Gutenberg catalogue can't be downloaded, the server answers from its older copy and says when that copy was fetched. A book missing from the older copy is reported as `partial`. With no copy at all, the source is `error`.
 
@@ -164,7 +164,7 @@ This tool isn't legal advice. It doesn't search or link to shadow libraries.
 
 ## Being a good API citizen
 
-Requests to each service are serialized, spaced out (NDL 2s, Calil 2s, Open Library 1s), cached for a day, and identify this project in the User-Agent. NDL's rate limit is answered with a backoff and then reported as `rate_limited`, never as an empty result. If you run this at volume, register your use with the National Diet Library first.
+Requests to each service are serialized, spaced out (NDL 2s, Calil 2s, Open Library 1s), and identify this project in the User-Agent. NDL and Open Library answers are cached for a day. NDL's rate limit is answered with a backoff and then reported as `rate_limited`, never as an empty result. If you run this at volume, register your use with the National Diet Library first.
 
 ## Data sources and attribution
 
@@ -184,7 +184,7 @@ npm run build
 npm test
 ```
 
-The `eval/` folder holds the golden-set harness used to measure matching accuracy against real catalogue records.
+The `eval/` folder holds the golden-set scripts that measure matching accuracy against real catalogue records.
 
 ## License
 
