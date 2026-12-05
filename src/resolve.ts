@@ -93,8 +93,10 @@ class Ledger {
     if (!rs?.length) return undefined;
     const failed = rs.find((r) => r.status === "error" || r.status === "rate_limited");
     const found = rs.some((r) => r.status === "found");
+    const partial = rs.find((r) => r.status === "partial");
     if (failed) return { ...failed, detail: found ? `partial; ${failed.detail ?? failed.status}` : failed.detail };
     if (found) return rs.find((r) => r.status === "found")!;
+    if (partial) return partial;
     return rs.find((r) => r.status === "not_found") ?? rs[0]!;
   }
   all() {
@@ -132,8 +134,8 @@ export function recommend(options: ReadOption[], sources: SourceReport[]): Recom
   const libToday = bestLib(["available", "in_library_only"]);
   const libWait = bestLib(["held_unknown_state", "reserved", "on_loan"]);
 
-  const unknown = sources.filter((s) => s.status === "error" || s.status === "rate_limited" || s.status === "skipped").map((s) => `${s.source} (${s.status})`);
-  const failed = unknown.filter((u) => !u.endsWith("(skipped)"));
+  const unknown = sources.filter((s) => s.status !== "found" && s.status !== "not_found").map((s) => `${s.source} (${s.status})`);
+  const failed = sources.filter((s) => s.status === "error" || s.status === "rate_limited");
 
   const today = owned ?? free ?? libToday;
   const wait = today?.kind === "library" ? undefined : libWait;
@@ -200,7 +202,18 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
     ]);
     if (ndl.ok) {
       const seeds = ndl.value.editions.map((e) => matchSeed(e, workTitle, q.author)).filter((e): e is MatchedEdition => !!e);
-      ledger.hit("ndl", seeds.length > 0);
+      if (seeds.length > 0) {
+        ledger.hit("ndl", true);
+      } else if (ndl.value.total > ndl.value.returned) {
+        ledger.record({
+          source: "ndl",
+          status: "partial",
+          fetchedAt: now(),
+          detail: `inspected ${ndl.value.returned} of ${ndl.value.total} hits without a match`,
+        });
+      } else {
+        ledger.hit("ndl", false);
+      }
       editions.push(...seeds);
     } else ledger.record(ndl.report);
     if (ol) {
@@ -229,7 +242,18 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
       const tr = r.value.editions.filter(
         (e) => e.lang === "ja" && e.originalTitle && sameTitle(e.originalTitle, enTitle) && authorsOverlap(workAuthors, e.authors),
       );
-      ledger.hit("ndl", tr.length > 0, tr.length ? "translations" : "no translation found");
+      if (tr.length > 0) {
+        ledger.hit("ndl", true, "translations");
+      } else if (r.value.total > r.value.returned) {
+        ledger.record({
+          source: "ndl",
+          status: "partial",
+          fetchedAt: now(),
+          detail: `inspected ${r.value.returned} of ${r.value.total} translation hits without a match`,
+        });
+      } else {
+        ledger.hit("ndl", false, "no translation found");
+      }
       editions.push(...tr.map((e) => ({ ...e, confidence: "title_author" as const })));
     } else ledger.record(r.report);
   }

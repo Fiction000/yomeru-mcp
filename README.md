@@ -10,7 +10,7 @@ Give it a title (in any language) or an ISBN. It returns:
 - **Every edition it matched**, including Japanese translations of foreign books and the original of a translated one, each with an ISBN and a confidence level
 - **A recommendation**: what to read today, and what to wait for
 
-It never turns "the source did not answer" into "not available". Every source reports `found`, `not_found`, `error`, `rate_limited` or `skipped`, and the recommendation names anything that was not checked.
+It never turns "the source did not answer" into "not available". Every source reports `found`, `not_found`, `partial`, `error`, `rate_limited` or `skipped`, and the recommendation names anything that was not checked.
 
 It works with **no API keys**. A Calil key adds library loan status.
 

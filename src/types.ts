@@ -5,7 +5,7 @@ export type SourceId = "ndl" | "openlibrary" | "gutenberg" | "aozora" | "calil" 
  * "the source answered and has nothing". Every other non-found status means
  * the answer is unknown and must never be reported as an absence.
  */
-export type SourceStatus = "found" | "not_found" | "error" | "rate_limited" | "skipped";
+export type SourceStatus = "found" | "not_found" | "partial" | "error" | "rate_limited" | "skipped";
 
 export interface SourceReport {
   source: SourceId;
