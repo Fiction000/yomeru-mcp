@@ -8,7 +8,7 @@ import { NDL_ATTRIBUTION, ndlByIsbn, ndlByTitle, ndlTranslations } from "./sourc
 import { matchNdlDigital, ndlDigitalSearch } from "./sources/ndlDigital.js";
 import { OPENLIBRARY_ATTRIBUTION, olByIsbn, olSearch } from "./sources/openlibrary.js";
 import { loadOwned, matchOwned } from "./sources/owned.js";
-import type { Edition, MatchedEdition, NdlAccess, ReadOption, ReadPlan, Recommendation, SourceId, SourceReport } from "./types.js";
+import { SOURCE_IDS, type Edition, type MatchedEdition, type NdlAccess, type ReadOption, type ReadPlan, type Recommendation, type SourceId, type SourceReport } from "./types.js";
 
 export interface Config {
   calilAppkey?: string;
@@ -74,14 +74,23 @@ async function attemptRaw<T>(source: SourceId, fn: () => Promise<T>, deadline = 
   }
 }
 
+const UNEXPLAINED_SKIP = "not checked, and no reason was recorded; this is a bug in yomeru-mcp";
+const NO_AUTHOR = "no author to confirm a match; pass `author`";
+
 /**
  * Collapses several lookups per source into one report. Any failed lookup wins,
- * because a partial answer must not read as a complete "not found".
+ * because a partial answer must not read as a complete "not found". A source
+ * with no lookup is reported as skipped, so none can drop out of the answer.
  */
 class Ledger {
   private bySource = new Map<SourceId, SourceReport[]>();
+  private skips = new Map<SourceId, string>();
   record(r: SourceReport) {
     this.bySource.set(r.source, [...(this.bySource.get(r.source) ?? []), r]);
+  }
+  /** Why a source was not asked. A lookup recorded for the same source takes precedence. */
+  skip(source: SourceId, reason: string) {
+    this.skips.set(source, reason);
   }
   hit(source: SourceId, found: boolean, detail?: string) {
     this.record({ source, status: found ? "found" : "not_found", fetchedAt: now(), detail });
@@ -97,8 +106,8 @@ class Ledger {
     if (partial) return partial;
     return rs.find((r) => r.status === "not_found") ?? rs[0]!;
   }
-  all() {
-    return [...this.bySource.keys()].map((s) => this.summary(s)!);
+  all(): SourceReport[] {
+    return SOURCE_IDS.map((source) => this.summary(source) ?? { source, status: "skipped", fetchedAt: now(), detail: this.skips.get(source) ?? UNEXPLAINED_SKIP });
   }
 }
 
@@ -108,6 +117,8 @@ function calilSkipReason(cfg: Config): string | undefined {
   if (!unset.length) return undefined;
   return `libraries skipped because ${unset.join(" and ")} ${unset.length > 1 ? "are" : "is"} unset`;
 }
+
+const ownedSkipReason = (cfg: Config) => (cfg.ownedDir ? undefined : "set YOMERU_KINDLE_DIR to check books you own");
 
 /**
  * The author to send to NDL's creator search. NDL files names as "夏目, 漱石", so a
@@ -152,7 +163,7 @@ export function recommend(options: ReadOption[], sources: SourceReport[]): Recom
   const libToday = bestLib(["available", "in_library_only"]);
   const libWait = bestLib(["held_unknown_state", "reserved", "on_loan"]);
 
-  const unknown = sources.filter((s) => s.status !== "found" && s.status !== "not_found").map((s) => `${s.source} (${s.status})`);
+  const unknown = sources.filter((s) => s.status !== "found" && s.status !== "not_found");
   const failed = sources.filter((s) => s.status === "error" || s.status === "rate_limited");
 
   // Personal transmission ranks last for today: only registered residents of Japan can use it.
@@ -178,11 +189,17 @@ export function recommend(options: ReadOption[], sources: SourceReport[]): Recom
   else if (failed.length) reason = "Nothing found yet, but some sources did not answer, so this is not a definite no.";
   else if (unknown.length) reason = "Nothing found among the sources checked. Buying is not the only route until the unchecked ones are covered.";
   else reason = "No owned, free or library copy found. Buying is the remaining route.";
-  if (unknown.length) reason += ` Not checked or unanswered: ${unknown.join(", ")}.`;
+  return { today, wait, reason: reason + unchecked(sources) };
+}
+
+/** The closing sentences that name every source without a complete answer. */
+function unchecked(sources: SourceReport[]): string {
+  const unknown = sources.filter((s) => s.status !== "found" && s.status !== "not_found").map((s) => `${s.source} (${s.status})`);
+  let out = unknown.length ? ` Not checked or unanswered: ${unknown.join(", ")}.` : "";
   // Skip details are this program's own wording, never catalogue text.
   const noLibraries = sources.find((s) => s.source === "calil" && s.status === "skipped")?.detail;
-  if (noLibraries) reason += ` Note: ${noLibraries}.`;
-  return { today, wait, reason };
+  if (noLibraries) out += ` Note: ${noLibraries}.`;
+  return out;
 }
 
 /** Starts both catalogue downloads; they are cached for a week. Errors surface at lookup time. */
@@ -214,23 +231,26 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
       for (const e of r.value) editions.push({ ...e, confidence: "isbn" });
       if (r.value[0]) {
         workTitle = r.value[0].title;
-        workAuthors = r.value[0].authors;
+        if (r.value[0].authors.length) workAuthors = r.value[0].authors;
       }
     }
     if (editions.length === 0) {
-      let reason = ledger.all().some((s) => s.status !== "not_found") ? "The catalogue could not be reached, so nothing is known about this ISBN yet." : "No catalogue record for this ISBN.";
-      ledger.record({ source: "ndl_digital", status: "skipped", fetchedAt: now(), detail: "no title to search, because the ISBN lookup gave no record" });
-      const noLibraries = calilSkipReason(cfg);
-      if (noLibraries) {
-        ledger.record({ source: "calil", status: "skipped", fetchedAt: now(), detail: noLibraries });
-        reason += ` Note: ${noLibraries}.`;
-      }
+      const noRecord = "because the ISBN lookup gave no record";
+      ledger.skip(
+        jp ? "openlibrary" : "ndl",
+        `${jp ? "Japanese" : "non-Japanese"} ISBN: it is looked up in ${jp ? "NDL" : "Open Library"}, and without that record there is no title to search here`,
+      );
+      for (const source of ["aozora", "gutenberg", "ndl_digital"] as const) ledger.skip(source, `no title to search, ${noRecord}`);
+      ledger.skip("owned", ownedSkipReason(cfg) ?? `no title or author to match, ${noRecord}`);
+      ledger.skip("calil", calilSkipReason(cfg) ?? `libraries not asked, ${noRecord}`);
+      const sources = ledger.all();
+      const lead = r.ok ? "No catalogue record for this ISBN." : "The catalogue could not be reached, so nothing is known about this ISBN yet.";
       return {
         query: q.query,
         editions: [],
         options: [],
-        recommendation: { reason },
-        sources: ledger.all(),
+        recommendation: { reason: lead + unchecked(sources) },
+        sources,
         notes,
         attribution: [jp ? NDL_ATTRIBUTION : OPENLIBRARY_ATTRIBUTION],
       };
@@ -297,6 +317,8 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
       }
       editions.push(...tr.map((e) => ({ ...e, confidence: "title_author" as const })));
     } else ledger.record(r.report);
+  } else {
+    ledger.skip("ndl", "non-Japanese ISBN: NDL is searched only for translations of an English edition with a Latin-script author name, and none was identified");
   }
 
   const originals = [...new Set(seedsJa.map((e) => e.originalTitle).filter((t): t is string => !!t))];
@@ -307,6 +329,14 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
       ledger.hit("openlibrary", en.length > 0, "original-language edition");
       editions.push(...en.map((e) => ({ ...e, confidence: "title_author" as const })));
     } else ledger.record(r.report);
+  } else {
+    const route = isbn ? "Japanese ISBN: looked up in NDL" : "Japanese-language title: no Open Library title search";
+    const why = seedsEn.length
+      ? "an English edition is already among the NDL results"
+      : originals[0]
+        ? "there is no Latin-script author name to search the original title with"
+        : "no original title is known from the NDL results";
+    ledger.skip("openlibrary", `${route}; ${why}`);
   }
 
   const all = dedupe(editions);
@@ -331,11 +361,11 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
         result: attempt("ndl_digital", () => ndlDigitalSearch(title, q.author && creatorTerm(q.author, all))),
       }))
     : [];
-  if (!workAuthors.length) {
-    ledger.record({ source: "ndl_digital", status: "skipped", fetchedAt: now(), detail: "no author to confirm a match; pass `author`" });
-  }
+  if (!workAuthors.length) ledger.skip("ndl_digital", NO_AUTHOR);
 
-  if (jaTitles.length && workAuthors.length) {
+  const aozoraSkip = !jaTitles.length ? "no Japanese title confirmed for this work: Aozora Bunko not searched" : !workAuthors.length ? NO_AUTHOR : undefined;
+  if (aozoraSkip) ledger.skip("aozora", aozoraSkip);
+  else {
     const r = await attempt("aozora", async () => {
       const idx = await loadAozora();
       return jaTitles.flatMap((t) => matchAozora(idx, t, knownAuthors, now()));
@@ -347,7 +377,9 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
     } else ledger.record(r.report);
   }
 
-  if (enTitles.length && workAuthors.length) {
+  const gutenbergSkip = !enTitles.length ? "Japanese-language work with no confirmed English edition: Gutenberg not searched" : !workAuthors.length ? NO_AUTHOR : undefined;
+  if (gutenbergSkip) ledger.skip("gutenberg", gutenbergSkip);
+  else {
     const r = await attempt("gutenberg", async () => {
       const { index, fetchedAt, stale } = await loadGutenberg();
       const found = enTitles.map((t) => matchGutenberg(index, t, workAuthors, cfg.jurisdiction, stale ? fetchedAt : now()));
@@ -389,9 +421,10 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
     options.push(...m.options);
   }
 
-  if (!cfg.ownedDir) {
-    ledger.record({ source: "owned", status: "skipped", fetchedAt: now(), detail: "set YOMERU_KINDLE_DIR to check books you own" });
-  } else {
+  // An owned copy is only matched when an author confirms it, so without one a miss would mean nothing.
+  const ownedSkip = ownedSkipReason(cfg) ?? (workAuthors.length ? undefined : NO_AUTHOR);
+  if (ownedSkip) ledger.skip("owned", ownedSkip);
+  else {
     const r = await attempt("owned", async () => matchOwned(await loadOwned(cfg.ownedDir!), [...jaTitles, ...enTitles], workAuthors, now(), isbn ? (all[0]?.title ?? q.query) : q.query));
     if (r.ok) {
       ledger.hit("owned", r.value.length > 0);
@@ -402,7 +435,7 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
   const noLibraries = calilSkipReason(cfg);
   const withIsbn = all.filter((e): e is MatchedEdition & { isbn13: string } => !!e.isbn13 && e.confidence !== "candidate");
   if (noLibraries) {
-    ledger.record({ source: "calil", status: "skipped", fetchedAt: now(), detail: noLibraries });
+    ledger.skip("calil", noLibraries);
   } else if (withIsbn.length) {
     const r = await attempt("calil", () => calilCheck(cfg.calilAppkey!, cfg.librarySystemIds, withIsbn));
     if (r.ok) {
@@ -413,7 +446,7 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
       attribution.add(CALIL_ATTRIBUTION);
     } else ledger.record(r.report);
   } else {
-    ledger.record({ source: "calil", status: "skipped", fetchedAt: now(), detail: "no confirmed ISBN to look up" });
+    ledger.skip("calil", "no confirmed ISBN to look up");
   }
 
   const seen = new Set<string>();
@@ -423,13 +456,14 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
     return seen.has(k) ? false : (seen.add(k), true);
   });
 
+  const sources = ledger.all();
   return {
     query: q.query,
     work: all.length ? { title: workTitle, authors: workAuthors } : undefined,
     editions: all.slice(0, 15),
     options: unique,
-    recommendation: recommend(unique, ledger.all()),
-    sources: ledger.all(),
+    recommendation: recommend(unique, sources),
+    sources,
     notes,
     attribution: [...attribution],
   };

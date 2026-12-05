@@ -320,6 +320,7 @@ function checkLedger(plan: ReadPlan, expected: Expected) {
     const [status, detail] = typeof want === "string" ? [want, undefined] : want;
     expect(s.status, `${s.source}: ${s.detail ?? ""}`).toBe(status);
     if (detail) expect(s.detail, s.source).toMatch(detail);
+    if (s.status === "skipped") expect(s.detail, s.source).not.toMatch(/no reason was recorded/);
   }
   const unchecked = plan.sources.filter((s) => s.status !== "found" && s.status !== "not_found").map((s) => `${s.source} (${s.status})`);
   const named = plan.recommendation.reason.match(/Not checked or unanswered: (.*?\))\./)?.[1]?.split(", ") ?? [];

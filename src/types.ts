@@ -1,4 +1,7 @@
-export type SourceId = "ndl" | "ndl_digital" | "openlibrary" | "gutenberg" | "aozora" | "calil" | "owned";
+/** Every source. A lookup reports each one exactly once, in this order. */
+export const SOURCE_IDS = ["ndl", "openlibrary", "aozora", "gutenberg", "ndl_digital", "owned", "calil"] as const;
+
+export type SourceId = (typeof SOURCE_IDS)[number];
 
 /**
  * Outcome of asking one source. `not_found` is the only status that means
