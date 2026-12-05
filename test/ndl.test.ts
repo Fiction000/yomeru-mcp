@@ -20,7 +20,7 @@ describe("ndl pagination and truncation", () => {
   it("counts raw returned items alongside totalResults", () => {
     const parsed = parseNdlOpenSearch(fx("ndl_opensearch_title_wagahai.xml"));
     expect(parsed.total).toBe(211);
-    expect((parsed as { returned?: number }).returned).toBe(10);
+    expect(parsed.returned).toBe(10);
   });
 
   it("queries NDL title and translation searches for books with cnt=200", async () => {
@@ -99,7 +99,7 @@ describe("ndl pagination and truncation", () => {
   });
 
   it("never treats partial status as a definite absence in recommendation", () => {
-    const partial: SourceReport[] = [{ source: "ndl", status: "partial" as SourceReport["status"], fetchedAt: "2026-12-05T00:00:00.000Z" }];
+    const partial: SourceReport[] = [{ source: "ndl", status: "partial", fetchedAt: "2026-12-05T00:00:00.000Z" }];
     const r = recommend([], partial);
     expect(r.reason).toMatch(/ndl \(partial\)/);
     expect(r.reason).not.toMatch(/Buying is the remaining route/);

@@ -41,10 +41,11 @@ function langOf(title: string, place?: string): Lang {
   return /^[\p{Script=Latin}\d\s\p{P}\p{S}]+$/u.test(title) ? "en" : "other";
 }
 
-export function parseNdlOpenSearch(xml: string): { total: number; editions: Edition[] } {
+export function parseNdlOpenSearch(xml: string): { total: number; returned: number; editions: Edition[] } {
   const total = Number(xml.match(/<openSearch:totalResults>(\d+)</)?.[1] ?? 0);
+  const rawItems = xml.split("<item>").slice(1);
   const editions: Edition[] = [];
-  for (const raw of xml.split("<item>").slice(1)) {
+  for (const raw of rawItems) {
     const item = raw.split("</item>")[0]!;
     if (!/<category>図書<\/category>/.test(item)) continue;
     const title = all(item, /<dc:title>([^<]+)<\/dc:title>/g)[0];
@@ -67,7 +68,7 @@ export function parseNdlOpenSearch(xml: string): { total: number; editions: Edit
     if (isbns.length === 0) editions.push(base);
     for (const isbn13 of new Set(isbns)) editions.push({ ...base, isbn13 });
   }
-  return { total, editions };
+  return { total, returned: rawItems.length, editions };
 }
 
 async function search(params: Record<string, string>, f: Fetcher) {
@@ -78,10 +79,10 @@ async function search(params: Record<string, string>, f: Fetcher) {
 
 export const ndlByIsbn = (isbn13: string, f: Fetcher = politeFetch) => search({ isbn: isbn13, cnt: "5" }, f);
 
-/** Title search is a substring match with weak ranking, so fetch wide and filter locally. */
+/** Title search is a substring match with weak ranking, so fetch books wide and filter locally. */
 export const ndlByTitle = (title: string, author: string | undefined, f: Fetcher = politeFetch) =>
-  search({ title, ...(author ? { creator: author } : {}), cnt: author ? "50" : "100" }, f);
+  search({ mediatype: "books", title, ...(author ? { creator: author } : {}), cnt: "200" }, f);
 
 /** Japanese translations of a foreign work: same author, any field mentioning the original title. */
 export const ndlTranslations = (originalTitle: string, authorKey: string, f: Fetcher = politeFetch) =>
-  search({ any: originalTitle, creator: authorKey, cnt: "50" }, f);
+  search({ mediatype: "books", any: originalTitle, creator: authorKey, cnt: "50" }, f);
