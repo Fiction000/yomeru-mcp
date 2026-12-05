@@ -1,4 +1,4 @@
-export type SourceId = "ndl" | "openlibrary" | "gutenberg" | "aozora" | "calil" | "owned";
+export type SourceId = "ndl" | "ndl_digital" | "openlibrary" | "gutenberg" | "aozora" | "calil" | "owned";
 
 /**
  * Outcome of asking one source. `not_found` is the only status that means
@@ -46,6 +46,12 @@ export type LibraryState =
   | "closed"
   | "other";
 
+/**
+ * How a National Diet Library digitized copy can be read. `unknown` means NDL
+ * stated no access level we recognise; it never means the copy is unavailable.
+ */
+export type NdlAccess = "internet" | "personal_transmission" | "library_transmission" | "ndl_onsite" | "unknown";
+
 export type ReadOption =
   | {
       kind: "owned";
@@ -64,6 +70,23 @@ export type ReadOption =
       formats: string[];
       source: "aozora" | "gutenberg";
       basis: string;
+      fetchedAt: string;
+    }
+  | {
+      kind: "ndl_digital";
+      title: string;
+      volume?: string;
+      publisher?: string;
+      year?: number;
+      lang: Lang;
+      pid: string;
+      url: string;
+      access: NdlAccess;
+      /** Who can read it this way, and where. */
+      note: string;
+      /** NDL's own `dcterms:accessRights` values for this copy. */
+      rawAccess: string[];
+      source: "ndl_digital";
       fetchedAt: string;
     }
   | {

@@ -1,0 +1,138 @@
+<searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/">
+  <version>1.2</version>
+  <numberOfRecords>1</numberOfRecords>
+  <records>
+    <record>
+      <recordSchema>info:srw/schema/1/dc-v1.1</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcndl="http://ndl.go.jp/dcndl/terms/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:owl="http://www.w3.org/2002/07/owl#">
+          <dcndl:BibAdminResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000002133645">
+            <dcndl:catalogingStatus>C7</dcndl:catalogingStatus>
+            <dcndl:catalogingRule>ncr/1977</dcndl:catalogingRule>
+            <dcterms:description>type : book</dcterms:description>
+            <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+            <dcndl:bibRecordSubCategory>111</dcndl:bibRecordSubCategory>
+            <dcndl:rights rdf:resource="https://creativecommons.org/licenses/by/4.0/" rdfs:label="CC BY（表示）"/>
+            <dcterms:provenance>
+              <rdf:Description rdf:about="https://ndlsearch.ndl.go.jp">
+                <foaf:name xml:lang="ja">国立国会図書館蔵書</foaf:name>
+                <foaf:name xml:lang="en">National Diet Library Catalog</foaf:name>
+                <dcndl:transcription>コクリツコッカイトショカンゾウショ</dcndl:transcription>
+                <dcterms:contributor>国立国会図書館</dcterms:contributor>
+                <dcndl:bibRecordCategory>R100000002</dcndl:bibRecordCategory>
+              </rdf:Description>
+            </dcterms:provenance>
+          </dcndl:BibAdminResource>
+          <dcndl:BibResource rdf:about="https://ndlsearch.ndl.go.jp/books/R100000002-I000002133645#material">
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/jpno/91068280"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/bib/000002133645"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/JPNO">91068280</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLBibID">000002133645</dcterms:identifier>
+            <rdfs:seeAlso rdf:resource="http://iss.ndl.go.jp/isbn/4414302692"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/ISBN">4-414-30269-2</dcterms:identifier>
+            <dcterms:title>影響力の武器 : なぜ、人は動かされるのか</dcterms:title>
+            <dc:title>
+              <rdf:Description>
+                <rdf:value>影響力の武器 : なぜ、人は動かされるのか</rdf:value>
+                <dcndl:transcription>エイキョウリョク ノ ブキ</dcndl:transcription>
+              </rdf:Description>
+            </dc:title>
+            <dcndl:alternative>
+              <rdf:Description>
+                <rdf:value>Influence. 2nd ed</rdf:value>
+              </rdf:Description>
+            </dcndl:alternative>
+            <dcterms:creator>
+              <foaf:Agent>
+                <foaf:name>Cialdini, Robert B</foaf:name>
+                <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/auth/entity/00464584"/>
+              </foaf:Agent>
+            </dcterms:creator>
+            <dcterms:creator>
+              <foaf:Agent>
+                <foaf:name>社会行動研究会</foaf:name>
+                <dcndl:transcription>シャカイ コウドウ ケンキュウカイ</dcndl:transcription>
+                <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/auth/entity/00303408"/>
+              </foaf:Agent>
+            </dcterms:creator>
+            <dc:creator>ロバート・B.チャルディーニ 著</dc:creator>
+            <dc:creator>社会行動研究会 訳</dc:creator>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>誠信書房</foaf:name>
+                <dcndl:location>東京</dcndl:location>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcndl:publicationPlace rdf:datatype="http://purl.org/dc/terms/ISO3166">JP</dcndl:publicationPlace>
+            <dcterms:date>1991.9</dcterms:date>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">1991</dcterms:issued>
+            <dcterms:description>原タイトル: Influence. 2nd ed</dcterms:description>
+            <dcterms:description>文献: p337～356</dcterms:description>
+            <dcterms:subject>
+              <rdf:Description rdf:about="http://id.ndl.go.jp/auth/ndlsh/00570845">
+                <rdf:value>説得 (心理学)</rdf:value>
+                <dcndl:transcription>セットク (シンリガク)</dcndl:transcription>
+              </rdf:Description>
+            </dcterms:subject>
+            <dcterms:subject rdf:resource="http://id.ndl.go.jp/class/ndlc/EC71"/>
+            <dc:subject rdf:datatype="http://ndl.go.jp/dcndl/terms/NDC8">361.3</dc:subject>
+            <dcterms:language rdf:datatype="http://purl.org/dc/terms/ISO639-2">jpn</dcterms:language>
+            <dcndl:originalLanguage rdf:datatype="http://purl.org/dc/terms/ISO639-2">eng</dcndl:originalLanguage>
+            <dcndl:price>3400円 (税込)</dcndl:price>
+            <dcterms:extent>356p ; 22cm</dcterms:extent>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:audience>一般</dcterms:audience>
+          </dcndl:BibResource>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000001-I01111009610062444#item">
+            <dcndl:holdingAgent>
+              <foaf:Agent>
+                <foaf:name xml:lang="ja">北海道立図書館</foaf:name>
+                <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/NDLLibCode">0111</dcterms:identifier>
+              </foaf:Agent>
+            </dcndl:holdingAgent>
+            <rdfs:seeAlso rdf:resource="https://www.library.pref.hokkaido.jp/wo/opc_srh/"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/jpno/91068280"/>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuBibID">1009610062444</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/somokuSubID">1103869390</dcterms:identifier>
+            <dcterms:identifier rdf:datatype="http://ndl.go.jp/dcndl/terms/JPNO">91068280</dcterms:identifier>
+            <dcndl:callNumber>３６１．４／Ｅ</dcndl:callNumber>
+            <dcndl:availability>貸出可</dcndl:availability>
+            <dcterms:description>配置場所 : １書庫３層</dcterms:description>
+            <dcndl:price>¥３４００</dcndl:price>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+          </dcndl:Item>
+          <dcndl:Item rdf:about="https://ndlsearch.ndl.go.jp/books/R100000039-I13078070#item">
+            <rdfs:seeAlso rdf:resource="https://dl.ndl.go.jp/pid/13078070"/>
+            <rdfs:seeAlso rdf:resource="http://id.ndl.go.jp/digimeta/13078070"/>
+            <rdfs:seeAlso rdf:resource="https://doi.org/10.11501/13078070"/>
+            <dcndl:callNumber>EC71-E35</dcndl:callNumber>
+            <dcterms:description>資料形態 : テキストデータ</dcterms:description>
+            <dcterms:description>資料形態 : プレーンテキスト</dcterms:description>
+            <dcndl:collection>
+              <rdf:Description rdf:about="https://dl.ndl.go.jp/collections/A00001">
+                <rdf:value>国立国会図書館デジタルコレクション &gt; デジタル化資料 &gt; 図書</rdf:value>
+              </rdf:Description>
+            </dcndl:collection>
+            <dcterms:publisher>
+              <foaf:Agent>
+                <foaf:name>国立国会図書館</foaf:name>
+              </foaf:Agent>
+            </dcterms:publisher>
+            <dcterms:issued rdf:datatype="http://purl.org/dc/terms/W3CDTF">2023-07-21</dcterms:issued>
+            <dcterms:available rdf:datatype="http://purl.org/dc/terms/W3CDTF">2023-12-22</dcterms:available>
+            <dcndl:price>3400円 (税込)</dcndl:price>
+            <dcterms:format rdf:datatype="http://purl.org/dc/terms/IMT">image/jp2</dcterms:format>
+            <dcndl:materialType rdf:resource="http://ndl.go.jp/ndltype/Book" rdfs:label="図書"/>
+            <dcterms:accessRights>国立国会図書館内限定公開</dcterms:accessRights>
+            <dcterms:accessRights>図書館・個人送信対象外</dcterms:accessRights>
+            <foaf:thumbnail rdf:resource="https://dl.ndl.go.jp/titleThumb/info:ndljp/pid/13078070"/>
+            <dcterms:source rdf:resource="https://id.ndl.go.jp/bib/000002133645"/>
+            <dcterms:source rdf:resource="http://id.ndl.go.jp/jpno/91068280"/>
+          </dcndl:Item>
+        </rdf:RDF>
+      </recordData>
+      <recordPosition>1</recordPosition>
+    </record>
+  </records>
+</searchRetrieveResponse>

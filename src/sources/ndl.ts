@@ -6,7 +6,7 @@ import type { Edition, Lang } from "../types.js";
 const BASE = "https://ndlsearch.ndl.go.jp/api/opensearch";
 export const NDL_ATTRIBUTION = "書誌データ: 国立国会図書館サーチ（https://ndlsearch.ndl.go.jp/）";
 
-const decode = (s: string) =>
+export const decode = (s: string) =>
   s
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")

@@ -1,4 +1,4 @@
-import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { parse } from "csv-parse/sync";
@@ -120,15 +120,35 @@ export function matchGutenberg(
   return { options, usOnly };
 }
 
-let loaded: Promise<Map<string, PgBook[]>> | undefined;
+export interface Catalogue {
+  index: Map<string, PgBook[]>;
+  /** When this copy of the catalogue was downloaded. */
+  fetchedAt: string;
+  /** The copy is older than a week and a newer one could not be had. Its misses are unknowns. */
+  stale: boolean;
+}
 
-async function fetchCatalog(f: Fetcher): Promise<string> {
-  const file = join(cacheDir(), "pg_catalog.csv.gz");
+/** How long a lookup waits for a refresh before it settles for the older copy on disk. */
+export const STALE_GRACE_MS = 10_000;
+/** After a failed refresh, the older copy is served this long before the next attempt. */
+const RETRY_AFTER_MS = 10 * 60 * 1000;
+
+const catalogue = (csv: string, fetchedAt: Date, stale: boolean): Catalogue => ({
+  index: indexCatalog(parseCatalog(csv)),
+  fetchedAt: fetchedAt.toISOString(),
+  stale,
+});
+
+async function readCache(file: string): Promise<{ csv: string; savedAt: Date } | undefined> {
   try {
-    if (Date.now() - (await stat(file)).mtimeMs < MAX_AGE_MS) return gunzipCapped(await readFile(file));
+    const { mtime } = await stat(file);
+    return { csv: gunzipCapped(await readFile(file)), savedAt: mtime };
   } catch {
-    /* no cache yet */
+    return undefined;
   }
+}
+
+async function download(f: Fetcher, file: string): Promise<Catalogue> {
   let lastErr: unknown;
   for (const url of CATALOG_URLS) {
     try {
@@ -137,8 +157,11 @@ async function fetchCatalog(f: Fetcher): Promise<string> {
       const csv = gunzipCapped(gz);
       if (!csv.startsWith("Text#")) throw new Error(`unexpected catalog from ${new URL(url).host}`);
       await mkdir(cacheDir(), { recursive: true });
-      await writeFile(file, gz);
-      return csv;
+      // Replace the old copy in one step, so a crash cannot destroy the fallback.
+      const part = `${file}.${process.pid}.tmp`;
+      await writeFile(part, gz);
+      await rename(part, file);
+      return catalogue(csv, new Date(), false);
     } catch (e) {
       lastErr = e;
     }
@@ -146,8 +169,36 @@ async function fetchCatalog(f: Fetcher): Promise<string> {
   throw lastErr;
 }
 
-export function loadGutenberg(f: Fetcher = politeFetch): Promise<Map<string, PgBook[]>> {
-  loaded ??= fetchCatalog(f).then((csv) => indexCatalog(parseCatalog(csv)));
-  loaded.catch(() => (loaded = undefined));
+/** Resolves to the catalogue to use now and, when that is the old copy, the refresh behind it. */
+async function fetchCatalog(f: Fetcher, graceMs: number): Promise<{ now: Catalogue; refresh?: Promise<Catalogue> }> {
+  const file = join(cacheDir(), "pg_catalog.csv.gz");
+  const cached = await readCache(file);
+  if (cached && Date.now() - cached.savedAt.getTime() < MAX_AGE_MS) return { now: catalogue(cached.csv, cached.savedAt, false) };
+  const refresh = download(f, file);
+  if (!cached) return { now: await refresh };
+  let timer: NodeJS.Timeout | undefined;
+  const fresh = await Promise.race([
+    refresh.catch(() => undefined),
+    new Promise<undefined>((resolve) => (timer = setTimeout(() => resolve(undefined), graceMs))),
+  ]);
+  clearTimeout(timer);
+  return fresh ? { now: fresh } : { now: catalogue(cached.csv, cached.savedAt, true), refresh };
+}
+
+let loaded: Promise<Catalogue> | undefined;
+let retryAt = Infinity;
+
+export function loadGutenberg(f: Fetcher = politeFetch, graceMs = STALE_GRACE_MS): Promise<Catalogue> {
+  if (!loaded || Date.now() >= retryAt) {
+    retryAt = Infinity;
+    loaded = fetchCatalog(f, graceMs).then(({ now, refresh }) => {
+      refresh?.then(
+        (fresh) => (loaded = Promise.resolve(fresh)),
+        () => (retryAt = Date.now() + RETRY_AFTER_MS),
+      );
+      return now;
+    });
+    loaded.catch(() => (loaded = undefined));
+  }
   return loaded;
 }
