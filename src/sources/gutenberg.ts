@@ -33,9 +33,9 @@ export interface PgBook {
 }
 
 /**
- * Japan protects a work for 70 years after death, plus up to about 10.5 years
- * of wartime extension for some Allied-nation authors. Anyone who died by 1957
- * is clear under both rules.
+ * For anyone who died by 1957, Japan's old 50-year term and the longest wartime
+ * extension for some Allied-nation authors (about 10.5 years) both ran out before
+ * the move to 70 years at the end of 2018, which was not retroactive.
  */
 export const JP_SAFE_DEATH_YEAR = 1957;
 

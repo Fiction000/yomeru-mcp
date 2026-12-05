@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -130,11 +130,14 @@ describe("recommend with digitized copies", () => {
 
 describe("ndl_digital status in a lookup", () => {
   const savedCache = process.env.YOMERU_CACHE_DIR;
+  let dir: string;
   beforeEach(() => {
-    process.env.YOMERU_CACHE_DIR = mkdtempSync(join(tmpdir(), "yomeru-digital-"));
+    dir = mkdtempSync(join(tmpdir(), "yomeru-digital-"));
+    process.env.YOMERU_CACHE_DIR = dir;
   });
   afterEach(() => {
     vi.unstubAllGlobals();
+    rmSync(dir, { recursive: true, force: true });
     if (savedCache === undefined) delete process.env.YOMERU_CACHE_DIR;
     else process.env.YOMERU_CACHE_DIR = savedCache;
   });

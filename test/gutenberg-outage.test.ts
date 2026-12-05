@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -15,7 +15,9 @@ beforeEach(() => {
   vi.resetModules();
 });
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  rmSync(dir, { recursive: true, force: true });
   if (savedCache === undefined) delete process.env.YOMERU_CACHE_DIR;
   else process.env.YOMERU_CACHE_DIR = savedCache;
 });
@@ -98,6 +100,5 @@ describe("Gutenberg catalogue download failure", () => {
     clock.mockReturnValue(start + 11 * 60 * 1000);
     await loadGutenberg(down, 1000);
     expect(down).toHaveBeenCalledTimes(4);
-    clock.mockRestore();
   });
 });
