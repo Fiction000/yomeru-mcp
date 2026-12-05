@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -130,11 +130,14 @@ describe("recommend with digitized copies", () => {
 
 describe("ndl_digital status in a lookup", () => {
   const savedCache = process.env.YOMERU_CACHE_DIR;
+  let dir: string;
   beforeEach(() => {
-    process.env.YOMERU_CACHE_DIR = mkdtempSync(join(tmpdir(), "yomeru-digital-"));
+    dir = mkdtempSync(join(tmpdir(), "yomeru-digital-"));
+    process.env.YOMERU_CACHE_DIR = dir;
   });
   afterEach(() => {
     vi.unstubAllGlobals();
+    rmSync(dir, { recursive: true, force: true });
     if (savedCache === undefined) delete process.env.YOMERU_CACHE_DIR;
     else process.env.YOMERU_CACHE_DIR = savedCache;
   });
@@ -189,5 +192,31 @@ describe("ndl_digital status in a lookup", () => {
   it("rate_limited on NDL's 429", async () => {
     const plan = await lookup(() => new Response("", { status: 429, headers: { "retry-after": "0.01" } }));
     expect(status(plan)?.status).toBe("rate_limited");
+  }, 40000);
+
+  it.each([
+    ["without a record", () => new Response("<rss><channel><openSearch:totalResults>0</openSearch:totalResults></channel></rss>")],
+    ["unreachable", () => new Response("", { status: 503 })],
+  ])("is reported as skipped when the ISBN lookup is %s, never left out", async (_, ndl) => {
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async () => ndl()));
+    const plan = await findReadingOptions({ query: "9784000000000", author: "夏目漱石" }, { librarySystemIds: [], jurisdiction: "JP", deadlineMs: 30000 });
+    expect(plan.sources.find((s) => s.source === "ndl_digital")).toMatchObject({ status: "skipped", detail: expect.stringMatching(/ISBN/) });
+  }, 40000);
+
+  it("is searched when the only edition is neither Japanese nor English", async () => {
+    const queries: string[] = [];
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async (url: string) => {
+      if (url.includes("/api/sru")) {
+        queries.push(new URL(url).searchParams.get("query")!);
+        return new Response(fx("ndl_sru_digital_none.xml"));
+      }
+      if (url.includes("/isbn/9782070612758.json")) return Response.json({ key: "/books/x", title: "Le Petit Prince", languages: [{ key: "/languages/fre" }], authors: [{ key: "/authors/a" }] });
+      if (url.includes("/authors/a.json")) return Response.json({ name: "Antoine de Saint-Exupéry" });
+      return new Response("", { status: 404 });
+    }));
+    const plan = await findReadingOptions({ query: "9782070612758" }, { librarySystemIds: [], jurisdiction: "JP", deadlineMs: 30000 });
+    expect(plan.editions.map((e) => e.lang)).toEqual(["other"]);
+    expect(queries[0]).toContain('title = "Le Petit Prince"');
+    expect(status(plan)?.status).toBe("not_found");
   }, 40000);
 });

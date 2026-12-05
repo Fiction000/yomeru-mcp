@@ -219,6 +219,7 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
     }
     if (editions.length === 0) {
       let reason = ledger.all().some((s) => s.status !== "not_found") ? "The catalogue could not be reached, so nothing is known about this ISBN yet." : "No catalogue record for this ISBN.";
+      ledger.record({ source: "ndl_digital", status: "skipped", fetchedAt: now(), detail: "no title to search, because the ISBN lookup gave no record" });
       const noLibraries = calilSkipReason(cfg);
       if (noLibraries) {
         ledger.record({ source: "calil", status: "skipped", fetchedAt: now(), detail: noLibraries });
@@ -361,7 +362,7 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
           source: "gutenberg",
           status: r.value.options.length ? "found" : "partial",
           fetchedAt: stale,
-          detail: `catalogue download failed; answered from the copy fetched ${stale}${matched ? "" : ", where nothing matched"}`,
+          detail: `catalogue download failed or is still running; answered from the copy fetched ${stale}${matched ? "" : ", where nothing matched"}`,
         });
       }
       options.push(...r.value.options);

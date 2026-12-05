@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -15,7 +15,9 @@ beforeEach(() => {
   vi.resetModules();
 });
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  rmSync(dir, { recursive: true, force: true });
   if (savedCache === undefined) delete process.env.YOMERU_CACHE_DIR;
   else process.env.YOMERU_CACHE_DIR = savedCache;
 });
@@ -46,6 +48,15 @@ describe("Gutenberg catalogue download failure", () => {
       url: "https://www.gutenberg.org/ebooks/1342",
       fetchedAt: downloaded.toISOString(),
     });
+  }, 30000);
+
+  it("does not claim the download failed while it is still running", async () => {
+    oldCache();
+    const { loadGutenberg } = await import("../src/sources/gutenberg.js");
+    await loadGutenberg(() => new Promise<Response>(() => undefined), 20);
+    const { gutenberg } = await lookup("Pride and Prejudice", "Jane Austen");
+    expect(gutenberg.detail).toMatch(/failed or is still running/);
+    expect(gutenberg.detail).toContain(`fetched ${downloaded.toISOString()}`);
   }, 30000);
 
   it("does not call a miss in the old copy not_found", async () => {
@@ -89,6 +100,5 @@ describe("Gutenberg catalogue download failure", () => {
     clock.mockReturnValue(start + 11 * 60 * 1000);
     await loadGutenberg(down, 1000);
     expect(down).toHaveBeenCalledTimes(4);
-    clock.mockRestore();
   });
 });

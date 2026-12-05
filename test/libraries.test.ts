@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -7,11 +7,14 @@ import { readCheck } from "../src/sources/calil.js";
 
 const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8");
 const savedCache = process.env.YOMERU_CACHE_DIR;
+let dir: string;
 beforeEach(() => {
-  process.env.YOMERU_CACHE_DIR = mkdtempSync(join(tmpdir(), "yomeru-lib-"));
+  dir = mkdtempSync(join(tmpdir(), "yomeru-lib-"));
+  process.env.YOMERU_CACHE_DIR = dir;
 });
 afterEach(() => {
   vi.unstubAllGlobals();
+  rmSync(dir, { recursive: true, force: true });
   if (savedCache === undefined) delete process.env.YOMERU_CACHE_DIR;
   else process.env.YOMERU_CACHE_DIR = savedCache;
 });
