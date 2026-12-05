@@ -77,6 +77,9 @@ async function attemptRaw<T>(source: SourceId, fn: () => Promise<T>, deadline = 
 const UNEXPLAINED_SKIP = "not checked, and no reason was recorded; this is a bug in yomeru-mcp";
 const NO_AUTHOR = "no author to confirm a match; pass `author`";
 
+/** No complete answer from a source that bears on the work. */
+const isUnchecked = (r: SourceReport) => r.status !== "found" && r.status !== "not_found" && r.applicable !== false;
+
 /**
  * Collapses several lookups per source into one report. Any failed lookup wins,
  * because a partial answer must not read as a complete "not found". A source
@@ -84,13 +87,17 @@ const NO_AUTHOR = "no author to confirm a match; pass `author`";
  */
 class Ledger {
   private bySource = new Map<SourceId, SourceReport[]>();
-  private skips = new Map<SourceId, string>();
+  private skips = new Map<SourceId, Pick<SourceReport, "detail" | "applicable">>();
   record(r: SourceReport) {
     this.bySource.set(r.source, [...(this.bySource.get(r.source) ?? []), r]);
   }
   /** Why a source was not asked. A lookup recorded for the same source takes precedence. */
-  skip(source: SourceId, reason: string) {
-    this.skips.set(source, reason);
+  skip(source: SourceId, detail: string, { notApplicable = false } = {}) {
+    this.skips.set(source, { detail, applicable: notApplicable ? false : undefined });
+  }
+  /** True when none of these sources leaves a question open. */
+  settled(...sources: SourceId[]) {
+    return !this.all().some((r) => sources.includes(r.source) && isUnchecked(r));
   }
   hit(source: SourceId, found: boolean, detail?: string) {
     this.record({ source, status: found ? "found" : "not_found", fetchedAt: now(), detail });
@@ -107,7 +114,7 @@ class Ledger {
     return rs.find((r) => r.status === "not_found") ?? rs[0]!;
   }
   all(): SourceReport[] {
-    return SOURCE_IDS.map((source) => this.summary(source) ?? { source, status: "skipped", fetchedAt: now(), detail: this.skips.get(source) ?? UNEXPLAINED_SKIP });
+    return SOURCE_IDS.map((source) => this.summary(source) ?? { source, status: "skipped", fetchedAt: now(), ...(this.skips.get(source) ?? { detail: UNEXPLAINED_SKIP }) });
   }
 }
 
@@ -163,7 +170,6 @@ export function recommend(options: ReadOption[], sources: SourceReport[]): Recom
   const libToday = bestLib(["available", "in_library_only"]);
   const libWait = bestLib(["held_unknown_state", "reserved", "on_loan"]);
 
-  const unknown = sources.filter((s) => s.status !== "found" && s.status !== "not_found");
   const failed = sources.filter((s) => s.status === "error" || s.status === "rate_limited");
 
   // Personal transmission ranks last for today: only registered residents of Japan can use it.
@@ -187,14 +193,14 @@ export function recommend(options: ReadOption[], sources: SourceReport[]): Recom
   else if (digital("ndl_onsite")) reason = "A digitized copy exists, readable only inside the National Diet Library (see options).";
   else if (digital("unknown")) reason = "A digitized copy exists, but its access level is not confirmed (see options).";
   else if (failed.length) reason = "Nothing found yet, but some sources did not answer, so this is not a definite no.";
-  else if (unknown.length) reason = "Nothing found among the sources checked. Buying is not the only route until the unchecked ones are covered.";
+  else if (sources.some(isUnchecked)) reason = "Nothing found among the sources checked. Buying is not the only route until the unchecked ones are covered.";
   else reason = "No owned, free or library copy found. Buying is the remaining route.";
   return { today, wait, reason: reason + unchecked(sources) };
 }
 
 /** The closing sentences that name every source without a complete answer. */
 function unchecked(sources: SourceReport[]): string {
-  const unknown = sources.filter((s) => s.status !== "found" && s.status !== "not_found").map((s) => `${s.source} (${s.status})`);
+  const unknown = sources.filter(isUnchecked).map((s) => `${s.source} (${s.status})`);
   let out = unknown.length ? ` Not checked or unanswered: ${unknown.join(", ")}.` : "";
   // Skip details are this program's own wording, never catalogue text.
   const noLibraries = sources.find((s) => s.source === "calil" && s.status === "skipped")?.detail;
@@ -239,6 +245,8 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
       ledger.skip(
         jp ? "openlibrary" : "ndl",
         `${jp ? "Japanese" : "non-Japanese"} ISBN: it is looked up in ${jp ? "NDL" : "Open Library"}, and without that record there is no title to search here`,
+        // NDL is the authority for a Japanese ISBN once it has answered.
+        { notApplicable: jp && r.ok },
       );
       for (const source of ["aozora", "gutenberg", "ndl_digital"] as const) ledger.skip(source, `no title to search, ${noRecord}`);
       ledger.skip("owned", ownedSkipReason(cfg) ?? `no title or author to match, ${noRecord}`);
@@ -318,7 +326,9 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
       editions.push(...tr.map((e) => ({ ...e, confidence: "title_author" as const })));
     } else ledger.record(r.report);
   } else {
-    ledger.skip("ndl", "non-Japanese ISBN: NDL is searched only for translations of an English edition with a Latin-script author name, and none was identified");
+    ledger.skip("ndl", "non-Japanese ISBN: NDL is searched only for translations of an English edition with a Latin-script author name, and none was identified", {
+      notApplicable: seedsJa.length > 0,
+    });
   }
 
   const originals = [...new Set(seedsJa.map((e) => e.originalTitle).filter((t): t is string => !!t))];
@@ -336,7 +346,8 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
       : originals[0]
         ? "there is no Latin-script author name to search the original title with"
         : "no original title is known from the NDL results";
-    ledger.skip("openlibrary", `${route}; ${why}`);
+    const notApplicable = seedsEn.length > 0 || (!originals[0] && ledger.settled("ndl"));
+    ledger.skip("openlibrary", `${route}; ${why}`, { notApplicable });
   }
 
   const all = dedupe(editions);
@@ -363,8 +374,11 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
     : [];
   if (!workAuthors.length) ledger.skip("ndl_digital", NO_AUTHOR);
 
+  // A missing title in one language rules a source out only if the catalogues that could name it answered in full.
+  const titlesSettled = ledger.settled("ndl", "openlibrary");
+
   const aozoraSkip = !jaTitles.length ? "no Japanese title confirmed for this work: Aozora Bunko not searched" : !workAuthors.length ? NO_AUTHOR : undefined;
-  if (aozoraSkip) ledger.skip("aozora", aozoraSkip);
+  if (aozoraSkip) ledger.skip("aozora", aozoraSkip, { notApplicable: !jaTitles.length && titlesSettled });
   else {
     const r = await attempt("aozora", async () => {
       const idx = await loadAozora();
@@ -378,7 +392,7 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
   }
 
   const gutenbergSkip = !enTitles.length ? "Japanese-language work with no confirmed English edition: Gutenberg not searched" : !workAuthors.length ? NO_AUTHOR : undefined;
-  if (gutenbergSkip) ledger.skip("gutenberg", gutenbergSkip);
+  if (gutenbergSkip) ledger.skip("gutenberg", gutenbergSkip, { notApplicable: !enTitles.length && titlesSettled });
   else {
     const r = await attempt("gutenberg", async () => {
       const { index, fetchedAt, stale } = await loadGutenberg();

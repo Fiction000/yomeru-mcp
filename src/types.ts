@@ -15,6 +15,11 @@ export interface SourceReport {
   status: SourceStatus;
   fetchedAt: string;
   detail?: string;
+  /**
+   * Set only on a `skipped` source that does not bear on this work. A skipped
+   * source without it was not checked, and its answer is unknown.
+   */
+  applicable?: false;
 }
 
 export type Lang = "ja" | "en" | "other";

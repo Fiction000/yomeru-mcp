@@ -14,7 +14,7 @@ Give `find_reading_options` a title in any language, or an ISBN. It checks your 
 
 The answer includes a recommendation (`today` and `wait`), every option it found, and a status for each source.
 
-A source that didn't answer is never reported as "not available". Each one says `found`, `not_found`, `partial`, `error`, `rate_limited` or `skipped`, and the recommendation names whatever wasn't checked.
+A source that didn't answer is never reported as "not available". Each one says `found`, `not_found`, `partial`, `error`, `rate_limited` or `skipped`, and the recommendation names whatever wasn't checked. A `skipped` source that doesn't apply to the work carries `applicable: false` and isn't named.
 
 Without any API key you get owned books, free editions, NDL scans, and edition matching. Library loan status and reservation links need `CALIL_APPKEY` and `YOMERU_LIBRARIES`. Until both are set, the `calil` source says `skipped`, names the unset variable, and the recommendation repeats it.
 
@@ -157,7 +157,7 @@ This tool isn't legal advice. It doesn't search or link to shadow libraries.
 ## How editions are matched
 
 1. An ISBN query is looked up directly: National Diet Library (NDL Search) for Japanese ISBNs, Open Library for the rest.
-2. A title query searches NDL and Open Library. Only records whose main title matches and that share an author family name are kept.
+2. A title query searches NDL, and Open Library too unless the title contains kana or kanji. Only records whose main title matches and that share an author family name are kept.
 3. For a foreign book, NDL is searched for Japanese editions whose cataloguing notes (`原タイトル`) name the original title. For a Japanese translation, Open Library is searched for the original.
 4. NDL's digitized books are searched by title and author. A scan is offered only when its main title, or that title without a volume mark such as 上 or 下巻, matches and an author matches.
 5. Each edition carries a confidence: `isbn` (you gave the ISBN), `title_author` (main title and author both match), or `candidate` (title only, no author given).
