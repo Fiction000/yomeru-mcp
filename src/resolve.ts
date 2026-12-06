@@ -1,4 +1,4 @@
-import { RateLimited } from "./http.js";
+import { HttpError, RateLimited, TooLarge } from "./http.js";
 import { parseIsbnQuery } from "./isbn.js";
 import { authorKeys, authorsOverlap, coreTitle, looksJapanese, sameTitle } from "./normalize.js";
 import { AOZORA_ATTRIBUTION, loadAozora, matchAozora } from "./sources/aozora.js";
@@ -70,12 +70,42 @@ function withDeadline<T>(p: Promise<T>, deadline: number, budgetMs: number): Pro
   return Promise.race([p, late]).finally(() => clearTimeout(timer));
 }
 
+const SOURCE_ERROR_DETAIL: Record<SourceId, string> = {
+  ndl: "NDL Search lookup failed; try again later",
+  openlibrary: "Open Library lookup failed; try again later",
+  aozora: "Aozora Bunko catalogue could not be loaded; try again later",
+  gutenberg: "Project Gutenberg catalogue could not be loaded; try again later",
+  ndl_digital: "NDL Digital Collections lookup failed; try again later",
+  owned: "Could not read YOMERU_KINDLE_DIR; check the folder path and permissions",
+  calil: "Calil library lookup failed; try again later",
+};
+
+const isTimeoutError = (e: unknown) => e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError");
+const redactSecrets = (s: string) => s.replace(/(appkey=)[^&\s"']+/gi, "$1REDACTED");
+
+/**
+ * Returns a safe, caller-facing error detail without upstream response fragments or local paths.
+ * Unexpected diagnostic details are written only to stderr.
+ */
+export function safeSourceError(source: SourceId, error: unknown): string {
+  if (error instanceof DeadlineExceeded || error instanceof RateLimited || error instanceof HttpError || error instanceof TooLarge) {
+    return error.message;
+  }
+  const raw =
+    error instanceof Error
+      ? `${error.message}${error.cause !== undefined ? ` (cause: ${String(error.cause)})` : ""}`
+      : String(error);
+  console.error(`[yomeru-mcp] ${source}: ${redactSecrets(raw)}`);
+  if (isTimeoutError(error)) return `${SOURCE_ERROR_DETAIL[source]} (timed out)`;
+  return SOURCE_ERROR_DETAIL[source];
+}
+
 async function attemptRaw<T>(source: SourceId, fn: () => Promise<T>, deadline = Infinity, budgetMs = 0): Promise<Outcome<T>> {
   try {
     return { ok: true, value: await withDeadline(fn(), deadline, budgetMs) };
   } catch (e) {
     const status = e instanceof RateLimited ? "rate_limited" : "error";
-    return { ok: false, report: { source, status, fetchedAt: new Date().toISOString(), detail: (e as Error).message } };
+    return { ok: false, report: { source, status, fetchedAt: new Date().toISOString(), detail: safeSourceError(source, e) } };
   }
 }
 
