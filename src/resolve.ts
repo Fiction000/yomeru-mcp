@@ -1,14 +1,19 @@
 import { RateLimited } from "./http.js";
 import { parseIsbnQuery } from "./isbn.js";
-import { authorKeys, authorsOverlap, looksJapanese, sameTitle } from "./normalize.js";
+import { authorKeys, authorsOverlap, coreTitle, looksJapanese, sameTitle } from "./normalize.js";
 import { AOZORA_ATTRIBUTION, loadAozora, matchAozora } from "./sources/aozora.js";
 import { CALIL_ATTRIBUTION, CALIL_QUEUE_NOTE, calilCheck } from "./sources/calil.js";
 import { GUTENBERG_ATTRIBUTION, loadGutenberg, matchGutenberg, type Jurisdiction } from "./sources/gutenberg.js";
-import { NDL_ATTRIBUTION, ndlByIsbn, ndlByTitle, ndlTranslations } from "./sources/ndl.js";
-import { matchNdlDigital, ndlDigitalSearch } from "./sources/ndlDigital.js";
-import { OPENLIBRARY_ATTRIBUTION, olByIsbn, olSearch } from "./sources/openlibrary.js";
+import { NDL_ATTRIBUTION, NDL_ISBN_CAP, NDL_TITLE_CAP, NDL_TRANSLATION_CAP, ndlByIsbn, ndlByTitle, ndlTranslations } from "./sources/ndl.js";
+import { NDL_DIGITAL_MAX_RECORDS, matchNdlDigital, ndlDigitalSearch } from "./sources/ndlDigital.js";
+import { OL_SEARCH_CAP, OPENLIBRARY_ATTRIBUTION, olByIsbn, olSearch } from "./sources/openlibrary.js";
 import { loadOwned, matchOwned } from "./sources/owned.js";
-import { SOURCE_IDS, type Edition, type MatchedEdition, type NdlAccess, type ReadOption, type ReadPlan, type Recommendation, type SourceId, type SourceReport } from "./types.js";
+import { applyTruncation, type TruncationCheck } from "./truncation.js";
+import { SOURCE_IDS, type Edition, type MatchedEdition, type NdlAccess, type ReadOption, type ReadPlan, type Recommendation, type SourceId, type SourceReport, type SourceStatus } from "./types.js";
+
+export const OL_ORIGINAL_TITLE_CAP = 1;
+export const NDL_DIGITAL_JA_TITLE_CAP = 2;
+export const NDL_DIGITAL_EN_TITLE_CAP = 1;
 
 export interface Config {
   calilAppkey?: string;
@@ -102,15 +107,32 @@ class Ledger {
   hit(source: SourceId, found: boolean, detail?: string) {
     this.record({ source, status: found ? "found" : "not_found", fetchedAt: now(), detail });
   }
+  recordCapped(source: SourceId, baseStatus: SourceStatus, checks: TruncationCheck | TruncationCheck[], detail?: string) {
+    const adjusted = applyTruncation(baseStatus, checks, detail);
+    this.record({ source, status: adjusted.status, fetchedAt: now(), detail: adjusted.detail });
+  }
   private summary(source: SourceId): SourceReport | undefined {
     const rs = this.bySource.get(source);
     if (!rs?.length) return undefined;
     const failed = rs.find((r) => r.status === "error" || r.status === "rate_limited");
     const found = rs.some((r) => r.status === "found");
-    const partial = rs.find((r) => r.status === "partial");
-    if (failed) return { ...failed, detail: found ? `partial; ${failed.detail ?? failed.status}` : failed.detail };
+    const partials = rs.filter((r) => r.status === "partial");
+    if (failed) {
+      const extra = partials.map((p) => p.detail).filter(Boolean);
+      const base = found ? `partial; ${failed.detail ?? failed.status}` : failed.detail;
+      const detail = [...new Set([base, ...extra].filter(Boolean))].join("; ") || undefined;
+      return { ...failed, detail };
+    }
+    if (partials.length) {
+      const details = [
+        ...new Set([
+          ...partials.map((p) => p.detail),
+          ...rs.filter((r) => r.status !== "partial").map((r) => r.detail),
+        ].filter(Boolean)),
+      ];
+      return { ...partials[0]!, detail: details.join("; ") || undefined };
+    }
     if (found) return rs.find((r) => r.status === "found")!;
-    if (partial) return partial;
     return rs.find((r) => r.status === "not_found") ?? rs[0]!;
   }
   all(): SourceReport[] {
@@ -134,6 +156,16 @@ const ownedSkipReason = (cfg: Config) => (cfg.ownedDir ? undefined : "set YOMERU
 function creatorTerm(author: string, editions: Edition[]): string {
   const heading = editions.flatMap((e) => e.authors).find((a) => a.includes(",") && authorsOverlap([author], [a]));
   return heading ? heading.split(",")[0]!.trim() : author;
+}
+
+function uniqueByCore(titles: string[]): string[] {
+  const seen = new Set<string>();
+  return titles.filter((t) => {
+    const k = coreTitle(t) || t;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
 }
 
 function matchSeed(e: Edition, title: string, author?: string): MatchedEdition | undefined {
@@ -230,29 +262,55 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
   if (isbn) {
     const jp = isbn.startsWith("9784");
     const src: SourceId = jp ? "ndl" : "openlibrary";
-    const r = await attempt(src, async () => (jp ? (await ndlByIsbn(isbn)).editions.filter((e) => e.isbn13 === isbn) : [await olByIsbn(isbn)].filter((e): e is Edition => !!e)));
-    if (!r.ok) ledger.record(r.report);
-    else {
-      ledger.hit(src, r.value.length > 0);
-      for (const e of r.value) editions.push({ ...e, confidence: "isbn" });
-      if (r.value[0]) {
-        workTitle = r.value[0].title;
-        if (r.value[0].authors.length) workAuthors = r.value[0].authors;
+    let lookupOk = false;
+    if (jp) {
+      const r = await attempt("ndl", () => ndlByIsbn(isbn));
+      if (!r.ok) ledger.record(r.report);
+      else {
+        lookupOk = true;
+        const matched = r.value.editions.filter((e) => e.isbn13 === isbn);
+        ledger.recordCapped("ndl", matched.length > 0 ? "found" : "not_found", {
+          examined: r.value.returned,
+          total: r.value.total,
+          cap: NDL_ISBN_CAP,
+          unit: "ISBN hits",
+        });
+        for (const e of matched) editions.push({ ...e, confidence: "isbn" });
       }
+    } else {
+      const r = await attempt("openlibrary", () => olByIsbn(isbn));
+      if (!r.ok) ledger.record(r.report);
+      else {
+        lookupOk = true;
+        ledger.recordCapped("openlibrary", r.value.edition ? "found" : "not_found", {
+          examined: r.value.examinedAuthors,
+          total: r.value.totalAuthors,
+          unit: "authors",
+        });
+        if (r.value.edition) editions.push({ ...r.value.edition, confidence: "isbn" });
+      }
+    }
+    if (editions[0]) {
+      workTitle = editions[0].title;
+      if (editions[0].authors.length) workAuthors = editions[0].authors;
     }
     if (editions.length === 0) {
       const noRecord = "because the ISBN lookup gave no record";
       ledger.skip(
         jp ? "openlibrary" : "ndl",
         `${jp ? "Japanese" : "non-Japanese"} ISBN: it is looked up in ${jp ? "NDL" : "Open Library"}, and without that record there is no title to search here`,
-        // NDL is the authority for a Japanese ISBN once it has answered.
-        { notApplicable: jp && r.ok },
+        // NDL is the authority for a Japanese ISBN once it has answered in full.
+        { notApplicable: jp && ledger.settled("ndl") },
       );
       for (const source of ["aozora", "gutenberg", "ndl_digital"] as const) ledger.skip(source, `no title to search, ${noRecord}`);
       ledger.skip("owned", ownedSkipReason(cfg) ?? `no title or author to match, ${noRecord}`);
       ledger.skip("calil", calilSkipReason(cfg) ?? `libraries not asked, ${noRecord}`);
       const sources = ledger.all();
-      const lead = r.ok ? "No catalogue record for this ISBN." : "The catalogue could not be reached, so nothing is known about this ISBN yet.";
+      const lead = !lookupOk
+        ? "The catalogue could not be reached, so nothing is known about this ISBN yet."
+        : ledger.settled(src)
+          ? "No catalogue record for this ISBN."
+          : "No matching catalogue record in the results checked, so this ISBN is not ruled out.";
       return {
         query: q.query,
         editions: [],
@@ -271,24 +329,23 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
     ]);
     if (ndl.ok) {
       const seeds = ndl.value.editions.map((e) => matchSeed(e, workTitle, q.author)).filter((e): e is MatchedEdition => !!e);
-      if (seeds.length > 0) {
-        ledger.hit("ndl", true);
-      } else if (ndl.value.total > ndl.value.returned) {
-        ledger.record({
-          source: "ndl",
-          status: "partial",
-          fetchedAt: now(),
-          detail: `inspected ${ndl.value.returned} of ${ndl.value.total} hits without a match`,
-        });
-      } else {
-        ledger.hit("ndl", false);
-      }
+      ledger.recordCapped("ndl", seeds.length > 0 ? "found" : "not_found", {
+        examined: ndl.value.returned,
+        total: ndl.value.total,
+        cap: NDL_TITLE_CAP,
+        unit: "hits",
+      });
       editions.push(...seeds);
     } else ledger.record(ndl.report);
     if (ol) {
       if (ol.ok) {
-        const seeds = ol.value.map((e) => matchSeed(e, workTitle, q.author)).filter((e): e is MatchedEdition => !!e);
-        ledger.hit("openlibrary", seeds.length > 0);
+        const seeds = ol.value.editions.map((e) => matchSeed(e, workTitle, q.author)).filter((e): e is MatchedEdition => !!e);
+        ledger.recordCapped("openlibrary", seeds.length > 0 ? "found" : "not_found", {
+          examined: ol.value.returned,
+          total: ol.value.total,
+          cap: OL_SEARCH_CAP,
+          unit: "hits",
+        });
         editions.push(...seeds);
       } else ledger.record(ol.report);
     }
@@ -311,18 +368,17 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
       const tr = r.value.editions.filter(
         (e) => e.lang === "ja" && e.originalTitle && sameTitle(e.originalTitle, enTitle) && authorsOverlap(workAuthors, e.authors),
       );
-      if (tr.length > 0) {
-        ledger.hit("ndl", true, "translations");
-      } else if (r.value.total > r.value.returned) {
-        ledger.record({
-          source: "ndl",
-          status: "partial",
-          fetchedAt: now(),
-          detail: `inspected ${r.value.returned} of ${r.value.total} translation hits without a match`,
-        });
-      } else {
-        ledger.hit("ndl", false, "no translation found");
-      }
+      ledger.recordCapped(
+        "ndl",
+        tr.length > 0 ? "found" : "not_found",
+        {
+          examined: r.value.returned,
+          total: r.value.total,
+          cap: NDL_TRANSLATION_CAP,
+          unit: "translation hits",
+        },
+        tr.length > 0 ? "translations" : "no translation found",
+      );
       editions.push(...tr.map((e) => ({ ...e, confidence: "title_author" as const })));
     } else ledger.record(r.report);
   } else {
@@ -331,12 +387,20 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
     });
   }
 
-  const originals = [...new Set(seedsJa.map((e) => e.originalTitle).filter((t): t is string => !!t))];
+  const originals = uniqueByCore(seedsJa.map((e) => e.originalTitle).filter((t): t is string => !!t));
   if (seedsEn.length === 0 && originals[0] && familyKey) {
     const r = await attempt("openlibrary", () => olSearch(originals[0]!, familyKey));
     if (r.ok) {
-      const en = r.value.filter((e) => sameTitle(e.title, originals[0]!) && authorsOverlap(workAuthors, e.authors));
-      ledger.hit("openlibrary", en.length > 0, "original-language edition");
+      const en = r.value.editions.filter((e) => sameTitle(e.title, originals[0]!) && authorsOverlap(workAuthors, e.authors));
+      ledger.recordCapped(
+        "openlibrary",
+        en.length > 0 ? "found" : "not_found",
+        [
+          { examined: r.value.returned, total: r.value.total, cap: OL_SEARCH_CAP, unit: "hits" },
+          { examined: OL_ORIGINAL_TITLE_CAP, total: originals.length, unit: "original titles" },
+        ],
+        "original-language edition",
+      );
       editions.push(...en.map((e) => ({ ...e, confidence: "title_author" as const })));
     } else ledger.record(r.report);
   } else {
@@ -364,7 +428,9 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
   }
 
   // Not awaited until later, so that it runs alongside the catalogue downloads instead of after them.
-  const digitalTitles = jaTitles.length ? jaTitles.slice(0, 2) : enTitles.slice(0, 1);
+  const digitalCandidates = jaTitles.length ? uniqueByCore(jaTitles) : uniqueByCore(enTitles);
+  const digitalCap = jaTitles.length ? NDL_DIGITAL_JA_TITLE_CAP : NDL_DIGITAL_EN_TITLE_CAP;
+  const digitalTitles = digitalCandidates.slice(0, digitalCap);
   const knownAuthors = [...workAuthors, ...all.flatMap((e) => e.authors)];
   const digital = workAuthors.length
     ? digitalTitles.map((title) => ({
@@ -424,15 +490,24 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
       continue;
     }
     const m = matchNdlDigital(r.value.records, title, knownAuthors, now());
-    const truncated = r.value.total > r.value.returned;
-    const detail = [
-      truncated && `inspected ${r.value.returned} of ${r.value.total} digitized hits`,
+    const extra = [
       m.unreadable && `${m.unreadable} matching records had no readable digitized item`,
       m.omitted && `${m.omitted} more digitized copies not listed`,
-    ].filter(Boolean).join("; ");
-    const status = m.options.length ? "found" : truncated || m.unreadable ? "partial" : "not_found";
-    ledger.record({ source: "ndl_digital", status, fetchedAt: now(), detail: detail || undefined });
+    ].filter(Boolean).join("; ") || undefined;
+    const baseStatus: SourceStatus = m.options.length ? "found" : m.unreadable ? "partial" : "not_found";
+    ledger.recordCapped(
+      "ndl_digital",
+      baseStatus,
+      { examined: r.value.returned, total: r.value.total, cap: NDL_DIGITAL_MAX_RECORDS, unit: "digitized hits" },
+      extra,
+    );
     options.push(...m.options);
+  }
+  if (digital.length > 0) {
+    const titleTrunc = applyTruncation("not_found", { examined: digitalTitles.length, total: digitalCandidates.length, unit: "titles" });
+    if (titleTrunc.truncated) {
+      ledger.record({ source: "ndl_digital", status: titleTrunc.status, fetchedAt: now(), detail: titleTrunc.detail });
+    }
   }
 
   // An owned copy is only matched when an author confirms it, so without one a miss would mean nothing.
@@ -453,8 +528,15 @@ export async function findReadingOptions(q: Query, cfg: Config): Promise<ReadPla
   } else if (withIsbn.length) {
     const r = await attempt("calil", () => calilCheck(cfg.calilAppkey!, cfg.librarySystemIds, withIsbn));
     if (r.ok) {
-      ledger.hit("calil", r.value.options.length > 0);
-      if (r.value.unresolved.length) ledger.record({ source: "calil", status: "error", fetchedAt: now(), detail: `unfinished: ${r.value.unresolved.join(", ")}` });
+      const baseStatus: SourceStatus = r.value.unresolved.length
+        ? "error"
+        : r.value.options.length > 0
+          ? "found"
+          : "not_found";
+      const baseDetail = r.value.unresolved.length
+        ? `${r.value.options.length > 0 ? "partial; " : ""}unfinished: ${r.value.unresolved.join(", ")}`
+        : undefined;
+      ledger.recordCapped("calil", baseStatus, { examined: r.value.examinedIsbns, total: r.value.totalIsbns, unit: "ISBNs" }, baseDetail);
       options.push(...r.value.options);
       if (r.value.options.length) notes.push(CALIL_QUEUE_NOTE);
       attribution.add(CALIL_ATTRIBUTION);

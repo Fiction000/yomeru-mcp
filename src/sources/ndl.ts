@@ -41,8 +41,13 @@ function langOf(title: string, place?: string): Lang {
   return /^[\p{Script=Latin}\d\s\p{P}\p{S}]+$/u.test(title) ? "en" : "other";
 }
 
-export function parseNdlOpenSearch(xml: string): { total: number; returned: number; editions: Edition[] } {
-  const total = Number(xml.match(/<openSearch:totalResults>(\d+)</)?.[1] ?? 0);
+export const NDL_ISBN_CAP = 5;
+export const NDL_TITLE_CAP = 200;
+export const NDL_TRANSLATION_CAP = 50;
+
+export function parseNdlOpenSearch(xml: string): { total?: number; returned: number; editions: Edition[] } {
+  const totalMatch = xml.match(/<openSearch:totalResults>(\d+)</)?.[1];
+  const total = totalMatch === undefined ? undefined : Number(totalMatch);
   const rawItems = xml.split("<item>").slice(1);
   const editions: Edition[] = [];
   for (const raw of rawItems) {
@@ -77,12 +82,12 @@ async function search(params: Record<string, string>, f: Fetcher) {
   return parseNdlOpenSearch(await res.text());
 }
 
-export const ndlByIsbn = (isbn13: string, f: Fetcher = politeFetch) => search({ isbn: isbn13, cnt: "5" }, f);
+export const ndlByIsbn = (isbn13: string, f: Fetcher = politeFetch) => search({ isbn: isbn13, cnt: String(NDL_ISBN_CAP) }, f);
 
 /** Title search is a substring match with weak ranking, so fetch books wide and filter locally. */
 export const ndlByTitle = (title: string, author: string | undefined, f: Fetcher = politeFetch) =>
-  search({ mediatype: "books", title, ...(author ? { creator: author } : {}), cnt: "200" }, f);
+  search({ mediatype: "books", title, ...(author ? { creator: author } : {}), cnt: String(NDL_TITLE_CAP) }, f);
 
 /** Japanese translations of a foreign work: same author, any field mentioning the original title. */
 export const ndlTranslations = (originalTitle: string, authorKey: string, f: Fetcher = politeFetch) =>
-  search({ mediatype: "books", any: originalTitle, creator: authorKey, cnt: "50" }, f);
+  search({ mediatype: "books", any: originalTitle, creator: authorKey, cnt: String(NDL_TRANSLATION_CAP) }, f);
