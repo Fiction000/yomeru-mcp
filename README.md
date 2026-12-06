@@ -74,7 +74,7 @@ The first run downloads the Aozora Bunko list (about 2 MB) and the Project Guten
 | Tool | What it does |
 |---|---|
 | `find_reading_options` | `query` (title or ISBN), optional `author`. Returns editions, reading options (owned, free, NDL digitized, library), a recommendation, a per-source status and the required attribution. |
-| `list_libraries` | `pref`, optional `city`. Lists Calil library system IDs to put in `YOMERU_LIBRARIES`. Needs `CALIL_APPKEY`. |
+| `list_libraries` | `pref`, optional `city`. Lists Calil library system IDs to put in `YOMERU_LIBRARIES`. Registered only when `CALIL_APPKEY` is set. |
 
 ## Configuration
 
@@ -84,7 +84,7 @@ All optional.
 |---|---|
 | `CALIL_APPKEY` | Calil API key ([free registration](https://calil.jp/api/dashboard/)). Enables library lookups, with `YOMERU_LIBRARIES`. |
 | `YOMERU_LIBRARIES` | Comma-separated Calil system IDs, for example `Tokyo_Setagaya,Tokyo_Meguro`. |
-| `YOMERU_KINDLE_DIR` | A folder of Markdown notes with `kindle-sync:` front matter (as written by the Obsidian Kindle Highlights plugin). Used to say "you already own this". Read only; titles never leave your machine. |
+| `YOMERU_KINDLE_DIR` | A folder of Markdown notes with `kindle-sync:` front matter (as written by the Obsidian Kindle Highlights plugin). Used to say "you already own this". Read only; owned titles are never sent to external catalogues, though matching titles and `kindle://` links are returned to your MCP client in the tool result. |
 | `YOMERU_JURISDICTION` | `JP` (default) or `US`. Decides when a Project Gutenberg book counts as free. |
 | `YOMERU_CACHE_DIR` | Cache location. Default `~/.cache/yomeru-mcp`. |
 | `YOMERU_DEADLINE_MS` | Time budget for one lookup, default `45000`. A source with no answer by then is reported as `error` (unknown), never as not found, and keeps loading in the background so the next lookup is fast. |
@@ -157,7 +157,7 @@ This tool isn't legal advice. It doesn't search or link to shadow libraries.
 ## How editions are matched
 
 1. An ISBN query is looked up directly: National Diet Library (NDL Search) for Japanese ISBNs, Open Library for the rest.
-2. A title query searches NDL, and Open Library too unless the title contains kana or kanji. Only records whose main title matches and that share an author family name are kept.
+2. A title query searches NDL, and Open Library too unless the title contains kana or kanji. Records whose main title matches are kept; when you pass `author`, only records that also share an author family name are kept.
 3. For a foreign book, NDL is searched for Japanese editions whose cataloguing notes (`原タイトル`) name the original title. For a Japanese translation, Open Library is searched for the original.
 4. NDL's digitized books are searched by title and author. A scan is offered only when its main title, or that title without a volume mark such as 上 or 下巻, matches and an author matches.
 5. Each edition carries a confidence: `isbn` (you gave the ISBN), `title_author` (main title and author both match), or `candidate` (title only, no author given).
