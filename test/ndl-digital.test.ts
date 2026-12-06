@@ -70,7 +70,7 @@ describe("parseNdlSru", () => {
     expect(parseNdlSru(fx("ndl_sru_digital_none.xml"))).toMatchObject({ total: 0, records: [] });
   });
   it("refuses to read any other answer without a record count as empty", () => {
-    expect(() => parseNdlSru("<error><code>429</code><message>Too Many Requests</message></error>")).toThrow(/Too Many Requests/);
+    expect(() => parseNdlSru("<error><code>429</code><message>Too Many Requests</message></error>")).toThrow(/^unreadable answer from NDL SRU$/);
     expect(() => parseNdlSru("<html>maintenance</html>")).toThrow(/unreadable/);
     expect(() => parseNdlSru("")).toThrow(/unreadable/);
   });

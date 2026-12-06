@@ -76,7 +76,7 @@ export function parseNdlSru(xml: string): { total: number; returned: number; rec
   if (total === undefined) {
     if (/<message>Record does not exist<\/message>/.test(xml)) return { total: 0, returned: 0, records: [] };
     const why = text(xml, /<message>([^<]+)</);
-    throw new Error(`unreadable answer from NDL SRU${why ? `: ${why}` : ""}`);
+    throw new Error("unreadable answer from NDL SRU", why ? { cause: why } : undefined);
   }
   const raw = blocks(xml, "record");
   const records = raw.flatMap((r): DigitalRecord[] => {
