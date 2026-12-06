@@ -5,7 +5,7 @@ import { decode } from "./ndl.js";
 
 /** SRU with dcndl_v3 is the NDL Search response that states an access level per digitized item. */
 const BASE = "https://ndlsearch.ndl.go.jp/api/sru";
-const MAX_RECORDS = 200;
+export const NDL_DIGITAL_MAX_RECORDS = 200;
 /** A classic can have a hundred scans; list the newest few of each access level. */
 const MAX_PER_ACCESS = 3;
 
@@ -115,7 +115,7 @@ export async function ndlDigitalSearch(title: string, author: string | undefined
     operation: "searchRetrieve",
     recordSchema: "dcndl_v3",
     recordPacking: "xml",
-    maximumRecords: String(MAX_RECORDS),
+    maximumRecords: String(NDL_DIGITAL_MAX_RECORDS),
     query,
   });
   const res = await f(`${BASE}?${p}`);

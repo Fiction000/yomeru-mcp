@@ -25,10 +25,17 @@ interface CheckResponse {
   books: Record<string, Record<string, { status: "OK" | "Cache" | "Running" | "Error"; reserveurl: string; libkey: Record<string, string> }>>;
 }
 
+export const CALIL_ISBN_CAP = 10;
+
 export interface CalilResult {
   options: ReadOption[];
   /** systemid -> isbn13 pairs that never finished or errored. Unknown, not absent. */
   unresolved: string[];
+}
+
+export interface CalilCheckResult extends CalilResult {
+  examinedIsbns: number;
+  totalIsbns: number;
 }
 
 export function readCheck(
@@ -86,17 +93,20 @@ export async function calilCheck(
   systemIds: string[],
   editions: { isbn13: string; lang: Lang }[],
   opts: { budgetMs?: number; fetcher?: Fetcher } = {},
-): Promise<CalilResult> {
+): Promise<CalilCheckResult> {
   const f = opts.fetcher ?? politeFetch;
   const deadline = Date.now() + (opts.budgetMs ?? 25000);
-  const isbns = [...new Set(editions.map((e) => e.isbn13))].slice(0, 10);
+  const uniqueIsbns = [...new Set(editions.map((e) => e.isbn13))];
+  const isbns = uniqueIsbns.slice(0, CALIL_ISBN_CAP);
   const byIsbn = new Map(editions.filter((e) => isbns.includes(e.isbn13)).map((e) => [e.isbn13, e]));
   let url = `${BASE}/check?appkey=${encodeURIComponent(appkey)}&isbn=${isbns.join(",")}&systemid=${systemIds.map(encodeURIComponent).join(",")}&format=json&callback=no`;
   for (;;) {
     const res = await f(url);
     const r = (await res.json()) as CheckResponse;
     const fetchedAt = new Date().toISOString();
-    if (r.continue === 0 || Date.now() + 2000 > deadline) return readCheck(r, byIsbn, fetchedAt, systemIds);
+    if (r.continue === 0 || Date.now() + 2000 > deadline) {
+      return { ...readCheck(r, byIsbn, fetchedAt, systemIds), examinedIsbns: isbns.length, totalIsbns: uniqueIsbns.length };
+    }
     await sleep(2000);
     url = `${BASE}/check?appkey=${encodeURIComponent(appkey)}&session=${encodeURIComponent(r.session)}&format=json&callback=no`;
   }

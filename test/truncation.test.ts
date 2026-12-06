@@ -5,6 +5,7 @@ import { gzipSync } from "node:zlib";
 import { strToU8, zipSync } from "fflate";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Config } from "../src/resolve.js";
+import { applyTruncation } from "../src/truncation.js";
 import type { ReadPlan, SourceId } from "../src/types.js";
 
 const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url));
@@ -673,6 +674,48 @@ describe("truncation edge cases", () => {
     expect(plan.recommendation.reason).not.toContain("No catalogue record for this ISBN.");
   }, 30000);
 
+  it("applyTruncation handles known total, unknown total, multiple checks, and preserves error/rate_limited", () => {
+    expect(applyTruncation("found", { examined: 10, total: 15, unit: "hits" })).toEqual({
+      status: "partial",
+      detail: "examined 10 of 15 hits (5 left out)",
+      truncated: true,
+    });
+    expect(applyTruncation("not_found", { examined: 10, total: 10, unit: "hits" })).toEqual({
+      status: "not_found",
+      detail: undefined,
+      truncated: false,
+    });
+    expect(applyTruncation("found", { examined: 10, cap: 10, unit: "hits" })).toEqual({
+      status: "partial",
+      detail: "examined 10 hits (more than 10 possible; total unknown)",
+      truncated: true,
+    });
+    expect(applyTruncation("found", { examined: 9, cap: 10, unit: "hits" })).toEqual({
+      status: "found",
+      detail: undefined,
+      truncated: false,
+    });
+    expect(applyTruncation("error", { examined: 10, total: 12, unit: "ISBNs" }, "unfinished")).toEqual({
+      status: "error",
+      detail: "examined 10 of 12 ISBNs (2 left out); unfinished",
+      truncated: true,
+    });
+    expect(applyTruncation("rate_limited", { examined: 2, total: 3, unit: "titles" }, "429")).toEqual({
+      status: "rate_limited",
+      detail: "examined 2 of 3 titles (1 left out); 429",
+      truncated: true,
+    });
+    expect(
+      applyTruncation("found", [
+        { examined: 10, total: 20, unit: "hits" },
+        { examined: 1, total: 3, unit: "original titles" },
+      ]),
+    ).toEqual({
+      status: "partial",
+      detail: "examined 10 of 20 hits (10 left out); examined 1 of 3 original titles (2 left out)",
+      truncated: true,
+    });
+  });
 
   it("keeps error status when a capped source also fails", async () => {
     const isbns = Array.from({ length: 12 }, (_, i) => makeIsbn13(i + 1));
