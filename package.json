@@ -1,6 +1,6 @@
 {
   "name": "yomeru-mcp",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "mcpName": "io.github.Fiction000/yomeru-mcp",
   "description": "MCP server that finds every legal way to read a book: owned copies, public-domain editions, and library holdings (Japan first).",
   "main": "dist/index.js",
