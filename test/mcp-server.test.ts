@@ -4,6 +4,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createServer } from "../src/index.js";
 import type { Config } from "../src/resolve.js";
+import * as aozoraMood from "../src/sources/aozoraMood.js";
 import { isAozoraMoodIndexLoaded } from "../src/sources/aozoraMood.js";
 
 interface RpcResponse {
@@ -245,6 +246,31 @@ describe("MCP server protocol contract (stdio JSON-RPC)", () => {
 
       expect(isAozoraMoodIndexLoaded()).toBe(true);
       expect(fetchSpy).not.toHaveBeenCalled();
+    } finally {
+      await h.close();
+    }
+  });
+
+  it("sanitizes unexpected load/parse exceptions from discover_aozora_by_mood without leaking local paths", async () => {
+    const stderrSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.spyOn(aozoraMood, "discoverAozoraByMood").mockImplementationOnce(() => {
+      throw new Error("ENOENT: no such file or directory, open '/private/secret-mood-dir-999/aozora-mood-index.json.br'");
+    });
+
+    const h = new StdioHarness(bareCfg);
+    await h.start();
+    try {
+      await h.initialize();
+      const res = await h.request("tools/call", {
+        name: "discover_aozora_by_mood",
+        arguments: { mood: "quiet" },
+      });
+      expect(res.result?.isError).toBe(true);
+      const errText = ((res.result?.content as Array<{ text: string }>)[0]!).text;
+      expect(errText).toBe("Aozora Bunko catalogue could not be loaded; try again later");
+      expect(errText).not.toContain("secret-mood-dir-999");
+      expect(errText).not.toContain("ENOENT");
+      expect(stderrSpy).toHaveBeenCalled();
     } finally {
       await h.close();
     }

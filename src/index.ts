@@ -59,11 +59,15 @@ export function createServer(cfg: Config = configFromEnv()) {
       annotations: { readOnlyHint: true, openWorldHint: false, idempotentHint: true },
     },
     async (input) => {
-      const outcome = discoverAozoraByMood(input);
-      if (!outcome.ok) {
-        return { isError: true, content: [{ type: "text", text: outcome.error }] };
+      try {
+        const outcome = discoverAozoraByMood(input);
+        if (!outcome.ok) {
+          return { isError: true, content: [{ type: "text", text: outcome.error }] };
+        }
+        return { content: [{ type: "text", text: JSON.stringify(outcome.value, null, 2) }] };
+      } catch (e) {
+        return { isError: true, content: [{ type: "text", text: safeSourceError("aozora", e) }] };
       }
-      return { content: [{ type: "text", text: JSON.stringify(outcome.value, null, 2) }] };
     },
   );
 

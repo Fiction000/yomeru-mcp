@@ -6,10 +6,10 @@ import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { brotliCompressSync, brotliDecompressSync, constants as zlibConstants } from "node:zlib";
 
-const DEFAULT_SQLITE =
-  "/Users/kawana/Documents/Agent Vault/Projects/Kotori/Batch 3000 構造化 2026-12-20/kotori_aozora_top3000_structured_v1.sqlite";
 const DEFAULT_OUTPUT = resolve(dirname(fileURLToPath(import.meta.url)), "../data/aozora-mood-index.json.br");
-const EXPECTED_DEFAULT_SHA256 = "1bb460d226502bb446d6b911dac69a0ba41dd3294b884ab31c0e526609375111";
+const USAGE =
+  "usage: node scripts/build-aozora-mood-index.mjs --input <sqlite-path> [--output <path>] [--expected-sha256 <hex>]\n" +
+  "       (or set AOZORA_STRUCTURED_SQLITE)";
 
 const CANONICAL_TIERS = new Set([
   "canonical_sonnet_web500_and_ios",
@@ -28,7 +28,7 @@ const FORBIDDEN_RAW_TOKENS = [
 ];
 
 function parseArgs(argv) {
-  let input = DEFAULT_SQLITE;
+  let input = process.env.AOZORA_STRUCTURED_SQLITE || "";
   let output = DEFAULT_OUTPUT;
   let expectedSha256;
   for (let i = 0; i < argv.length; i++) {
@@ -36,9 +36,18 @@ function parseArgs(argv) {
     if (arg === "--input" && argv[i + 1]) input = argv[++i];
     else if (arg === "--output" && argv[i + 1]) output = argv[++i];
     else if (arg === "--expected-sha256" && argv[i + 1]) expectedSha256 = argv[++i];
-    else throw new Error(`Unknown or incomplete argument: ${arg}`);
+    else if (arg === "--help" || arg === "-h") {
+      console.error(USAGE);
+      process.exit(0);
+    } else {
+      console.error(`Unknown or incomplete argument: ${arg}\n${USAGE}`);
+      process.exit(2);
+    }
   }
-  if (!expectedSha256 && input === DEFAULT_SQLITE) expectedSha256 = EXPECTED_DEFAULT_SHA256;
+  if (!input.trim()) {
+    console.error(`Missing required input SQLite path.\n${USAGE}`);
+    process.exit(2);
+  }
   return { input, output, expectedSha256 };
 }
 
