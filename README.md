@@ -74,6 +74,7 @@ The first run downloads the Aozora Bunko list (about 2 MB) and the Project Guten
 | Tool | What it does |
 |---|---|
 | `find_reading_options` | `query` (title or ISBN), optional `author`. Returns editions, reading options (owned, free, NDL digitized, library), a recommendation, a per-source status and the required attribution. |
+| `discover_aozora_by_mood` | Filters 2,986 QA-verified Aozora Bunko public-domain works locally (no network requests) by `mood`, `refinement`, `season`, `theme`, `reading_time_bucket`, `min_minutes`/`max_minutes`, `query`, `verified_synopsis_only`, and `limit`. |
 | `list_libraries` | `pref`, optional `city`. Lists Calil library system IDs to put in `YOMERU_LIBRARIES`. Registered only when `CALIL_APPKEY` is set. |
 
 ## Configuration
@@ -121,6 +122,12 @@ CALIL_APPKEY = "your-key"
 YOMERU_LIBRARIES = "Tokyo_Setagaya"
 YOMERU_KINDLE_DIR = "/Users/you/Obsidian/Kindle"
 ```
+
+## Mood discovery (Aozora Bunko)
+
+`discover_aozora_by_mood` searches a bundled, pre-compressed local index of 2,986 QA-verified public-domain Japanese works on Aozora Bunko without making network calls. It filters by reading mood (`quiet`, `wonder`, `afterglow`, `humor`, `mystery`), mood refinement, season (`spring`, `summer`, `autumn`, `winter`), theme, reading time (`reading_time_bucket` or `min_minutes`/`max_minutes`), and NFKC-normalized multi-term queries.
+
+Verified synopses are included for 583 curated/reviewed works (`has_canonical_synopsis: true`); the remaining 2,403 works carry structured metadata only (`prose_tier: "metadata_only"`), with unverified drafts and quarantined rows excluded from the package. Open `html_url`/`card_url` directly on Aozora Bunko, or pass `title` and `author` to `find_reading_options` to check owned copies, NDL scans, and library holdings.
 
 ## Libraries and reservations
 
