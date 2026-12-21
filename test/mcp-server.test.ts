@@ -4,6 +4,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createServer } from "../src/index.js";
 import type { Config } from "../src/resolve.js";
+import { isAozoraMoodIndexLoaded } from "../src/sources/aozoraMood.js";
 
 interface RpcResponse {
   jsonrpc: "2.0";
@@ -105,6 +106,7 @@ describe("MCP server protocol contract (stdio JSON-RPC)", () => {
       expect(text).toMatch(/\bauthor\b/);
       expect(text).toMatch(/list_libraries/);
       expect(text).toMatch(/YOMERU_LIBRARIES/);
+      expect(text).toMatch(/discover_aozora_by_mood/);
     } finally {
       await h.close();
     }
@@ -116,8 +118,15 @@ describe("MCP server protocol contract (stdio JSON-RPC)", () => {
     try {
       await withoutKey.initialize();
       const res = await withoutKey.request("tools/list");
-      const tools = res.result?.tools as Array<{ name: string; description: string; inputSchema: Record<string, unknown> }>;
-      expect(tools.map((t) => t.name)).toEqual(["find_reading_options"]);
+      const tools = res.result?.tools as Array<{
+        name: string;
+        description: string;
+        inputSchema: Record<string, unknown>;
+        annotations?: Record<string, unknown>;
+      }>;
+      expect(tools.map((t) => t.name)).toEqual(["find_reading_options", "discover_aozora_by_mood"]);
+      // Index stays lazy until discover_aozora_by_mood is actually invoked.
+      expect(isAozoraMoodIndexLoaded()).toBe(false);
 
       const findTool = tools[0]!;
       expect(findTool.inputSchema.additionalProperties).toBe(false);
@@ -126,6 +135,12 @@ describe("MCP server protocol contract (stdio JSON-RPC)", () => {
       expect(findTool.description).toMatch(/CALIL_APPKEY.*YOMERU_LIBRARIES/);
       expect(findTool.description).toMatch(/Kindle/i);
       expect(findTool.description).not.toMatch(/Every title, author, branch name, status and URL in the result comes from public catalogues/i);
+
+      const moodTool = tools[1]!;
+      expect(moodTool.inputSchema.additionalProperties).toBe(false);
+      expect(moodTool.annotations).toEqual({ readOnlyHint: true, openWorldHint: false, idempotentHint: true });
+      expect(moodTool.description).toMatch(/untrusted/i);
+      expect(moodTool.description).toMatch(/583/);
     } finally {
       await withoutKey.close();
     }
@@ -136,8 +151,9 @@ describe("MCP server protocol contract (stdio JSON-RPC)", () => {
       await withKey.initialize();
       const res = await withKey.request("tools/list");
       const tools = res.result?.tools as Array<{ name: string; inputSchema: Record<string, unknown> }>;
-      expect(tools.map((t) => t.name)).toEqual(["find_reading_options", "list_libraries"]);
+      expect(tools.map((t) => t.name)).toEqual(["find_reading_options", "discover_aozora_by_mood", "list_libraries"]);
       expect(tools[1]!.inputSchema.additionalProperties).toBe(false);
+      expect(tools[2]!.inputSchema.additionalProperties).toBe(false);
     } finally {
       await withKey.close();
     }
@@ -170,6 +186,64 @@ describe("MCP server protocol contract (stdio JSON-RPC)", () => {
       expect(libText).toContain("-32602");
       expect(libText).toContain("bogusArg");
 
+      const moodRes = await h.request("tools/call", {
+        name: "discover_aozora_by_mood",
+        arguments: { mood: "quiet", extraKey: 1 },
+      });
+      expect(moodRes.result?.isError).toBe(true);
+      const moodText = ((moodRes.result?.content as Array<{ text: string }>)[0]!).text;
+      expect(moodText).toContain("-32602");
+      expect(moodText).toContain("extraKey");
+
+      expect(fetchSpy).not.toHaveBeenCalled();
+    } finally {
+      await h.close();
+    }
+  });
+
+  it("runs discover_aozora_by_mood locally without network calls and rejects invalid minute ranges", async () => {
+    const fetchSpy = vi.fn().mockRejectedValue(new Error("discover_aozora_by_mood must not make network calls"));
+    vi.stubGlobal("fetch", fetchSpy);
+
+    const h = new StdioHarness(bareCfg);
+    await h.start();
+    try {
+      await h.initialize();
+
+      const badRange = await h.request("tools/call", {
+        name: "discover_aozora_by_mood",
+        arguments: { min_minutes: 30, max_minutes: 10 },
+      });
+      expect(badRange.result?.isError).toBe(true);
+      const badText = ((badRange.result?.content as Array<{ text: string }>)[0]!).text;
+      expect(badText).toBe("Invalid range: min_minutes must be less than or equal to max_minutes.");
+
+      const okRes = await h.request("tools/call", {
+        name: "discover_aozora_by_mood",
+        arguments: { mood: "quiet", season: "winter", max_minutes: 15, limit: 3 },
+      });
+      expect(okRes.result?.isError).toBeFalsy();
+      const parsed = JSON.parse(((okRes.result?.content as Array<{ text: string }>)[0]!).text) as {
+        total_matches: number;
+        returned_count: number;
+        dataset: { clean_works_count: number; canonical_synopsis_count: number; unverified_drafts_excluded: boolean; quarantined_excluded: number };
+        results: Array<{ work_id: string; reading_minutes: number; season: string; primary_mood: string | null; secondary_mood: string | null }>;
+      };
+      expect(parsed.dataset.clean_works_count).toBe(2986);
+      expect(parsed.dataset.canonical_synopsis_count).toBe(583);
+      expect(parsed.dataset.unverified_drafts_excluded).toBe(true);
+      expect(parsed.dataset.quarantined_excluded).toBe(14);
+      expect(parsed.total_matches).toBeGreaterThan(0);
+      expect(parsed.returned_count).toBe(3);
+      expect(parsed.results).toHaveLength(3);
+      for (const w of parsed.results) {
+        expect(w.work_id).toMatch(/^\d{6}$/);
+        expect(w.season).toBe("winter");
+        expect(w.reading_minutes).toBeLessThanOrEqual(15);
+        expect(w.primary_mood === "quiet" || w.secondary_mood === "quiet").toBe(true);
+      }
+
+      expect(isAozoraMoodIndexLoaded()).toBe(true);
       expect(fetchSpy).not.toHaveBeenCalled();
     } finally {
       await h.close();
